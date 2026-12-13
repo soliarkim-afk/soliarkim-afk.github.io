@@ -499,13 +499,12 @@ def build_post(post: dict, all_posts: list[dict], template: str) -> str:
 
 # ---------------------------------------------------------------- 목록 페이지
 def build_index(posts: list[dict], template: str) -> str:
-    newest = posts[0]
-    featured_post = next((p for p in posts if p.get("featured")), newest)
+    featured_post = next((p for p in posts if p.get("featured")), posts[0] if posts else None)
 
     cards = "\n".join(
         card_html(p, heading="h2", index=i)
         for i, p in enumerate(posts)
-        if p["slug"] != featured_post["slug"]
+        if not featured_post or p["slug"] != featured_post["slug"]
     )
 
     counts: dict[str, int] = {}
@@ -557,7 +556,13 @@ def build_index(posts: list[dict], template: str) -> str:
         "PAGE_TITLE": f"{SITE['name']} — {SITE['tagline']}",
         "DESCRIPTION": esc(SITE["description"]),
         "POST_COUNT": str(len(posts)),
-        "UPDATED_HUMAN": human_date(newest["date"]),
+        "UPDATED_HUMAN": human_date(posts[0]["date"] if posts else meta_updated()),
+        "EMPTY_TEXT": (
+            "아직 발행된 글이 없습니다. 곧 새 글을 올립니다."
+            if not posts
+            else "조건에 맞는 글이 없습니다. 다른 키워드로 찾아보세요."
+        ),
+        "EMPTY_HIDDEN": "hidden" if posts else "",
         "CATEGORIES": "\n        ".join(chips),
         "FEATURED": featured_html(featured_post),
         "CARDS": cards,
@@ -612,7 +617,7 @@ def build_sitemap(posts: list[dict]) -> str:
     urls = [
         f"""  <url>
     <loc>{SITE['base_url']}/</loc>
-    <lastmod>{posts[0]['updated'] if posts else date.today().isoformat()}</lastmod>
+    <lastmod>{posts[0]['updated'] if posts else meta_updated()}</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>"""
@@ -692,6 +697,14 @@ def load_posts() -> list[dict]:
         p.setdefault("og", "og-default.jpg")
         p.setdefault("cover", "thumb-default.jpg")
     return posts
+
+
+def meta_updated() -> str:
+    """글이 없을 때 목록·사이트맵에 쓸 최근 수정일(posts.json의 updated)."""
+    data = json.loads(POSTS_JSON.read_text(encoding="utf-8"))
+    if isinstance(data, dict) and data.get("updated"):
+        return data["updated"]
+    return date.today().isoformat()
 
 
 def check(posts: list[dict]) -> list[str]:
