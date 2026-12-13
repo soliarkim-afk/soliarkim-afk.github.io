@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About StackSignal | StackSignal</title>
 <meta name="description" content="Who writes StackSignal, how we test AI models and SaaS tools, and how we keep the numbers honest.">
+<meta name="author" content="StackSignal Research">
 <meta name="theme-color" content="#ffffff">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-snippet:-1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://soliarkim-afk.github.io/about.html">
 <link rel="alternate" type="application/rss+xml" title="StackSignal RSS" href="https://soliarkim-afk.github.io/feed.xml">
 <meta property="og:type" content="website">
@@ -15,16 +17,23 @@
 <meta property="og:description" content="Who writes StackSignal, how we test AI models and SaaS tools, and how we keep the numbers honest.">
 <meta property="og:url" content="https://soliarkim-afk.github.io/about.html">
 <meta property="og:image" content="https://soliarkim-afk.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="StackSignal — Independent AI, SaaS & Automation Benchmarks">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About StackSignal | StackSignal">
+<meta name="twitter:description" content="Who writes StackSignal, how we test AI models and SaaS tools, and how we keep the numbers honest.">
+<meta name="twitter:image" content="https://soliarkim-afk.github.io/assets/img/og-default.png">
+<meta name="twitter:image:alt" content="StackSignal — Independent AI, SaaS & Automation Benchmarks">
 <link rel="icon" href="https://soliarkim-afk.github.io/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="https://soliarkim-afk.github.io/assets/img/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://soliarkim-afk.github.io/assets/style.css?v=20261213d">
-<!-- Google AdSense: after approval, set SITE['adsense_client'] and SITE['adsense_slots'] in build.py and this comment becomes the loader. -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "About StackSignal", "description": "Who writes StackSignal, how we test AI models and SaaS tools, and how we keep the numbers honest.", "url": "https://soliarkim-afk.github.io/about.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "StackSignal", "url": "https://soliarkim-afk.github.io/"}}</script>
+<link rel="stylesheet" href="https://soliarkim-afk.github.io/assets/style.css?v=20261213e">
+<!-- No ad or analytics scripts load here: SITE['adsense_client'] and SITE['ga_id'] are empty. -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "@id": "https://soliarkim-afk.github.io/about.html", "name": "About StackSignal", "description": "Who writes StackSignal, how we test AI models and SaaS tools, and how we keep the numbers honest.", "url": "https://soliarkim-afk.github.io/about.html", "inLanguage": "en", "dateModified": "2026-12-13", "isPartOf": {"@type": "WebSite", "name": "StackSignal", "url": "https://soliarkim-afk.github.io/"}, "publisher": {"@type": "Organization", "name": "StackSignal", "url": "https://soliarkim-afk.github.io/", "logo": "https://soliarkim-afk.github.io/assets/img/og-default.png", "description": "Hands-on benchmarks of AI models, SaaS stacks and automation workflows, with transparent cost math, reproducible setups and zero fluff.", "foundingDate": "2026", "sameAs": ["https://github.com/soliarkim-afk/soliarkim-afk.github.io"], "contactPoint": {"@type": "ContactPoint", "contactType": "editorial", "url": "https://soliarkim-afk.github.io/contact.html", "availableLanguage": ["English"]}}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -43,6 +52,7 @@
       <a href="https://soliarkim-afk.github.io/#automation">Automation</a>
       <a href="https://soliarkim-afk.github.io/#saas-tools">SaaS &amp; Tools</a>
       <a href="https://soliarkim-afk.github.io/about.html">About</a>
+      <a href="https://soliarkim-afk.github.io/contact.html">Contact</a>
     </nav>
     <div class="header-tools">
       <button type="button" class="icon-btn" data-search-jump="https://soliarkim-afk.github.io/#search" aria-label="Search posts">
@@ -74,35 +84,55 @@
           </div>
         </header>
         <div class="article__body">
-<p class="lead">StackSignal is an independent testing lab for the tools that AI teams actually pay for: frontier language models, the SaaS stacks around them, and the automation glue in between.</p>
+<p class="lead">StackSignal is an independent testing lab for the tools that AI teams actually pay for: frontier language models, the SaaS stacks around them, and the automation glue in between. This page is the full method, the money policy and the correction policy. If an article ever contradicts what is written here, the article is wrong.</p>
 
 <h2 id="what-we-do">What we do</h2>
-<p>Every article starts with a bill or a broken workflow. We take a real workload — a codebase, a support queue, a document pipeline — run it against the models and tools that claim to handle it, and publish three things: the benchmark numbers, the cost math per request, and the setup notes that let you reproduce both. If a number cannot survive a colleague re-running it, it does not go on the page.</p>
-<p>Our coverage sits in three lanes:</p>
+<p>Every article starts with a bill or a broken workflow. We take a real workload (a codebase, a support queue, a document pipeline), run it against the models and tools that claim to handle it, and publish three things: the benchmark numbers, the cost math per request, and the setup notes that let you reproduce both. If a number cannot survive a colleague re-running it, it does not go on the page.</p>
+<p>Coverage sits in three lanes:</p>
 <ul>
-  <li><strong>AI Models</strong> — coding and reasoning benchmarks, API pricing, context limits, and the routing policies that decide which model gets which job.</li>
-  <li><strong>Automation</strong> — the workflows, agents and schedulers that turn a model into something that runs without you.</li>
-  <li><strong>SaaS &amp; Tools</strong> — the developer tools and subscriptions that quietly make up most of a modern software budget.</li>
+  <li><strong>AI Models</strong>: coding and reasoning benchmarks, API pricing, context limits, and the routing policies that decide which model gets which job.</li>
+  <li><strong>Automation</strong>: the workflows, agents and schedulers that turn a model into something that runs without you.</li>
+  <li><strong>SaaS &amp; Tools</strong>: the developer tools and subscriptions that quietly make up most of a modern software budget.</li>
 </ul>
 
-<h2 id="how-we-test">How we test</h2>
-<p>We publish the workload shape, not just the conclusion. A typical article states the number of requests, the average input and output tokens, whether thinking tokens are billed, and which pricing tier was used. Where a provider's tokenizer produces more tokens for the same text — Claude 4.7 and later add roughly 30% — we normalize before comparing, and we say so.</p>
-<p>Benchmark scores are quoted from the publisher that runs them, with a snapshot date. Preference benchmarks (LMArena) and execution benchmarks (SWE-bench, LiveCodeBench) measure different things, and we keep them apart. When a benchmark has saturated and no longer separates the top models, we say that too instead of pretending the ranking means more than it does.</p>
+<h2 id="how-we-test">Editorial policy and test methodology</h2>
 
-<h2 id="independence">Editorial independence</h2>
-<p>No model provider, SaaS vendor or agency has ever paid for a placement, a score or a conclusion on this site, and none reviews articles before publication. We buy our own API credits. If a vendor gives us access for a test, the article says so in the disclosure block at the bottom.</p>
-<p>The site is funded by display advertising and, occasionally, affiliate links. Advertising is labelled, never targeted at a specific ranking, and never inserted into a table of results. If an affiliate relationship exists, it appears at the bottom of the article instead of inside the conclusion.</p>
+<h3 id="pricing-method">Prices: read from the vendor, dated, and downloadable</h3>
+<p>Every price comes from the provider's own pricing page on the day named in the article, on the standard non-batch tier unless the text says otherwise. Reseller pages, affiliate roundups and press releases are not sources for a price. Each table ships as a CSV in <code>/data/</code> so you can diff it against the page yourself, and each article carries a <em>Last verified</em> date that only moves when someone re-reads the source.</p>
 
-<h2 id="corrections">Corrections</h2>
-<p>Prices move fast. Gemini 4 Carbon, for example, moved from $2/$10 to $4/$20 per million tokens on December 1, 2026, which invalidated half the cost posts published in November. Every article carries the date its numbers were checked; when a figure changes, we update the article and note the change rather than quietly editing it.</p>
-<p>If you find an error, open an issue on the repository. We aim to respond within a few days, and we credit the correction when it changes a conclusion.</p>
+<h3 id="benchmark-method">Benchmarks: quoted with a snapshot, never extrapolated</h3>
+<p>Benchmark scores are quoted from the organization that runs the benchmark, with the snapshot date and the sample size where it is published. We keep preference benchmarks (LMArena, human votes) and execution benchmarks (SWE-bench, LiveCodeBench, real test suites) in separate tables, because they measure different things and routinely rank the same models in a different order.</p>
+<p>What we do not do: run a benchmark once and call it a result, average two leaderboards into a fake composite score, or describe a model as "best" when the confidence intervals overlap. When a benchmark has saturated and no longer separates the top models, the article says so.</p>
+
+<h3 id="cost-method">Costs: modelled per request, with the arithmetic on the page</h3>
+<p>A headline "$ per 1M output tokens" hides tokenizer inflation, long-context multipliers, cache discounts and retry rates. We model the whole request: request count, input and output tokens, thinking tokens billed as output, tier, and the retry or escalation rate. The calculator on each cost article runs the identical formula in your browser, so a disagreement becomes a visible input you can change rather than a number you have to trust.</p>
+
+<h3 id="reproducibility">Reproducibility</h3>
+<p>Each benchmark article states the environment: the hardware or provider, the model version string, the date of the run, the number of samples, and the exact prompt or test harness where it can be shared. Where a vendor changes a model silently under the same name, the article records the version string it measured.</p>
+
+<h3 id="independence">Editorial independence and paid placements</h3>
+<p>No model provider, SaaS vendor or agency has ever paid for a placement, a score, a ranking or a conclusion on this site, and none reviews an article before publication. We buy our own API credits and our own subscriptions. If a vendor provides access for a test, the article discloses it in the disclosure block at the bottom of the piece.</p>
+<p>Advertising and affiliate revenue never enter the ranking logic. An ad or an affiliate link is never inserted inside a results table, a verdict or the method section. If a company buys ads on this site, that fact is not a reason to include it in an article, and refusing to buy ads is not a reason to leave it out.</p>
+
+<h3 id="affiliate-disclosure">FTC affiliate and advertising disclosure</h3>
+<p>StackSignal may participate in affiliate and referral programs run by the vendors it writes about. When a link is an affiliate link it is marked <code>rel="sponsored"</code> in the HTML, it opens in a new tab, and the article it appears in says so in plain language at the foot of the page. If you click one and buy a paid plan, the vendor may pay us a commission. The price you pay is the same either way, and the commission does not change a score, a verdict or which model we recommend.</p>
+<p>No affiliate or referral links are active on this page. Every provider link goes to that provider's own pricing, documentation or signup page, and StackSignal earns nothing from it.</p>
+<p>Display advertising, when it is enabled, is served by Google AdSense and labelled as advertising. Ads are never disguised as links, recommendations or article content. Read the <a href="/privacy.html">privacy policy</a> for what advertising cookies do and how to opt out.</p>
+
+<h3 id="corrections">Corrections policy</h3>
+<p>Prices move fast. Gemini 4 Carbon, for example, moved from $2/$10 to $4/$20 per million tokens on December 1, 2026, which invalidated half the cost posts published in November. Every article carries the date its numbers were checked. When a figure changes, we update the article, change the <em>Last verified</em> date, and note the change in the article's changelog rather than editing it quietly. When a correction changes a conclusion, the correction is credited by name unless the reader asks otherwise.</p>
+<p>To report an error, open an issue on the repository or use the <a href="/contact.html">contact page</a>. Factual challenges are answered within two business days. Articles that cannot be defended with a primary source are corrected or withdrawn; they are not left up with a note.</p>
+
+<h3 id="ai-use">Use of AI tools in the writing</h3>
+<p>Language models are used for research triage, drafting and editing. They are not used to invent measurements, quotes or sources, and no number reaches a page without being read from the primary source by a person. When a published figure came from a model run rather than a vendor page, the article says which model, which version and when. Errors that slip through under this policy are corrected in public, which is the point of publishing the method.</p>
 
 <h2 id="who-writes-this">Who writes this</h2>
-<p>StackSignal is written and maintained by a working software engineer who got tired of benchmark posts that could not be reproduced and invoices that did not match the pricing table. The writing, the tests and the code are one person's, which is why the methodology is spelled out in public: you should be able to check the work without trusting the author.</p>
+<p>StackSignal is written and maintained by one software engineer who pays these bills and got tired of benchmark posts that could not be reproduced. The byline is the publication name, <strong>StackSignal Research</strong>, and the operator is the person behind the GitHub account <a href="https://github.com/soliarkim-afk" rel="noopener noreferrer">@soliarkim-afk</a>, which is where the code, the data files and every correction live. One person doing the writing, the tests and the code is why the methodology is spelled out in public: you should be able to check the work without trusting the author.</p>
 
 <h2 id="contact">Contact</h2>
-<p>The fastest route is a GitHub issue on the site repository: <a href="https://github.com/soliarkim-afk/soliarkim-afk.github.io/issues">github.com/soliarkim-afk/soliarkim-afk.github.io/issues</a>. Use it for corrections, data requests, or a workload you want tested. For anything that should not be public, say so in the issue and we will move it to email.</p>
-<p class="small">Last updated December 13, 2026.</p>
+<p>The fastest route for corrections, data requests or a workload you want tested is the <a href="/contact.html">contact page</a>, which opens a GitHub issue on the site repository. Every route, including privacy requests, is listed there with a response time.</p>
+
+<p class="small">Last updated December 13, 2026. Method changes are dated here and in the site changelog.</p>
 
         </div>
       </div>
@@ -132,17 +162,18 @@
       <h2>Site</h2>
       <ul>
         <li><a href="https://soliarkim-afk.github.io/feed.xml">RSS feed</a></li>
-        <li><a href="https://soliarkim-afk.github.io/about.html">About</a></li>
+        <li><a href="https://soliarkim-afk.github.io/about.html">About &amp; editorial policy</a></li>
+        <li><a href="https://soliarkim-afk.github.io/contact.html">Contact</a></li>
         <li><a href="https://soliarkim-afk.github.io/privacy.html">Privacy Policy</a></li>
-        <li><a href="https://github.com/soliarkim-afk/soliarkim-afk.github.io/issues">Corrections &amp; contact</a></li>
+        <li><a href="https://github.com/soliarkim-afk/soliarkim-afk.github.io/issues" rel="noopener noreferrer">Corrections</a></li>
       </ul>
     </div>
   </div>
   <div class="wrap site-footer__legal">
     <p>© <span data-year>2026</span> StackSignal. Independent testing. Prices and benchmark scores change, so always confirm on the provider's page before you commit budget.</p>
-    <p>Some posts may contain affiliate links or advertising; when they do, it is disclosed in the article. Ads never influence a ranking.</p>
+    <p>Advertising and affiliate links are disclosed wherever they appear, and neither can buy a placement or a ranking. Read the <a href="https://soliarkim-afk.github.io/about.html#independence">editorial policy</a>.</p>
   </div>
 </footer>
-<script src="https://soliarkim-afk.github.io/assets/app.js?v=20261213d" defer></script>
+<script src="https://soliarkim-afk.github.io/assets/app.js?v=20261213e" defer></script>
 </body>
 </html>

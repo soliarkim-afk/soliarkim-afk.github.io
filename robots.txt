@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /drafts/
+Disallow: /research/
 
 Sitemap: https://soliarkim-afk.github.io/sitemap.xml

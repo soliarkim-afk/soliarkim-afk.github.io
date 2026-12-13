@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | {{SITE_NAME}}</title>
+<meta name="description" content="That page does not exist on {{SITE_NAME}}. Head back to the benchmark index.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="{{BASE_URL}}/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{BASE_URL}}/assets/style.css?v={{ASSET_VER}}">
+{{HEAD_SCRIPTS}}
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+{{HEADER}}
+<main id="main">
+  <section class="notfound">
+    <div class="wrap">
+      <p class="notfound__code">Error 404</p>
+      <h1>This page was deprecated without a migration path.</h1>
+      <p>No benchmark here, and no redirect either. The index below is still the best place to start.</p>
+      <div class="notfound__actions">
+        <a class="btn btn--primary" href="{{BASE_URL}}/">Back to the index</a>
+        <a class="btn" href="{{BASE_URL}}/#posts">Browse posts</a>
+        <a class="btn btn--ghost" href="{{REPO}}/issues">Report a broken link</a>
+      </div>
+    </div>
+  </section>
+</main>
+{{FOOTER}}
+<script src="{{BASE_URL}}/assets/app.js?v={{ASSET_VER}}" defer></script>
+</body>
+</html>

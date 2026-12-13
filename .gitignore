@@ -7,3 +7,7 @@ __pycache__/
 
 # Variable fonts downloaded by scripts/make-covers.py are not committed
 work/fonts/
+
+# Working drafts are not published: they contain unfinished copy and duplicate
+# the published post once it ships. Keep them local; commit only content/posts/.
+drafts/

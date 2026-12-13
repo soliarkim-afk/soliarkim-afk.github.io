@@ -1,0 +1,911 @@
+{
+  "site": "StackSignal",
+  "generated": "2026-12-13",
+  "updated": "2026-12-13",
+  "window": "2026-12-01..2026-12-13",
+  "method": "web_search + X search + direct fetch of primary sources; every price, benchmark, capex figure and regulation cited was read on the source page on 2026-12-13 unless the source string says otherwise. priority_score = cpc(30) + trend(25) + tool(20) + data(25).",
+  "pillars": [
+    "AI Models",
+    "Automation",
+    "SaaS & Tools"
+  ],
+  "verticals": {
+    "Fintech & B2B payment rails": "Merchant of record, card acquiring, treasury, agentic payments",
+    "Cloud security & compliance automation": "SOC 2 platforms, identity/passkeys, post-quantum migration, supply chain",
+    "Bare-metal vs serverless & database TCO": "Hosting, self-hosting, serverless, Postgres/SQLite, object storage",
+    "AI hardware, edge compute & robotics": "Apple Silicon, DGX-class workstations, humanoids, smart glasses"
+  },
+  "series": {
+    "Big Tech Teardown": "7 topics: one leader, one move, one number, one consequence (Stratechery x SemiAnalysis format, playbook section 4.3).",
+    "Consumer Agent Watch": "Personal AI assistant pricing and delegation economics."
+  },
+  "topics": [
+    {
+      "id": 1,
+      "title": "GPT-6.3 Astra vs Claude Fable 5.2 vs Gemini 4 Neon: the cost-per-task table that decides your stack",
+      "slug": "2026-12-gpt-6-3-astra-vs-fable-5-2-vs-gemini-4-neon-cost-per-task",
+      "category": "AI Models",
+      "cpc_rationale": "Enterprise AI API and cloud-compute keywords sit in the $8-40 CPC band (B2B enterprise SaaS & cloud CPC $10-40, RPM $45-110; software/SaaS avg CPC ~$3.80, RPM $30-65). The page targets 'AI API pricing', 'LLM cost per task', 'GPT-6.3 Astra pricing' — buyer-intent queries from teams about to commit to a vendor.",
+      "trend_signal": "OpenAI shipped GPT-6.3 Astra on 11 Dec 2026; it hit 1,732 points / 984 comments on HN on 11 Dec, and 'GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task' (Artificial Analysis) hit 513 points the same day. OpenAI's launch page itself publishes a 9-benchmark table with dollars per task: Terminal-Bench 4.1 Astra 67.3% at $4.40 vs Fable 5.2 65.8% at $49.98.",
+      "interactive_tool_idea": "Cost-per-task calculator: pick a benchmark row (Vals Index v2.3, Terminal-Bench 4.1, FrontierCode-AA 2.0, Code Migration, Harvey Legal), set monthly task volume and an effort multiplier, and compare total monthly spend plus cost per resolved task using published pass rates. Outputs $/task, $/month, and 'tasks per $1,000'.",
+      "svg_diagrams": [
+        "Figure 1: scatter of 5 models on accuracy (%) vs cost per task ($), with the efficiency frontier marked and the Astra/Fable gap annotated (67.3% vs 65.8% for 11.4x the cost).",
+        "Figure 2: routing flowchart — deterministic/testable task → Astra medium effort; ambiguous/schema/money task → Fable 5.2; high-volume extraction → Gemini 4 Neon or below; guard-rail box for escalation after two failures."
+      ],
+      "primary_sources": [
+        "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "https://developers.openai.com/api/docs/pricing",
+        "https://platform.claude.com/docs/en/about-claude/pricing",
+        "https://aistudio.google.com/docs/pricing",
+        "https://artificialanalysis.ai/models/gpt-6-3-astra"
+      ],
+      "priority_score": 96,
+      "priority_breakdown": {
+        "cpc": 29,
+        "trend": 25,
+        "tool": 20,
+        "data": 22
+      },
+      "verified_facts": "Astra $8/$40, 1M context, 44.6k output tokens per AA Intelligence Index task, $6.13 cost per task, 115.16s TTFT at 57 tok/s; Fable 5.2 $8/$40; Neon $3/$15; Opus 5.5 $4/$20. OpenAI's per-task dollars come from the model's own launch table and are not independent.",
+      "risk_note": "OpenAI's cost-per-task figures are self-reported; label them vendor-reported and pair with Artificial Analysis's independent $6.13/task."
+    },
+    {
+      "id": 2,
+      "title": "Gemini 4's cache writes cost 1.25x from 12 January 2027 — and Flash doubles on 1 January. The break-even hit rate",
+      "slug": "2027-01-gemini-4-price-changes-cache-write-1-25x-break-even",
+      "category": "AI Models",
+      "cpc_rationale": "Targets 'Gemini API pricing', 'Gemini 4 cost', 'prompt caching pricing' — developer-infrastructure queries in the cloud/enterprise band ($10-40 CPC; cloud hosting CPC $8-25). Time-boxed price-change content also earns recurring traffic from teams searching 'why did my Gemini bill go up'.",
+      "trend_signal": "Google's own pricing page carries three dated changes: Gemini 4 Argon is deprecated on 15 Dec 2026 and routes to Carbon at $4/$20; Gemini 3.8 Flash rises from $0.75/$3.75 to $1.50/$7.50 on 1 Jan 2027; from 12 Jan 2027 cache writes on all Gemini 4 models cost 1.25x base input, with a default 5-minute TTL for the 95% read discount. HN ran three separate pricing/cost stories above 500 points in the first 11 days of December.",
+      "interactive_tool_idea": "Cache economics simulator: inputs = monthly requests, input tokens, output tokens, cache hit rate, TTL (5m/1h), and price scenario (today vs 2027-01-12); outputs = current bill, post-change bill, break-even hit rate, and 'reuses needed to pay back one cache write'.",
+      "svg_diagrams": [
+        "Figure 1: timeline of the three dated changes (15 Dec 2026, 1 Jan 2027, 12 Jan 2027) with the affected models and prices.",
+        "Figure 2: cost vs cache-hit-rate curve, two lines (before/after 12 Jan), with the crossing point marked and a shaded 'caching still wins' band."
+      ],
+      "primary_sources": [
+        "https://aistudio.google.com/docs/pricing",
+        "https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes",
+        "https://aistudio.google.com/docs/models/gemini-4-argon"
+      ],
+      "priority_score": 94,
+      "priority_breakdown": {
+        "cpc": 28,
+        "trend": 25,
+        "tool": 20,
+        "data": 21
+      },
+      "verified_facts": "Carbon $4/$20; Neon $3/$15; Hydrogen $1.50/$7.50 (intro); 3.8 Flash $0.75/$3.75 through 2026-12-31 then $1.50/$7.50; cache read $0.20 (0.05x) on Carbon/Neon; cache writes 1.25x from 2027-01-12; Argon deprecated 2026-12-15.",
+      "risk_note": "Publish in the first week of January 2027 while the search spike is live; schedule a refresh on both dates."
+    },
+    {
+      "title": "Musk's $51.3B GPU lease: SpaceX is landlord and tenant of the same 2.5 GW",
+      "slug": "2026-12-spacex-xai-51b-vera-rubin-lease-colossus-2-economics",
+      "category": "AI Models",
+      "series": "Big Tech Teardown",
+      "leader": "Elon Musk",
+      "company": "SpaceX / xAI",
+      "cpc_rationale": "GPU-cloud, data-centre and infrastructure-finance keywords sit in the top technical CPC band (cloud hosting CPC $8-25; B2B cloud RPM $45-110). The story also targets 'GPU rental prices' and 'AI capex', which draw infrastructure and financial advertisers.",
+      "trend_signal": "A 4 December 2026 filing says an Apollo-managed entity will buy up to $51.3B of Nvidia Vera Rubin GPU pods and lease them to SpaceX for about five years: $43.6B financed at a weighted-average 8.28%, with rent of about $12.5B in the first full year. Musk said on 6 December that Colossus 2, estimated by Epoch AI at 1,246 MW of IT power (above Amazon's New Carlisle at 1,037 MW and Stargate Abilene at 824 MW), would roughly double within 30 days. SpaceX's Q3 10-Q lists $37.84B of non-cancelable commitments ($25.57B due in 2027), installed nameplate compute of 1.7 GW at 30 September, and a target of 2.5-3 GW by year-end; SemiAnalysis says B300/GB300 rental prices eased 10% in November.",
+      "interactive_tool_idea": "Landlord-and-tenant model: GW of capacity, rent per GW-year, utilisation split between internal Grok work and external customers, GPU rental spot-price change, and cost of capital; outputs = revenue, lease cost, margin per GW, break-even utilisation, and the spot-price decline that turns the lease negative.",
+      "svg_diagrams": [
+        "Figure 1: money-flow map — Apollo entity -> Vera Rubin hardware -> SpaceX lease -> Grok internal use / external cloud customers -> revenue, with the 8.28% financing loop drawn explicitly.",
+        "Figure 2: gigawatt timeline — Epoch AI's building schedule (1,246 MW now, 1,511 MW Feb 2027, 1,776 MW Mar 2027) vs Musk's claimed ~2.49 GW in 30 days, with the capex per GW annotated."
+      ],
+      "primary_sources": [
+        "https://www.tikr.com/blog/musk-says-colossus-2-doubles-within-30-days-its-already-bigger-than-amazons-and-openais-largest-sites",
+        "https://i10x.ai/news/colossus-2-double-30-days-musk-gb300-rent-epoch",
+        "https://qz.com/spacex-ai-business-by-the-numbers",
+        "https://ai-oriens.com/en/news/xai-colossus-2-double/"
+      ],
+      "priority_score": 93,
+      "priority_breakdown": {
+        "cpc": 28,
+        "trend": 25,
+        "tool": 19,
+        "data": 21
+      },
+      "verified_facts": "$51.3B hardware purchase, ~5-year lease, $43.6B financed at 8.28%, ~$12.5B first-year rent (4 Dec 2026 filing, reported); Q3 Super Intelligence revenue $7.5B and xAI operating profit $431M (TechCrunch/Bloomberg Opinion via qz); 1.7 GW installed at 30 Sep; Colossus 2 1,246 MW IT power (Epoch AI, 27 Nov); $37.84B non-cancelable commitments, $25.57B due 2027 (10-Q); B300/GB300 rental prices -10% in November (SemiAnalysis).",
+      "risk_note": "Musk's doubling claim is his own outlook, not a company disclosure; Epoch's megawatt figures are satellite-based estimates. Label both.",
+      "id": 3
+    },
+    {
+      "title": "A Mac Studio or an API key? The token volume where local inference pays",
+      "slug": "2026-12-apple-silicon-local-llm-vs-api-break-even",
+      "category": "AI Models",
+      "theme": "AI hardware, edge compute & robotics",
+      "cpc_rationale": "Apple-hardware and local-AI keywords sit in the technology/software band ($3.80 average CPC, RPM $25-45) with strong affiliate intent; the article also targets 'LLM API cost', which draws cloud advertisers.",
+      "trend_signal": "On a 64 GB M4 Max Mac Studio ($3,499), MLX runs a 4-bit Qwen3-30B-A3B at 1,753.9 prompt tokens/s and 113.33 generated tokens/s; at a 4:1 input/output mix that is 90.05 effective output tokens/s, or about 7.78 million output tokens a day at full duty. Charging the machine over 36 months with a 35% residual gives $63.18 a month plus about $0.72 of idle power. Break-even against GPT-5.6 Luna is 1.09 million output tokens a day (14% of measured capacity), against Gemini 3.5 Flash-Lite 584k, against Gemini 3.7 Flash 318k, and against GPT-5.6 Terra 107k.",
+      "interactive_tool_idea": "Local-vs-API break-even: hardware price, useful life, residual value, electricity rate, tokens per day, input/output ratio, API model price and a quality-acceptance discount for the local model; outputs = monthly local cost, break-even tokens/day, the share of measured capacity needed, and the payback period.",
+      "svg_diagrams": [
+        "Figure 1: monthly cost vs output tokens per day for local hardware and four API models, with break-even points marked.",
+        "Figure 2: memory bandwidth vs measured generation speed for M4 Max, M3 Ultra, M5 Max and M5 Ultra, showing why bandwidth is the ceiling."
+      ],
+      "primary_sources": [
+        "https://vynaris.com/blog/self-hosting-vs-api-apple-silicon-token-break-even",
+        "https://ecorpit.com/local-llm-apple-silicon-vs-cloud-api-break-even-2026/",
+        "https://llmconfigurator.com/en/benchmarks/cost",
+        "https://jonnyzzz.com/blog/2026/02/09/local-ai-cost-return/"
+      ],
+      "priority_score": 91,
+      "priority_breakdown": {
+        "cpc": 25,
+        "trend": 24,
+        "tool": 21,
+        "data": 21
+      },
+      "verified_facts": "Mac Studio 64 GB M4 Max $3,499; MLX Qwen3-30B-A3B 4-bit 1,753.9 prompt / 113.33 gen tok/s; 4:1 mix = 90.05 tok/s, 7.78M output/day ceiling; $63.18/mo capital + $0.72 idle power; electricity $0.1811/kWh, 100 W active; break-even vs GPT-5.6 Luna 1.09M/day, Gemini 3.5 Flash-Lite 584k, Gemini 3.7 Flash 318k, GPT-5.6 Terra 107k; existing hardware incremental $0.0528 per 4M-in/1M-out bundle.",
+      "risk_note": "A local 30B MoE is not the same product as a frontier API; the model must include a quality-acceptance factor or the comparison misleads.",
+      "id": 4
+    },
+    {
+      "title": "Trainium 4 is 10x Trainium 3. The $/token math that decides whether Nvidia's premium survives",
+      "slug": "2026-12-trainium-4-tpu-v7-vs-nvidia-cost-per-token",
+      "category": "AI Models",
+      "series": "Big Tech Teardown",
+      "leader": "Andy Jassy",
+      "company": "Amazon AWS",
+      "cpc_rationale": "GPU/accelerator and cloud-pricing keywords (cloud hosting CPC $8-25; B2B cloud $10-40). Silicon-choice content attracts high-value infrastructure buyers.",
+      "trend_signal": "At re:Invent 2026 AWS unveiled Trainium 4 with 10x the compute, 5x the memory bandwidth, 2x the memory capacity and 2x the power efficiency of Trainium 3, production in the second half of 2027 and external availability late in 2027. SemiAnalysis InferenceX puts owning cost at $1.03/chip-hour for TPU v7, $2.31 for GB300 NVL72 and $3.61 for Vera Rubin NVL72; at 200 tok/s/user on Qwen3.5-397B, TPU v7 FP8 delivers 1.85x the tokens per $1 of external TCO of GB300 FP8, while GB300 FP4 leads at higher interactivity.",
+      "interactive_tool_idea": "Silicon-mix TCO: request rate, interactivity target, share of traffic on Trainium/TPU/GB300/Vera Rubin, precision and utilisation; outputs = blended $/M tokens, capacity needed per vendor, and the interactivity point where the cheapest chip changes.",
+      "svg_diagrams": [
+        "Figure 1: tokens per dollar vs interactivity frontier for Trainium-class, TPU v7, GB300 FP8/FP4 and Vera Rubin, with the crossover points labelled.",
+        "Figure 2: the stack — chip, system, network, software — with lock-in arrows showing where switching costs actually sit."
+      ],
+      "primary_sources": [
+        "https://finance.yahoo.com/technology/article/amazon-aws-ceo-matt-garman-says-the-ai-crunch-is-getting-worse-far-more-demand-than-supply-165215380.html",
+        "https://inferencex.semianalysis.com/hardware/tpu-v7-ironwood-vs-gb300-nvl72-agentx-results",
+        "https://inferencex.semianalysis.com/compare-per-dollar"
+      ],
+      "priority_score": 90,
+      "priority_breakdown": {
+        "cpc": 27,
+        "trend": 23,
+        "tool": 20,
+        "data": 20
+      },
+      "verified_facts": "Trainium 4: 10x compute, 5x memory bandwidth, 2x memory capacity, 2x power efficiency vs Trainium 3; production 2H 2027; external late 2027. TPU7x $1.03/$1.21/$2.00 per chip-hr; GB300 $2.31/GPU-hr; Vera Rubin $3.61/chip-hr; TPU 1.85x/2.17x tokens per $ vs GB300 FP8 at 200 tok/s/user.",
+      "risk_note": "Trainium 4 figures are vendor comparisons against Trainium 3, not independent benchmarks; InferenceX numbers are interpolated and TCO-basis dependent.",
+      "id": 5
+    },
+    {
+      "title": "Samsung's HBM ASP is forecast to rise 150% in 2027. Here is what that does to a GPU-hour",
+      "slug": "2027-samsung-hbm4-asp-150-memory-cost-gpu-hour",
+      "category": "AI Models",
+      "series": "Big Tech Teardown",
+      "leader": "Jay Y. Lee",
+      "company": "Samsung Electronics",
+      "cpc_rationale": "Semiconductor, memory and GPU-cloud keywords sit at the top of the technical CPC band; enterprise hardware buyers and investors are the audience (cloud/GPU CPC $10-40).",
+      "trend_signal": "KB Securities (1 December 2026) reports memory inventory below 10 days, DRAM demand fulfilment of 50-60% and NAND 60-70%, HBM rising to 32% of DRAM capacity in 2027 from 22%, and DRAM bit demand growth of 26% against supply growth of at most 20%. It says Samsung completed 2027 HBM4 price negotiations at the highest price among the three suppliers and forecasts Samsung's blended HBM ASP up 150% in 2027, while TrendForce forecasts a 121% industry-wide blended increase; HBM4E is expected at roughly twice HBM4's price. Samsung is investing 46 trillion won in an HBM packaging plant at Onyang for June 2028, and Jay Y. Lee has put HBM4E at the centre of the comeback.",
+      "interactive_tool_idea": "Memory-cost pass-through: HBM GB per GPU, $/GB today and in 2027, HBM share of system BOM, and GPU-hour volume; outputs = added $/GPU-hour, added $/M tokens, and the ASP increase a buyer can absorb before switching to older silicon.",
+      "svg_diagrams": [
+        "Figure 1: supply chain map — wafers -> HBM stacks -> GPU/ASIC packages -> server -> GPU-hour, with the 2027 ASP change propagating at each step.",
+        "Figure 2: cost waterfall from HBM ASP to $/M tokens, with the memory share highlighted against compute, power and networking."
+      ],
+      "primary_sources": [
+        "https://www.chosun.com/english/market-money-en/2026/12/01/PFEYRTO5RZB5NFNL34BWX74H5Y/",
+        "https://en.sedaily.com/business/2026/12/02/memory-inventories-fall-below-10-days-samsung-hbm-prices",
+        "https://www.vlsi.kr/ja/samsung-hbm-asp-150-forecast-ja/",
+        "https://diesignal.com/articles/samsung-puts-46-trillion-won-behind-hbm4e-mass-production",
+        "https://ryzm.app/articles/samsung-investor-meeting-hbm-dram-long-term-contracts-december-11-2026/"
+      ],
+      "priority_score": 89,
+      "priority_breakdown": {
+        "cpc": 27,
+        "trend": 23,
+        "tool": 19,
+        "data": 20
+      },
+      "verified_facts": "Inventory <10 days; DRAM fulfilment 50-60%, NAND 60-70%; HBM 32% of DRAM capacity 2027 (22% 2026); DRAM demand +26% vs supply <=+20%; Samsung HBM4 at highest price of three suppliers; blended HBM ASP +150% (KB) vs +121% industry (TrendForce); HBM4E ~2x HBM4; 46T won Onyang plant, June 2028; Samsung HBM shipments +50%+ in 2027 (Goldman/Samsung meeting, 10 Dec).",
+      "risk_note": "The +150% is a blended-ASP forecast driven by HBM4 mix, not a disclosed contract price; no supplier has published 2027 contract prices. This distinction is the article's credibility test.",
+      "id": 6
+    },
+    {
+      "title": "Robot labor at $25 an hour: the Figure and Optimus math that decides a factory",
+      "slug": "2026-12-humanoid-robot-cost-per-hour-optimus-figure",
+      "category": "AI Models",
+      "theme": "AI hardware, edge compute & robotics",
+      "cpc_rationale": "Industrial-automation, robotics and manufacturing keywords carry solid B2B CPC ($3-15) with high contract value; the article also attracts capex and insurance advertisers.",
+      "trend_signal": "Figure's commercial deal with BMW is structured at roughly $25 per robot-operating-hour under a robot-as-a-service model, with about 40 units at the plant and BotQ producing around one robot an hour. Tesla targets $20,000-$30,000 per Optimus at scale (current V3 cost is reported above $60,000), an effective $0.51 per hour against a $46.30 loaded human rate, and payback of 2.4-3.3 months against a $110,000 worker. US manufacturing labor runs $95,000-$160,000 fully loaded a year; automotive plants $38-52 an hour.",
+      "interactive_tool_idea": "Robot-vs-human cost model: loaded hourly wage, shifts, uptime, supervision and maintenance per hour, robot price or RaaS rate, useful life and residual value; outputs = cost per productive robot-hour, payback months, annual saving per workstation, and the wage floor below which the robot never pays back.",
+      "svg_diagrams": [
+        "Figure 1: cost per productive hour stacked — capital or lease, supervision, maintenance, energy — against a loaded human wage band.",
+        "Figure 2: payback months vs loaded wage for buy and RaaS at 50% and 90% uptime, with US, China, Mexico and India wage lines."
+      ],
+      "primary_sources": [
+        "https://aibusiness.vc/robots/humanoid-robots-25-dollars-per-hour-bmw-figure-raas-2026",
+        "https://airtrain.ai/business/the-economics-of-figure-ais-bmw-rollout-versus-tesla-optimus/",
+        "https://www.robotcompany.net/journal/Humanoid-economics-2026",
+        "https://valueaddvc.com/blog/tesla-optimus-vs-figure-02-the-humanoid-robot-race-scoreboard-mid-2026"
+      ],
+      "priority_score": 89,
+      "priority_breakdown": {
+        "cpc": 24,
+        "trend": 24,
+        "tool": 21,
+        "data": 20
+      },
+      "verified_facts": "Figure at BMW ~$25/robot-hour RaaS, ~40 units, BotQ ~1 robot/hour, 1,000+ Figure 03 units; Figure target price below $20,000 (~$24,760 quoted); Tesla Optimus target $20-30K, V3 cost >$60K, ~500 Gen 2 internal units Q2 2026, 0 commercial; target $0.51/hr vs $46.30/hr human; payback 2.4-3.3 months vs $110K worker; US manufacturing loaded $95-160K/yr; automotive $38-52/hr.",
+      "risk_note": "Figure has not published a firm retail price and Tesla has no commercial Optimus customers; both sets of numbers are targets or early contracts. Say so plainly.",
+      "id": 7
+    },
+    {
+      "title": "DGX Spark vs Mac Studio: bandwidth decides the token bill",
+      "slug": "2026-12-dgx-spark-vs-mac-studio-local-inference",
+      "category": "AI Models",
+      "theme": "AI hardware, edge compute & robotics",
+      "cpc_rationale": "GPU-workstation and local-inference keywords draw hardware and cloud advertisers ($3.80 average tech CPC, RPM $25-45; cloud/GPU $10-40). Buyers compare $5,000-$20,000 purchases.",
+      "trend_signal": "DGX Spark launched at $3,999, rose to $4,699 in February 2026 and was reported around $6,950 for the 128 GB model by October, with a 64 GB OEM version from $4,999. Its 128 GB of unified memory moves at 273 GB/s, against 614 GB/s on a 128 GB M5 Max Mac Studio ($5,399) and 1,228 GB/s on an M5 Ultra. Measured decode: a 35B MoE runs around 58-61 tokens/s on Spark, while a dense 70B Q4 falls to about 4.5-5 tokens/s; a matched DeepSeek V4 Flash test gives the M5 Max 39.4 tokens/s against Spark's 18.1 at a 2K prompt, while Spark reads a 64K prompt faster (823 tokens/s vs 398).",
+      "interactive_tool_idea": "Workstation TCO model: model size and sparsity, target context length, tokens per day, machine price, useful life, power draw and utilisation; outputs = cost per million generated tokens, prefill time per 64K-token request, and the model-size ceiling that fits each memory pool.",
+      "svg_diagrams": [
+        "Figure 1: memory bandwidth vs measured generation speed for Spark, M5 Max and M5 Ultra, with the roofline for a 70B dense and a 10B-active MoE.",
+        "Figure 2: cost per million output tokens at 10%, 50% and 100% utilisation for each machine, against a frontier API line."
+      ],
+      "primary_sources": [
+        "https://particula.tech/blog/dgx-spark-vs-mac-studio",
+        "https://instocktracker.com/blog/mac-studio-vs-dgx-spark",
+        "https://www.lucebox.com/compare/dgx-spark/vs-mac-studio",
+        "https://presenc.ai/research/nvidia-dgx-spark-vs-mac-studio-m5-max"
+      ],
+      "priority_score": 87,
+      "priority_breakdown": {
+        "cpc": 25,
+        "trend": 23,
+        "tool": 20,
+        "data": 19
+      },
+      "verified_facts": "DGX Spark $3,999 launch, $4,699 Feb 2026, ~$6,950 reported Oct 2026 for 128 GB; 64 GB OEM $4,999 from Oct 23; 273 GB/s; 140 W TDP; 128 GB. M5 Max 128 GB $5,399, 614 GB/s; M5 Ultra 96 GB $5,499, 256 GB $10,799, 512 GB $22,299, 1,228 GB/s. Spark: 35B MoE ~58-61 tok/s, 70B dense ~4.5-5 tok/s, GPT-OSS 120B 60.6 at 2K / 40.6 at 32K; prefill 825 tok/s at 2K, 823 at 64K. Matched ds4: M5 Max 39.35 vs Spark 18.05 tok/s at 2K.",
+      "risk_note": "Spark prices moved three times in 2026 and vendor stores were unreliable at check time; timestamp every price and avoid a single 'today' figure.",
+      "id": 8
+    },
+    {
+      "title": "Cost per usable second: Happy Wan, Veo 3.1, Kling 4.0 and Runway in one table",
+      "slug": "2026-12-ai-video-cost-per-second-happy-wan-veo-kling-runway",
+      "category": "AI Models",
+      "theme": "Next-gen AI video & creative models",
+      "cpc_rationale": "Creative-tool and AI-video keywords carry solid consumer/prosumer CPC ($3-8) with very high search volume, and creative SaaS RPM runs $10-28. Studios and agencies searching 'AI video pricing' are buying seats and API credits.",
+      "trend_signal": "Alibaba's Happy Wan arrived on 7 December 2026 (up to 45 seconds, 1080p, native audio, up to 70 references) and went straight to #1 on Higgsfield Arena with 1,193 points, 60 ahead of Seedance 2.5, on 38,718 votes; Artificial Analysis's blind arena tells a different story, ranking Wan 3.0 #2 and Kling 4.0 #11. Prices per second now span roughly 40x: Veo 3.1 Standard $0.20 silent / $0.40 with audio, Fast $0.08-0.12, Runway Gen-4 Turbo $0.05 flat and Gen-4.5 $0.12, Kling 4.0 $0.157-0.235, Happy Wan $0.041-0.165 on Alibaba Cloud but 3.5-6.75 Higgsfield credits per second in-app, and MAGI-2 $0.08 with audio. Higgsfield's X timeline in the days after launch was dominated by creator films tagged 'Model: Happy Wan' (Higgsfield RUN:TIME hackathon entries on 13 December), which is the demand signal the price table is answering.",
+      "interactive_tool_idea": "Cost-per-usable-second calculator: target duration, resolution, audio on/off, model, references, retake rate (clips generated per usable clip), and batch discount; outputs = list cost per generated second, true cost per finished second, cost per finished minute, and the retake rate at which a cheaper model stops being cheaper.",
+      "svg_diagrams": [
+        "Figure 1: per-second price ladder by model and audio setting (log scale), with resolution premiums marked.",
+        "Figure 2: cost per usable second vs retake rate for three models, showing the crossover where a 2x-priced model that needs fewer retakes wins."
+      ],
+      "primary_sources": [
+        "https://www.datacamp.com/blog/happy-wan",
+        "https://higgsfield.ai/blog/happy-wan-on-higgsfield",
+        "https://dev.runway.com/pricing",
+        "https://json2video.com/video-models/",
+        "https://www.aitoolbox.hk/articles/best-ai-video-generation-api-pricing-2026-veo-vs-sora-vs-runway-vs-kling-vs-luma/",
+        "https://honeyvid.ai/learn/ai-video-model-finder/",
+        "https://x.com/poruru_ai/status/2132082377195483240"
+      ],
+      "priority_score": 86,
+      "priority_breakdown": {
+        "cpc": 23,
+        "trend": 24,
+        "tool": 20,
+        "data": 19
+      },
+      "verified_facts": "Happy Wan: $0.041/$0.083/$0.165 per second at 480p/720p/1080p (US, Frankfurt, Beijing), Singapore $0.05/$0.10/$0.20; 45s 1080p ~$7.43; Higgsfield 3.5 credits/s at 720p and 6.75 at 1080p, $59 per 1,200 credits, 45s 1080p 303.75 credits ~$14.93; Arena 1,193 (+60 vs Seedance 2.5) on 38,718 votes. Veo 3.1 $0.20/$0.40 standard, $0.08-0.12 fast, 4K audio $0.60; Runway Gen-4 Turbo $0.05, Gen-4.5 $0.12; Kling 4.0 $0.157 (720p) / $0.235 (1080p); MAGI-2 $0.08 with audio.",
+      "risk_note": "Sora's API status is contradictory in the sources: one tracker says the Sora API was discontinued on 24 September 2026 while another still lists Sora 2 pricing ($0.10/s, Pro $0.30-0.70). Verify before including Sora in the table, and treat Higgsfield's Dec 11 '60% OFF' prices as promotional with no stated end date.",
+      "id": 9
+    },
+    {
+      "title": "Meta's $799 glasses cost $554 to build. The optics, not the AI, decide the margin",
+      "slug": "2026-12-meta-ray-ban-display-unit-economics-bom",
+      "category": "AI Models",
+      "theme": "AI hardware, edge compute & robotics",
+      "cpc_rationale": "Smart-glasses and AR hardware keywords draw consumer-electronics and developer advertisers; enterprise AR/XR terms carry B2B CPC $5-20 with high product value.",
+      "trend_signal": "A Wellsenn XR teardown puts the bill of materials for the $799 Ray-Ban Display at about $553.79: optics are 45% (about $250), the waveguide alone about $150 (27%) and Qualcomm's AR1 Gen 1 about $54 (9.76%). TechInsights independently puts display-related components at 50.8% of BOM and Qualcomm at 15.7%, with the Neural Band adding 7.2%. TrendForce says Meta raised waveguide orders from about 80,000 to 150,000 units (+87.5%) within six months and targets 500,000 cumulative displays over two years, while pausing international launches for inventory; Q4 2025 Reality Labs revenue was $955M, with Display about 5% of it.",
+      "interactive_tool_idea": "Wearable unit-economics model: retail price, BOM, optics share, yield loss, channel and partner revenue split, volume and R&D amortisation; outputs = gross margin per unit, contribution per 100,000 units, and the BOM reduction or price increase needed to reach a target margin.",
+      "svg_diagrams": [
+        "Figure 1: BOM waterfall for the $799 Display — optics, display, silicon, band, assembly, other — against the retail price.",
+        "Figure 2: revenue and estimated units by product line in Q4 2025, with the Display's 5% share highlighted."
+      ],
+      "primary_sources": [
+        "https://smartglassesdaily.com/en/article/meta-ray-ban-bom-breakdown-optics-drive-cost-users-prioritize-camera-rishk",
+        "https://www.techinsights.com/blog/meta-ray-ban-display-teardown-reveals-more-meets-eye",
+        "https://displaydaily.com/metas-ray-ban-display-glasses-turn-near-eye-from-experiment-to-supply-constrained-business/",
+        "https://arinsider.co/2026/02/03/how-many-xr-devices-did-meta-sell-in-q4-2/"
+      ],
+      "priority_score": 85,
+      "priority_breakdown": {
+        "cpc": 24,
+        "trend": 21,
+        "tool": 20,
+        "data": 20
+      },
+      "verified_facts": "Ray-Ban Display $799; BOM ~$553.79 (Wellsenn XR), optics 45% (~$250), waveguide ~$150 (27%), AR1 $54 (9.76%); TechInsights display 50.8%, Qualcomm 15.7%, Neural Band 7.2%; waveguide orders 80k→150k (+87.5%), target 500k cumulative; Q4 2025 MRL revenue $955M, Display ~5% (~$47.8M, ~79,716 units at $799 with revenue split); Ray-Ban Meta ~45% (~$429.8M, ~2.6M units at $329).",
+      "risk_note": "BOM is not total cost (R&D, tooling, marketing, returns are excluded) and Meta shares revenue with EssilorLuxottica; unit counts are third-party estimates, not disclosures.",
+      "id": 10
+    },
+    {
+      "title": "Your laptop or someone else's container: the real latency and cost of running AI agents locally vs in the cloud",
+      "slug": "2026-12-local-vs-cloud-agent-execution-cost-latency-security",
+      "category": "Automation",
+      "theme": "Local vs cloud agent execution",
+      "cpc_rationale": "Developer-infrastructure, sandbox and security keywords sit in the high-CPC band (cloud hosting CPC $8-25; enterprise cloud/B2B SaaS $10-40; cyber insurance $52.14). Buyers searching 'agent sandbox', 'Claude Code security' or 'cloud runner cost' are platform and security leads with budget.",
+      "trend_signal": "Both major coding agents now ship two execution surfaces. Claude Cowork (launched 12 January 2026, Claude Desktop, Max plans first) turned out to be Claude Code running inside a full Ubuntu 22.04 ARM virtual machine on Apple's Virtualization Framework — 4 vCPU, 3.8 GB RAM, bubblewrap plus seccomp per session, a strict network allowlist (api.anthropic.com, pypi, npm) and DNS blocked. Codex runs locally under Seatbelt on macOS, bubblewrap on Linux and a native Windows sandbox, with network off and writes limited to the workspace by default; Codex Cloud runs in an OpenAI container with a setup phase that has network access, an agent phase that is offline by default, secrets removed before the agent starts, and results returned as a diff after 1-30 minutes. Meanwhile a December 2026 benchmark of nine agent-sandbox providers measured cold starts from 443 ms (Cloudflare) to 3,713 ms (Prime Intellect) and live rates from $0.017/hr to $0.237/hr. On 11 December a widely shared thread drew the line inside one vendor: Claude Desktop is the local mode (Chat, Claude Code, Cowork with access to your files and computer use), while Duet is a separate always-on agent on its own cloud VM that keeps working while you are offline. A 12 December analysis of 72 coding-agent runs across Claude Code, Codex and Pi reported only 2/72 difference in success but up to 5.1x cost inflation for the same model depending on the harness, and a 3.0x cost increase from subagents for zero success gain.",
+      "interactive_tool_idea": "Execution TCO and latency model: tasks per day, average task minutes, share of time waiting on the model (idle), local machine amortised cost plus electricity, cloud sandbox hourly rate and cold-start seconds, retry rate; outputs = cost per 1,000 tasks local vs cloud, wall-clock per task, and the task length where cloud wins despite cold starts. A second panel scores security posture: secrets on host, egress allowlist, blast radius, reproducibility.",
+      "svg_diagrams": [
+        "Figure 1: execution-topology comparison — host OS -> local VM (Virtualization.framework) -> bubblewrap/seccomp -> agent -> proxy allowlist, against cloud container -> setup phase (network on) -> agent phase (network off) -> diff/PR.",
+        "Figure 2: cost vs wall-clock per 1,000 tasks for local, Docker-class sandbox and hosted runner at three task lengths, with idle share shaded."
+      ],
+      "primary_sources": [
+        "https://pvieito.com/2026/01/inside-claude-cowork",
+        "https://techcrunch.com/2026/01/12/anthropics-new-cowork-tool-offers-claude-code-without-the-code/",
+        "https://deploymentsafety.openai.com/gpt-5-3-codex/actor-level-enforcement",
+        "https://learn.chatgpt.com/docs/agent-approvals-security",
+        "https://codex.danielvaughan.com/2026/04/18/codex-cli-vs-codex-cloud-when-to-use-each/",
+        "https://shattered.io/docker-vs-vm-docker-vmm-2x-faster-cloud-sandboxes-0-07-hour-dec-12/",
+        "https://dev.to/illyism/i-benchmarked-9-ai-agent-sandbox-providers-live-cold-starts-the-vcpu-lie-and-hidden-idle-billing-4d8e",
+        "https://x.com/grok/status/2131331485143535754",
+        "https://x.com/PatchOnChain/status/2131872490024833370"
+      ],
+      "priority_score": 90,
+      "priority_breakdown": {
+        "cpc": 27,
+        "trend": 24,
+        "tool": 20,
+        "data": 19
+      },
+      "verified_facts": "Cowork: Claude Code 2.1.15 inside Ubuntu 22.04 ARM VM, 4 vCPU / 3.8 GB RAM / ~10 GB disk, bubblewrap + seccomp, network allowlist only api.anthropic.com/pypi/npm, DNS blocked, sessions share /tmp but not /sessions, VirtioFS shared folder (January 2026 analysis). Codex local: Seatbelt (macOS), bubblewrap (Linux), Windows sandbox; network off and workspace-write by default. Codex Cloud: isolated container, setup phase with network, agent phase offline by default, secrets removed before agent phase, container cached up to 12 h, results as diff/PR, 1-30 min. Sandbox benchmark: cold start 443 ms-3,713 ms; Docker cloud $0.07-$1.12/hr, per-second billing, free while paused; local Docker sandboxes $0; 1,000 five-minute runs at 85% idle cost $1.42-$13.80 across providers. X, 11 Dec 2026: Claude Desktop (local) vs Duet (cloud VM, always-on), same account and memory. X, 12 Dec 2026: 72-run harness comparison, 2/72 success gap, up to 5.1x cost inflation, subagents 3.0x cost for 0% gain.",
+      "risk_note": "Cowork's internals come from a third-party reverse-engineering post, and product details change between releases; label them as observed in January 2026. Sandbox prices are list rates excluding model inference, which usually dominates the bill.",
+      "id": 11
+    },
+    {
+      "id": 12,
+      "title": "Stripe Vault for agents vs ACP vs Visa, Mastercard and Amex: the agentic-payment stack, compared",
+      "slug": "2026-12-agentic-payments-stripe-vault-acp-visa-mastercard-amex",
+      "category": "Automation",
+      "cpc_rationale": "Payments and banking keywords are the highest-CPC commercial band ('business bank account' CPC $94.62; finance RPM $30-60; B2B fintech CPC high). Merchant-acquirer and PSP advertisers pay premium rates for this intent.",
+      "trend_signal": "Stripe introduced Vault for agents on 11 Dec 2026 (early access), provisioning network agentic tokens — Visa Intelligent Commerce, Mastercard Agent Pay, Amex ACE — while keeping card data in Stripe's vault and handling PCI. It sits alongside Shared Payment Tokens, the OpenAI/Stripe Agentic Commerce Protocol (Apache 2.0), ChatGPT Wallet (13 Nov 2026, US Pro), Visa Agentic Ready (140+ participants, 175 issuers in 45 markets), Mastercard Agent Pay (Shopify Shop Pay integration) and Amex's ACE Kit. AWS added agentic commerce to AgentCore payments on 9 Dec with Stripe, PayPal and Amazon Pay.",
+      "interactive_tool_idea": "Cost-per-1,000-agent-transactions model: average order value, interchange tier, PSP fee, network token fee, refund/chargeback rate, dispute cost; outputs = net revenue per 1,000 transactions under each program, and the AOV where token fees dominate.",
+      "svg_diagrams": [
+        "Figure 1: end-to-end payment flow — shopper intent → agent → vault/token provider → network token → merchant PSP → settlement — with the parties that never see the card number marked.",
+        "Figure 2: program matrix — who registers agents, which credential, which merchants, which platforms support it (Stripe, ACP, Visa, Mastercard, Amex) with maturity and coverage."
+      ],
+      "primary_sources": [
+        "https://thepaypers.com/crypto-web3-and-cbdc/news/stripe-introduces-vault-for-agents-for-ai-agent-developers",
+        "https://docs.stripe.com/agentic-commerce/concepts/agentic-tokens",
+        "https://www.spreedly.com/guides/agentic-payments-landscape-protocols-network-program-psp",
+        "https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/"
+      ],
+      "priority_score": 90,
+      "priority_breakdown": {
+        "cpc": 30,
+        "trend": 24,
+        "tool": 18,
+        "data": 18
+      },
+      "verified_facts": "Stripe Vault for agents announced 2026-12-11, early access, no pricing or GA date disclosed; agentic tokens via SPT → token + single-use cryptogram; Visa Agentic Ready 140+ participants, 175 issuers/45 markets; ChatGPT Wallet 2026-11-13 for US Pro; AWS AgentCore payments agentic commerce 2026-12-09; ACP Apache 2.0.",
+      "risk_note": "Interchange and token fees are not public per merchant; use published rate ranges and mark them as assumptions, not quotes.",
+      "theme": "Fintech & B2B payment rails"
+    },
+    {
+      "id": 13,
+      "title": "The bitter lesson for agent memory: 85.7% at $4.73 beats a memory framework at $96.21",
+      "slug": "2026-12-agent-memory-raw-event-log-vs-memory-frameworks",
+      "category": "Automation",
+      "cpc_rationale": "Targets 'AI agent memory', 'agent architecture', 'vector database alternative' — enterprise AI infrastructure searches with strong B2B intent (SaaS RPM $30-65; cloud CPC $8-25).",
+      "trend_signal": "Hatchery's 'The Bitter Lesson for Agent Memory' (718 points on HN, 2 Dec 2026) reports that SQL + FTS5 over a raw event log scores 85.7% on DolphinBench at $4.73 versus Graphon 84.0% at $11.84 and Mem0 70.7% at $96.21, leads LongMemEval V1 (94.6/92.2) and all BEAM sizes to 10M tokens, and that 'dreaming' wiki consolidation helps weak models but is within noise or negative on the strongest (-0.004 Terra, -0.011 Opus 5.5).",
+      "interactive_tool_idea": "Memory cost model: turns per month, retained history size, retrieval strategy (raw log / indexed / consolidated), model tier and tokens per retrieval; outputs = $/1,000 turns, recall-adjusted cost, and the history size where tiering pays.",
+      "svg_diagrams": [
+        "Figure 1: L0 hot cache / L1 index / L2 immutable event log hierarchy, annotated with hops and cost per hop.",
+        "Figure 2: cost vs accuracy scatter for raw log, Mem0, Graphon and bare in-context, with the Pareto frontier."
+      ],
+      "primary_sources": [
+        "https://www.hacker-news.news/post/50732148",
+        "https://www.maximem.ai/blog/raw-event-log-vs-agent-memory",
+        "https://ai.lounge.ai/news/the-bitter-lesson-for-agent-memory"
+      ],
+      "priority_score": 88,
+      "priority_breakdown": {
+        "cpc": 25,
+        "trend": 24,
+        "tool": 19,
+        "data": 20
+      },
+      "verified_facts": "DolphinBench 85.7% at $4.73 vs Graphon 84.0% at $11.84 vs Mem0 70.7% at $96.21; scaling 87.2% ($2.47) → 90.5% ($20.32) → 93.8% ($36.38); bare ICL 74.0/82.8/91.7 at $23.66/$152.22/$309.15; CL-Bench +0.227 Sonnet 5.5, -0.011 Opus 5.5.",
+      "risk_note": "The cross-system DolphinBench ranking was disputed by one vendor whose setup was wrong and is being rerun; the essay gives no latency figures. Repeat both caveats."
+    },
+    {
+      "title": "Muse, Duet, dots and Pickle: what a personal AI agent actually costs in 2026",
+      "slug": "2026-12-personal-ai-agents-pricing-muse-duet-dots-pickle",
+      "category": "Automation",
+      "theme": "Personal AI assistants & proactive agents",
+      "cpc_rationale": "Consumer-AI subscription keywords are mid-CPC ($2-6) rather than enterprise-level, but the category has enormous search volume and high engagement, and productivity/SaaS RPM runs $10-28. The article also targets 'AI assistant pricing' and 'personal agent', which prosumer software advertisers bid on.",
+      "trend_signal": "Personal agents shipped all at once in late 2026: Meta Muse (US 8 Sep, Korea 10 Dec; free tier, Power $20/mo with 500M Muse tokens a week, Maximum $100 with 3B), Claude Duet (research preview 21 Oct, wider release 10 Dec, included in Pro $20 / Max $100 / Ultra $200 / Team from $25), ChatGPT dots (announced 29 Sep, one included with Plus $20 from 2 Dec, Pro tiers $100/$200/$500), Grok Bot (X Premium $30), Gemini Task (free since 2 Dec outside the UK/EEA/Switzerland/Nigeria), and Pickle (Korean-market agent, launched 1 Oct, reported 1.17M weekly users in the week of 30 Nov).",
+      "interactive_tool_idea": "Plan-value calculator: delegated tasks per day, tokens per task, plan allowance (Muse 500M/week at $20, 3B/week at $100), whether the agent is included in a plan you already pay for, and overage price; outputs = cost per delegated task, monthly cost at three usage levels, and the break-even between a $20 plan and pay-as-you-go API use.",
+      "svg_diagrams": [
+        "Figure 1: price-vs-allowance map — each assistant plotted by monthly plan price and included weekly token allowance (log scale), with 'included in a plan you already pay for' marked as a separate band.",
+        "Figure 2: the delegation loop — intent -> plan -> approval -> execution -> memory write -> next suggestion — with the points where products differ (approval granularity, memory editing, proactive check-ins) labelled."
+      ],
+      "primary_sources": [
+        "https://getpersonalaiagents.com/personal-ai-agent-pricing",
+        "https://whichaitopay.com/guides/which-ai-agent-to-pay-for",
+        "https://dev-repository.com/en/personal-ai-agents-claude-duet-meta-muse-chatgpt-dots-pickle/",
+        "https://agentrace.org/pricing/"
+      ],
+      "priority_score": 88,
+      "priority_breakdown": {
+        "cpc": 22,
+        "trend": 25,
+        "tool": 20,
+        "data": 21
+      },
+      "verified_facts": "Muse $20 Power (500M tokens/week) / $100 Maximum (3B/week), free tier usage-limited; Duet included in Claude Pro $20 ($17 annual), Max $100, Ultra $200, Team from $25/seat; ChatGPT dots included with Plus $20, Pro 100/200/500 at $100/$200/$500, Business Standard $25; Grok Bot $30; Gemini Task free outside UK/EEA/CH/NG; Pickle free daily allowance with reset passes, Pickle Plus $8.99/mo per App Store listing.",
+      "risk_note": "Pickle's user and feature claims come from a third-party comparison article, not from Pickle; label them as reported. Agent inclusion in plans changes weekly — re-check each vendor page before publishing.",
+      "id": 14
+    },
+    {
+      "title": "Vanta vs Drata: what SOC 2 actually costs in year one and every year after",
+      "slug": "2026-12-vanta-vs-drata-soc2-total-cost",
+      "category": "Automation",
+      "theme": "Cloud security & compliance automation",
+      "cpc_rationale": "Compliance and security-software keywords sit in the high-CPC band (cyber insurance $52.14; security software $10-40; B2B services RPM $25-50). Buyers are procuring a platform plus an auditor plus engineering time.",
+      "trend_signal": "Published 12-month list prices in late 2026: Vanta Essentials $14,000 for 1-20 employees, Plus $21,500 and Professional $23,000; Drata Foundation $15,000 for 1-50 FTE, and its 100-FTE listing at $25,000 plus a $7,500 SOC 2 dimension ($32,500). Vendr contract data shows Vanta median $21,000 (n=386, range $7,500-$57,625) and Drata median $24,869 (n=239, $9,415-$68,250). The independent CPA audit is separate: $10,000-$50,000 typical, $12,000-$20,000 for a small Type 2, and $65,000-$200,000 at a Big Four firm. Vanta's own guide puts all-in first-year SOC 2 at $10,000-$80,000, plus 100-200 internal hours.",
+      "interactive_tool_idea": "SOC 2 TCO calculator: headcount, frameworks, auditor tier (specialist/mid/Big Four), readiness help, pen test, internal hours at a loaded rate, and renewal year; outputs = year-one and year-three total, cost per employee, and the cheapest credible path to a Type 2 report.",
+      "svg_diagrams": [
+        "Figure 1: year-one cost stack — platform, auditor, pen test, readiness, internal time — for Vanta, Drata and a spreadsheet-only path.",
+        "Figure 2: timeline from readiness to Type 1 to the observation window and Type 2, with the cost incurred at each stage."
+      ],
+      "primary_sources": [
+        "https://saasbill.io/compliance/vanta-vs-drata-vs-comp-ai-soc2-negotiation-benchmarks/",
+        "https://soc2auditors.org/insights/vanta-vs-drata/",
+        "https://auditpicker.com/soc-2-cost/",
+        "https://www.vendr.com/marketplace/drata"
+      ],
+      "priority_score": 88,
+      "priority_breakdown": {
+        "cpc": 28,
+        "trend": 21,
+        "tool": 20,
+        "data": 19
+      },
+      "verified_facts": "Vanta Essentials $14,000 (1-20), Plus $21,500, Professional $23,000; Drata Foundation $15,000 (1-50), 100-FTE $25,000 + $7,500 SOC 2; Vendr medians Vanta $21,000 (n=386), Drata $24,869 (n=239); audit $10K-50K typical, small Type 2 $12K-20K, Big Four $65K-200K; year-one $25K-60K + 100-200 internal hours; renewals $15K-40K.",
+      "risk_note": "AWS Marketplace list prices are starting points, not negotiated quotes; platform scope (frameworks, employees, modules) differs between listings. Never compare a 20-employee Vanta price with a 50-employee Drata price.",
+      "id": 15
+    },
+    {
+      "title": "The MCP tax: 18,000 tokens before your agent does anything",
+      "slug": "2026-12-mcp-ecosystem-token-overhead-top-servers",
+      "category": "Automation",
+      "theme": "MCP ecosystem",
+      "cpc_rationale": "Developer-infrastructure and security keywords (cloud/enterprise CPC $10-40; SaaS RPM $30-65). The article targets 'MCP server', 'tool calling cost' and 'MCP authentication', all with buyer intent from platform teams.",
+      "trend_signal": "A third-party crawl counted 38,212 servers in the official MCP Registry on 1 October 2026 (37,744 active), with directories disagreeing wildly (PulseMCP 21,869; Glama 89,255). Playwright MCP drew 9.58M npm downloads in the week of 14-20 November 2026, Chrome DevTools MCP 1.86M, Context7 1.09M and Filesystem 1.05M. Measured token footprints differ by an order of magnitude: GitHub MCP ~18,000 tokens, Chrome DevTools ~9,000, Playwright ~7,500, Notion and Stripe ~6,000, Context7 ~1,200, Fetch ~450. Benchmarks show MCP adding ~27% input tokens with three tools (4,373 vs 3,447), and a 15-tool server costing 901 prompt tokens per turn against 133 for three tools (6.8x).",
+      "interactive_tool_idea": "Context-budget calculator: servers connected, tools per server, tokens per tool schema, turns per task, cache hit rate; outputs = tokens consumed by tool definitions per task, share of the context window, monthly dollar cost at a chosen model price, and savings from tool filtering (allowed_tools) or switching to a single HTTP tool.",
+      "svg_diagrams": [
+        "Figure 1: stacked token budget per server — GitHub 18k, Atlassian 10k, Chrome 9k, Playwright 7.5k, Notion 6k, Stripe 6k, Context7 1.2k, Fetch 0.45k — against a 200k context window.",
+        "Figure 2: per-turn schema tokens for MCP vs direct API vs a single CLI tool at 3, 15 and 30 tools, with the 20-turn total annotated."
+      ],
+      "primary_sources": [
+        "https://agentopsguide.com/mcp-servers/",
+        "https://agentrigs.dev/c/",
+        "https://www.discovery.dev/mcp",
+        "https://flaviocopes.com/mcp-vs-direct-api/",
+        "https://github.com/edodusi/mcp-vs-rest-bench",
+        "https://github.com/odedha-dr/mcp-vs-direct-benchmark"
+      ],
+      "priority_score": 87,
+      "priority_breakdown": {
+        "cpc": 26,
+        "trend": 23,
+        "tool": 20,
+        "data": 18
+      },
+      "verified_facts": "38,212 registry servers (1 Oct 2026); Playwright 9,583,422 weekly npm downloads; Chrome DevTools 1,864,562; Context7 1,092,191; Filesystem 1,052,889; token footprints GitHub ~18.0k, Atlassian ~10.0k, Chrome ~9.0k, Playwright ~7.5k, Notion/Stripe ~6.0k, Context7 ~1.2k, Fetch ~0.45k; MCP 3 tools 461 vs 203 definition tokens and +27% input tokens (Claude Sonnet 4); 15 tools 901 vs 133 prompt tokens per turn; 30 tools +35% total tokens.",
+      "risk_note": "Token counts depend on client, schema verbosity and filtering; the per-server figures are third-party estimates. Never present them as a protocol constant. Hosted servers are invisible to download counts.",
+      "id": 16
+    },
+    {
+      "id": 17,
+      "title": "Zapier bills tasks, n8n bills executions: the metering unit is the whole bill",
+      "slug": "2026-12-zapier-vs-n8n-vs-make-vs-temporal-metering-cost",
+      "category": "Automation",
+      "cpc_rationale": "Automation-platform and B2B SaaS keywords ('workflow automation software', 'Zapier pricing') sit in the software/SaaS band (RPM $30-65, avg CPC $3.80) with comparison intent, which converts well for affiliate and trial links.",
+      "trend_signal": "Pricing pages re-read on 9 Dec 2026: Zapier Professional from $19.99/mo (750 tasks), Team from $69 (2,000 tasks), $119 (5,000); n8n Starter EUR20 (2,500 executions), Pro EUR50 (10,000), Business EUR667 (40,000); Temporal Cloud $0.25 per 1,000 action executions plus $0.10/GB-month storage; Make ~$0.009 per five-action run at 1,000 runs. A five-step workflow run 1,000 times costs $0.119/run on Zapier and EUR0.02/run on n8n — a 13x spread on the same workflow.",
+      "interactive_tool_idea": "Metering comparator: steps per run, runs per month, loops (items per loop), retry rate; outputs = tasks/executions consumed, the plan each platform requires, $/month and $/run, and the step count where the ranking flips.",
+      "svg_diagrams": [
+        "Figure 1: same workflow, three billing units — task, credit, execution — with the units consumed drawn as blocks.",
+        "Figure 2: cost curves vs steps-per-run for Zapier, Make, n8n and Temporal, with the crossover points marked."
+      ],
+      "primary_sources": [
+        "https://zapier.com/compare",
+        "https://leapforce.ai/research-insight/ai-automation-platforms-the-unattended-six",
+        "https://dev.to/aipulsedaily/zapier-vs-n8n-in-2026-tasks-or-executions-a-cost-check-3cb5",
+        "https://chasebot.online/blog/temporal-vs-n8n-vs-zapier-api-automation-costs/"
+      ],
+      "priority_score": 84,
+      "priority_breakdown": {
+        "cpc": 25,
+        "trend": 19,
+        "tool": 20,
+        "data": 20
+      },
+      "verified_facts": "Zapier $19.99/750, $69/2,000, $119/5,000; n8n EUR20/2,500, EUR50/10,000, EUR667/40,000; Temporal $0.25/1,000 actions, $0.10/GB-mo; five-action run at 1,000 runs: $0.119 Zapier vs EUR0.02 n8n vs $0.009 Make.",
+      "risk_note": "Vendor pages change quarterly; re-read every price the day of publishing and put the check date in the table caption."
+    },
+    {
+      "title": "Stripe vs Paddle vs Lemon Squeezy: the merchant-of-record fee that eats your margin",
+      "slug": "2026-12-merchant-of-record-fees-stripe-paddle-lemon-squeezy",
+      "category": "SaaS & Tools",
+      "theme": "Fintech & B2B payment rails",
+      "cpc_rationale": "Payment-processing and merchant-services keywords are the highest-CPC commercial band (business bank account CPC $94.62; finance RPM $30-60). Sellers searching 'merchant of record' are choosing a vendor with a multi-year revenue share attached.",
+      "trend_signal": "Lemon Squeezy closed new sign-ups on 16 November 2026 and will stop operating on 31 March 2027, forcing thousands of indie SaaS sellers to re-platform mid-subscription. Published fees in late 2026: Paddle 5% + 50c with no named surcharges; Lemon Squeezy 5% + 50c plus 1.5% international, 1.5% PayPal and 0.5% subscriptions; Stripe Managed Payments 2.9% + 30c plus a 3.5% MoR fee (1.5% for Lemon Squeezy migrants through 1 December 2027); Polar Starter and Dodo around 5% + 50c; Creem 3.9% + 40c; Gumroad 10% + 2.9% + 80c. On a $29 US sale the effective take runs from 5.3% (Creem) to 15.7% (Gumroad), with Paddle and Lemon Squeezy at 6.7% and Stripe Managed Payments at 7.4%.",
+      "interactive_tool_idea": "Effective-take-rate calculator: price point, share of non-US cards, share of PayPal, tax-inclusive pricing, payout currency and dispute rate; outputs = fee per sale, effective percentage, annual cost at a given MRR, and the price increase needed to keep the same net revenue after a migration.",
+      "svg_diagrams": [
+        "Figure 1: stacked fee bar per provider at $10, $29 and $99, separating base percentage, fixed fee and surcharges.",
+        "Figure 2: effective take rate vs price for Paddle, Lemon Squeezy, Stripe Managed Payments and owned Stripe, showing where fixed fees dominate."
+      ],
+      "primary_sources": [
+        "https://technicaldecision.com/saas-payments-merchant-of-record/",
+        "https://leverprice.com/blog/merchant-of-record-comparison",
+        "https://tiun.io/blog/merchant-of-record-fees-2026",
+        "https://stackwrite.com/blog/merchant-of-record-fees-2026/",
+        "https://idealogic.io/blog/paddle-vs-lemon-squeezy"
+      ],
+      "priority_score": 93,
+      "priority_breakdown": {
+        "cpc": 29,
+        "trend": 24,
+        "tool": 20,
+        "data": 20
+      },
+      "verified_facts": "Paddle 5% + $0.50; Lemon Squeezy 5% + $0.50 + 1.5% intl + 1.5% PayPal + 0.5% subs, sign-ups closed 2026-11-16 and service ends 2027-03-31; Stripe Managed Payments 2.9% + $0.30 + 3.5% (1.5% for LS migrants to 2027-12-01); Creem 3.9% + $0.40; Gumroad 10% + 2.9% + $0.80. Effective on $29 US: Paddle 6.7%, LS 6.7%, Stripe MP 7.4%, Creem 5.3%, Gumroad 15.7%.",
+      "risk_note": "Several providers charge their percentage on the tax-inclusive total, so an EU sale with 20% VAT costs about a fifth more than the headline; state this in the calculator.",
+      "id": 18
+    },
+    {
+      "title": "Altman's $750B of compute against $50B of revenue: the unit economics of OpenAI",
+      "slug": "2026-12-openai-750b-compute-50b-revenue-unit-economics",
+      "category": "SaaS & Tools",
+      "series": "Big Tech Teardown",
+      "leader": "Sam Altman",
+      "company": "OpenAI",
+      "cpc_rationale": "AI-platform, cloud and finance keywords (B2B cloud CPC $10-40; finance RPM $30-60). The article answers the question every enterprise buyer asks in December 2026: will my vendor's pricing hold?",
+      "trend_signal": "OpenAI has roughly $750B of compute and infrastructure commitments through 2030, about $300B of it with Oracle, against an annualised revenue run rate of about $50B at the end of November, flat for two months and about 20% below its internal quarterly target (WSJ, 3-4 December). The Information reports 2026 cash burn tracking to about $45B versus a $25B February plan, with 2027 forecast at ~$105B revenue and ~$40B burn. Q3 revenue was about $10B with an operating loss of about $13.5B including stock compensation, against Anthropic's $567M loss. OpenAI closed $11B at a $1.25T valuation in November; Brockman describes the business as 'we rent, buy, build, compute; we resell it at a positive margin'.",
+      "interactive_tool_idea": "Vendor unit-economics model: tokens sold per month, blended price, compute cost per token (commitments amortised at a chosen utilisation), and overhead; outputs = gross margin, months of cash at current burn, and the price or utilisation change needed to break even.",
+      "svg_diagrams": [
+        "Figure 1: commitments vs revenue — stacked commitments through 2030 against the revenue run rate trend, with the gap shaded.",
+        "Figure 2: cost stack per 1M tokens — compute, depreciation, serving overhead — compared with the $8/$40 list price."
+      ],
+      "primary_sources": [
+        "https://cryptobriefing.com/guggenheim-openai-commitments-funding-ipo/",
+        "https://fortune.com/2026/12/08/openai-greg-brockman-leader-in-waiting-ipo-2027-most-likely-simple-business/",
+        "https://founderreality.com/blog/openai-too-big-to-fail",
+        "https://llmpulse.ai/blog/stargate-data-centers/"
+      ],
+      "priority_score": 92,
+      "priority_breakdown": {
+        "cpc": 27,
+        "trend": 25,
+        "tool": 19,
+        "data": 21
+      },
+      "verified_facts": "$750B commitments through 2030 (~$300B Oracle); ~$50B ARR end-Nov, flat, ~20% below internal target (WSJ 2026-12-03); ~$45B 2026 burn vs $25B plan; 2027 forecast ~$105B revenue / ~$40B burn; Q3 revenue ~$10B, operating loss ~$13.5B incl stock comp; Anthropic Q3 loss $567M; $11B raised at $1.25T; 1.2B weekly ChatGPT users.",
+      "risk_note": "Burn, revenue and commitments are reported figures from leaks and investor documents, not audited statements; label each source and date, and do not present the margin model as OpenAI's own numbers.",
+      "id": 19
+    },
+    {
+      "title": "Stripe vs Adyen: the card mix that decides whether interchange-plus beats 2.9% + 30c",
+      "slug": "2026-12-stripe-vs-adyen-interchange-plus-effective-rate",
+      "category": "SaaS & Tools",
+      "theme": "Fintech & B2B payment rails",
+      "cpc_rationale": "Merchant-acquirer and payments-infrastructure keywords sit at the top of the CPC range (business bank account $94.62; finance RPM $30-60). The reader is a CFO or payments lead choosing a multi-million-dollar rail.",
+      "trend_signal": "Stripe's US list rate is 2.9% + 30c per successful domestic card, with +1.5% for international cards and +1% for currency conversion; Adyen publishes $0.13 + interchange + scheme fees + 0.60% on Visa and Mastercard and $0.13 + 3.3% + $0.10 on Amex, with no monthly fee but an unpublished minimum invoice. On a $50,000 month of 1,000 $50 Visa Traditional Rewards credit payments, Adyen comes to $1,639.50 (3.28%) against Stripe's $1,750 (3.50%). On regulated debit at $100, Adyen costs $1.15 against Stripe's $3.20; on premium rewards credit, Adyen's $3.59 is above Stripe's $3.20. Analysts put the practical crossover at $750K-$1.2M in monthly volume once Adyen's minimum invoice is applied.",
+      "interactive_tool_idea": "Effective-rate model: monthly GMV, average order value, card-mix sliders (regulated debit / standard credit / premium rewards / Amex / cross-border), dispute rate and counter-charge rate; outputs = effective rate and monthly cost for Stripe list, Stripe IC+ assumption and Adyen interchange++, plus the card-mix point where the ranking flips.",
+      "svg_diagrams": [
+        "Figure 1: cost per $100 payment by card type — blended Stripe bar vs Adyen interchange++ stacked bar (interchange, scheme, processing fee, markup).",
+        "Figure 2: effective rate vs monthly GMV for both providers, with the minimum-invoice floor shaded and the crossover marked."
+      ],
+      "primary_sources": [
+        "https://payments-playbook.com/compare/stripe-vs-adyen",
+        "https://www.paysight.io/blogs/stripe-vs-adyen",
+        "https://eightx.co/blog/compare/how-much-does-adyen-cost",
+        "https://paymentbrief.com/articles/stripe-vs-adyen-vs-checkout-2026-pricing-teardown/"
+      ],
+      "priority_score": 92,
+      "priority_breakdown": {
+        "cpc": 30,
+        "trend": 22,
+        "tool": 20,
+        "data": 20
+      },
+      "verified_facts": "Stripe 2.9% + $0.30 US; +1.5% intl; +1% FX; disputes $15 + $15. Adyen $0.13 + interchange + scheme + 0.60% (Visa/MC), Amex $0.13 + 3.3% + $0.10; no monthly fee, unpublished minimum invoice (reported ~$120/mo or 1,000 txns). Worked $50K month: Adyen $1,639.50 (3.28%) vs Stripe $1,750 (3.50%).",
+      "risk_note": "Interchange and scheme fees move with card mix and region; Adyen's quote is indicative and negotiable. Never present a card-mix assumption as universal.",
+      "id": 20
+    },
+    {
+      "title": "Zuckerberg's $255B year: Meta is the only hyperscaler without a cloud to pay for it",
+      "slug": "2026-12-meta-255b-capex-without-cloud-free-cash-flow",
+      "category": "SaaS & Tools",
+      "series": "Big Tech Teardown",
+      "leader": "Mark Zuckerberg",
+      "company": "Meta",
+      "cpc_rationale": "Enterprise-cloud and capex/finance keywords (cloud hosting CPC $8-25; B2B cloud RPM $45-110; finance RPM $30-60). The 'who pays for AI capex' angle attracts both infrastructure and financial advertisers.",
+      "trend_signal": "Meta guided 2026 capex at $135-145B; in Q3 it spent $34.9B including finance-lease principal against $32.8B of operating cash flow, pushing free cash flow to negative $2.1B, the first negative quarter since its 2012 IPO. Analysts expect 2027 capex above $210B, with JPMorgan at $255B (about $45B above consensus) and 2027 free cash flow near negative $49B. Q3 revenue was $64.6B (+26%) while expenses rose 68% to $51.6B including a $9.9B legal charge, and headcount fell 12% to 66,000. Unlike Amazon and Alphabet, which point to cloud backlogs above $550B, Meta has no cloud business to sell the capacity to.",
+      "interactive_tool_idea": "Capex payback model: GPUs deployed, all-in $/GPU-hour, utilisation, ad revenue per incremental user-hour, and the implied internal inference price; outputs = payback period, the revenue per user needed, and the utilisation where the build stops earning its cost of capital.",
+      "svg_diagrams": [
+        "Figure 1: capex vs operating cash flow vs free cash flow, 2024-2028E, with the negative-FCF crossing marked.",
+        "Figure 2: how each hyperscaler funds AI capex — cloud backlog (Amazon, Alphabet, Microsoft, Oracle) vs ad cash flow (Meta) — as stacked bars."
+      ],
+      "primary_sources": [
+        "https://www.tikr.com/blog/jpmorgan-sees-metas-2027-capex-hitting-255-billion-up-78-thats-a-big-problem-for-its-free-cash-flow",
+        "https://finance.yahoo.com/quote/META/earnings/META-Q3-2026-earnings_call-718643.html",
+        "https://www.fool.com/investing/2026/12/13/the-ai-sell-off-puts-magnificent-seven-spending-under-the-microscope-meta-platforms-has-the-most-to-prove/"
+      ],
+      "priority_score": 91,
+      "priority_breakdown": {
+        "cpc": 27,
+        "trend": 24,
+        "tool": 19,
+        "data": 21
+      },
+      "verified_facts": "2026 capex $135-145B; Q3 capex $34.9B vs OCF $32.8B; FCF -$2.1B; 2027 consensus ~$210B, JPM $255B; 2027 FCF ~-$49B; Q3 revenue $64.6B +26%; expenses $51.6B +68% incl $9.9B legal; net income $9.9B; 66,000 employees (-12% QoQ); cash $82.4B, debt $83.7B; Reality Labs 2026 loss $18-19B, ~$15B in 2027.",
+      "risk_note": "2027 capex is an analyst estimate until Meta guides on its Q4 call in late January; mark the $255B as JPMorgan, not Meta.",
+      "id": 21
+    },
+    {
+      "title": "Hetzner + Coolify vs Vercel: the 2026 price rises that changed the math",
+      "slug": "2026-12-hetzner-coolify-vs-vercel-aws-hosting-tco",
+      "category": "SaaS & Tools",
+      "theme": "Bare-metal vs serverless & database TCO",
+      "cpc_rationale": "Cloud-hosting and VPS keywords pay $8-25 CPC with very high commercial intent; 'web hosting' alone has 165,000 US searches a month at $28.99 CPC. The reader is choosing where a production app lives for years.",
+      "trend_signal": "Hetzner raised cloud prices twice in 2026: the CX23 went from EUR3.99 to EUR5.49 (+38%), the CPX22 from EUR7.99 to EUR19.49 (+144%), the CPX32 from EUR13.99 to EUR35.49 (+154%) and the CCX13 from EUR15.99 to EUR42.99 (+169%), with the US CPX21 going from $13.99 to $37.49 (+168%). Vercel Pro is $20 per seat with $20 of usage credit, 1 TB of fast data transfer, 10 million edge requests, then $0.15/GB and $0.128 per CPU-hour. Pricing one small production stack (2 app instances, Postgres, Redis, 500 GB egress, backups) gives AWS about $213/month, GCP $220, Azure $280 and Hetzner about $36 — before anyone counts the engineering hours.",
+      "interactive_tool_idea": "Hosting TCO model: monthly requests, egress TB, database size, team seats, ops hours per month at a loaded rate; outputs = monthly cost for Vercel + managed DB, AWS managed stack and Hetzner + Coolify, plus the traffic or team size where the ranking flips and the break-even ops hours.",
+      "svg_diagrams": [
+        "Figure 1: monthly cost at 100, 1,000 and 10,000 users for the three stacks, with managed-service add-ons itemised.",
+        "Figure 2: cost per 1,000 requests vs monthly egress, showing the flat VPS line against the metered serverless line."
+      ],
+      "primary_sources": [
+        "https://abdulkadersafi.com/blog/moving-from-vercel-to-hetzner-with-coolify-dead-prices",
+        "https://cloudprice.app/blog/cost-of-running-single-web-app-each-provider",
+        "https://theroadtoenterprise.com/blog/hetzner-coolify-vs-vercel-saas",
+        "https://www.techdaur.com/blog/coolify-vs-vercel-hetzner-vps-nextjs-self-hosting-cost-guide-2026"
+      ],
+      "priority_score": 91,
+      "priority_breakdown": {
+        "cpc": 28,
+        "trend": 23,
+        "tool": 20,
+        "data": 20
+      },
+      "verified_facts": "Hetzner 2026: CX23 EUR5.49 (+38%), CX33 EUR8.49, CPX22 EUR19.49 (+144%), CPX32 EUR35.49, CCX13 EUR42.99 (+169%), US CPX21 $37.49 (+168%); EU plans include 20 TB traffic. Vercel Pro $20/seat incl. $20 credit, 1 TB transfer, 10M edge requests, $0.15/GB, $0.128/CPU-hr. Stack comparison: AWS $213, GCP $220, Azure $280, Hetzner $36. Coolify minimum 2 CPU / 2 GB / 30 GB.",
+      "risk_note": "The Hetzner comparison omits operator time and backup/DR discipline; the Vercel comparison omits the cost of a bad deploy at 2am. Price both honestly or the article is an ad.",
+      "id": 22
+    },
+    {
+      "title": "Jassy says AWS is sold out through 2027. The $220B capex is why Bedrock prices stay put",
+      "slug": "2026-12-aws-sold-out-2027-220b-capex-bedrock-pricing",
+      "category": "SaaS & Tools",
+      "series": "Big Tech Teardown",
+      "leader": "Andy Jassy",
+      "company": "Amazon AWS",
+      "cpc_rationale": "Cloud-platform and enterprise-IT keywords carry high CPC (cloud hosting $8-25; B2B cloud RPM $45-110; 'business internet' $104 CPC shows the band). Buyers searching AWS cost and capacity are procurement-ready.",
+      "trend_signal": "Amazon expects about $220B of 2026 capex, mostly for AWS, and Jassy says it will spend 'meaningfully more' in 2027. AWS grew 39.3% to $46.0B in Q3 2026, its fastest in nearly five years, with backlog at $578B (from $496B a quarter earlier) and a $184B annualised run rate; trailing-12-month free cash flow swung to a $42.4B outflow. Jassy said 2027 capacity is 'largely sold out' with a good chunk of 2028 also committed, and Garman says demand may be 2-4x supply. Inference is already well over half of AWS's AI revenue, and AWS is installing an AI accelerator about every 14 seconds.",
+      "interactive_tool_idea": "Capacity-scarcity pricing model: committed vs on-demand share, reserved discount, spot premium, backlog coverage in months; outputs = effective $/GPU-hour and $/M tokens under scarcity, and the backlog level at which prices would have to fall.",
+      "svg_diagrams": [
+        "Figure 1: backlog vs quarterly AWS revenue, Q1 2025-Q3 2026, with the sold-out years shaded.",
+        "Figure 2: capacity-allocation bar — 2026, 2027, 2028 — split into committed (big chunks), Bedrock/EC2 on-demand reserve, and unallocated."
+      ],
+      "primary_sources": [
+        "https://www.investing.com/news/stock-market-news/amazon-cloud-capacity-sold-out-through-2027-ceo-jassy-says-4970506",
+        "https://stockanalysis.com/stocks/amzn/transcripts/720308-q3-2026/",
+        "https://www.tikr.com/blog/aws-is-materially-supply-constrained-today-says-its-ceo-so-much-for-an-ai-glut"
+      ],
+      "priority_score": 90,
+      "priority_breakdown": {
+        "cpc": 28,
+        "trend": 23,
+        "tool": 19,
+        "data": 20
+      },
+      "verified_facts": "2026 capex ~$220B; 2027 'meaningfully more'; Q3 AWS revenue $46.0B +39.3%; backlog $578B (from $496B); $184B run rate; TTM FCF -$42.4B; 2027 largely sold out, part of 2028 sold out; accelerator every 14 seconds; inference >half of AWS AI revenue; Trainium external availability late 2027; Garman demand '2x or 4x' supply.",
+      "risk_note": "'Sold out' refers to large committed blocks, not all capacity; AWS keeps on-demand capacity for EC2 and Bedrock. Say so or the article misleads.",
+      "id": 23
+    },
+    {
+      "title": "Idle cash in 2026: Mercury, Brex, Rho and Ramp after fees and before tax",
+      "slug": "2026-12-business-treasury-yields-mercury-brex-rho-ramp",
+      "category": "SaaS & Tools",
+      "theme": "Fintech & B2B payment rails",
+      "cpc_rationale": "Business-banking keywords are among the most expensive in search (business bank account CPC $94.62; finance RPM $30-60; online banking average CPC $37.85). The reader is a founder or CFO moving six- or seven-figure balances.",
+      "trend_signal": "December 2026 published yields, net of each platform's fee: Brex Treasury 4.01% under $500K rising to 4.36% above $20M with no minimum; Mercury Treasury 3.40%-4.45% by tier, requiring $250K across Mercury accounts and charging 0.15%-0.60%; Rho 3.21%-3.97%, $50K minimum and a 0.60% fee that falls to 0.15%; Ramp up to 4.71% yield to maturity on a sample $10M portfolio net of a fee up to 0.15%. A 13-week T-bill yielded 4.11% on 2 October 2026, so the platform fee is the decision variable, not the fund.",
+      "interactive_tool_idea": "Net-yield calculator: idle balance, platform fee tier, state tax rate, share swept into T-bills vs money fund, and monthly cash needs; outputs = annual net interest per platform, fee drag in dollars, after-tax difference, and the balance where the $250K minimum or a 0.60% fee stops making sense.",
+      "svg_diagrams": [
+        "Figure 1: net yield by balance tier for the four platforms, with the 13-week T-bill line as the reference.",
+        "Figure 2: annual fee drag in dollars at $500K, $5M and $20M, stacked by platform fee and fund expense."
+      ],
+      "primary_sources": [
+        "https://www.movablecapital.com/business-cash",
+        "https://us.finn.markets/business/guides/treasury-accounts-business-banking-platforms-mercury-rho-brex-ramp-meow",
+        "https://startupcredits.fyi/blog/mercury-vs-brex/",
+        "https://www.rho.co/treasury-yield-comparison"
+      ],
+      "priority_score": 90,
+      "priority_breakdown": {
+        "cpc": 29,
+        "trend": 21,
+        "tool": 20,
+        "data": 20
+      },
+      "verified_facts": "Brex 4.01%-4.36%, no minimum; Mercury 3.40%-4.45%, $250K minimum, 0.15%-0.60% fee; Rho 3.21%-3.97%, $50K minimum, 0.60% down to 0.15%; Ramp up to 4.71% YTM net of up to 0.15%; 13-week T-bill 4.11% (2026-10-02). Treasury products are funds or bills, not FDIC-insured deposits.",
+      "risk_note": "Yields change daily and tiers are published at different dates; put the check date on every row. This is not investment advice.",
+      "id": 24
+    },
+    {
+      "title": "Supabase vs Neon vs Turso: three meters, three bills, one workload",
+      "slug": "2026-12-supabase-vs-neon-vs-turso-database-tco",
+      "category": "SaaS & Tools",
+      "theme": "Bare-metal vs serverless & database TCO",
+      "cpc_rationale": "Database and developer-infrastructure keywords sit in the cloud/enterprise band ($10-40 CPC; SaaS RPM $30-65). Buyers are choosing a multi-year data platform and comparing line items.",
+      "trend_signal": "As of December 2026: Supabase Pro is $25 per organisation with $10 of compute credit (one Micro instance), Small $15, Medium $60, Large $110 a month, 8 GB disk then $0.125/GB, 250 GB egress then $0.09/GB and 100,000 MAU then $0.00325 each. Neon Launch bills $0.106 per CU-hour (Scale $0.222), $0.35/GB-month storage and $0.09/GB egress after 500 GB per project, with a 5-minute scale-to-zero and 100 CU-hours free per project. Turso Developer is $4.99 a month billed annually ($5.99 monthly) with 9 GB storage then $0.75/GB, 2.5 billion rows read and 25 million written, and no compute-hour meter at all.",
+      "interactive_tool_idea": "Database bill simulator: always-on vs bursty traffic, average CU size, storage GB, egress GB, rows read/written per month, and MAU; outputs = monthly cost per provider, the meter that dominates each bill, and the workload shape where Turso's row pricing or Neon's scale-to-zero wins.",
+      "svg_diagrams": [
+        "Figure 1: the same workload billed under three meters — compute-hours, storage/egress/MAU, and rows — as three stacked bars.",
+        "Figure 2: monthly cost vs idle share (0-100%) for Supabase, Neon and Turso, with the crossover where scale-to-zero pays."
+      ],
+      "primary_sources": [
+        "https://badilhost.com/serverless-postgres-for-startups-compared-on-cost/",
+        "https://layerbase.com/blog/serverless-database-pricing-compared",
+        "https://actualdatabase.com/supabase-vs-neon-vs-turso-free-tier-limits/",
+        "https://appstackbuilder.com/blog/supabase-vs-neon-vs-turso-2026"
+      ],
+      "priority_score": 89,
+      "priority_breakdown": {
+        "cpc": 27,
+        "trend": 22,
+        "tool": 20,
+        "data": 20
+      },
+      "verified_facts": "Supabase Pro $25 incl. $10 compute; Micro $10/Small $15/Medium $60/Large $110; 8 GB disk, $0.125/GB; 250 GB egress, $0.09/GB; 100k MAU, $0.00325/MAU. Neon $0.106/CU-hr Launch, $0.222 Scale; $0.35/GB-mo; $0.09/GB after 500 GB (cut from $0.10 on 2026-12-01); scale to zero after 5 min; 100 CU-hr free. Turso Developer $4.99 annual/$5.99 monthly; 9 GB then $0.75/GB; 2.5B reads / 25M writes; Scaler $24.92.",
+      "risk_note": "Free-tier limits and overage rates change quarterly; the free plan is not a production plan. State both.",
+      "id": 25
+    },
+    {
+      "title": "Jensen Huang's $118B guarantee machine: how much of the AI buildout runs on Nvidia's balance sheet",
+      "slug": "2026-12-nvidia-118b-guarantees-circular-financing-ai-buildout",
+      "category": "SaaS & Tools",
+      "series": "Big Tech Teardown",
+      "leader": "Jensen Huang",
+      "company": "Nvidia",
+      "cpc_rationale": "Infrastructure finance, GPU cloud and enterprise-cloud keywords (cloud hosting CPC $8-25; B2B cloud RPM $45-110). The teardown is also a natural fit for financial and insurance advertisers bidding on capex-risk content.",
+      "trend_signal": "Nvidia carries $32B of conditional commitments to buy cloud capacity from smaller providers and up to $118B of potential exposure through infrastructure financing guarantees, against $97.7B of cash and marketable securities and about $44B of quarterly free cash flow (Benzinga via TrendForce; Reuters). On 10-11 December Huang told a closed House Intelligence Committee hearing that Nvidia will retain ownership of Vera Rubin systems leased to regional clouds, with inspections and end-user disclosure. Nvidia's stock has nearly halved since its October high, and about 40% of revenue comes from overseas customers.",
+      "interactive_tool_idea": "Circularity exposure model: vendor commitments and guarantees as a share of customer revenue and of vendor cash; scenario the share of the buildout that stalls if commitments are not renewed; outputs = exposure ratio, months of vendor cash at risk, and the revenue decline that triggers a write-down.",
+      "svg_diagrams": [
+        "Figure 1: the loop — Nvidia invests/guarantees -> neoclouds buy GPUs -> neoclouds rent capacity -> Nvidia and its customers buy compute — with each arrow labelled by a dollar figure.",
+        "Figure 2: risk matrix — depreciation, utilisation, export compliance, collateral — showing who carries each risk under sell, lease and vendor-financed models."
+      ],
+      "primary_sources": [
+        "https://www.trendforce.com/news/2026/12/11/news-nvidia-eyes-shift-to-ai-hardware-rentals-for-regional-clouds-whats-at-stake-for-neoclouds-and-team-green/",
+        "https://www.investing.com/news/economy-news/analysisnvidia-trades-chip-sales-for-rentals-taking-on-risks-of-aging-hardware-5082576",
+        "https://www.scmp.com/tech/big-tech/article/3377691/nvidia-lease-not-sell-vera-rubin-ai-systems-curb-chip-diversion-china"
+      ],
+      "priority_score": 88,
+      "priority_breakdown": {
+        "cpc": 27,
+        "trend": 24,
+        "tool": 18,
+        "data": 19
+      },
+      "verified_facts": "$32B conditional commitments; up to $118B potential guarantees; $97.7B cash and marketable securities; ~$44B quarterly FCF; ~40% overseas revenue; Vera Rubin lease model announced 10-11 Dec with inspections and Commerce licences; stock nearly halved since October.",
+      "risk_note": "The $32B and $118B figures are reported from Benzinga/FT, not from Nvidia's own filing in this article; attribute them explicitly and avoid summing them as if they were the same kind of obligation.",
+      "id": 26
+    },
+    {
+      "id": 27,
+      "title": "5,400 malicious npm packages: why provenance and cooldowns did not save anyone",
+      "slug": "2026-12-npm-malicious-packages-supply-chain-provenance-limits",
+      "category": "SaaS & Tools",
+      "cpc_rationale": "Supply-chain and application-security keywords; security tooling CPC $10-40, antivirus $22.30, cyber insurance $52.14. The reader buys SCA, registry proxies and code-signing.",
+      "trend_signal": "Databricks Threat Research (23 Nov 2026) analysed about 5,400 confirmed malicious npm packages from Dec 2025 to Oct 2026: attacker-created packages were 89% of the set but 0.2% of downloads, while compromised legitimate packages were 7% of the set and more than 99% of downloads. In May 2026, 84 malicious versions of 42 @tanstack packages shipped with valid SLSA build provenance because the build itself was hijacked. On 1 Dec 2026 npm removed three IronWorm packages that had sat at the 'latest' tag for nearly seven months and logged 8,000+ downloads in their final month.",
+      "interactive_tool_idea": "Lockfile exposure estimator: paste dependency count and lockfile style (pinned / ranges / git URLs / mutable action tags), registry proxy and cooldown settings; outputs = estimated exposure share, packages at risk by rule, and the policy changes with the largest risk reduction.",
+      "svg_diagrams": [
+        "Figure 1: attack path — maintainer token theft → malicious version → CI install → credential exfiltration — with the control that breaks each step.",
+        "Figure 2: trust-signal matrix — downloads, age, stars, provenance, signature — showing which signals were valid in real 2026 attacks (and which were not)."
+      ],
+      "primary_sources": [
+        "https://altumptic.com/research/malicious-npm-packages-2026",
+        "https://securityscorecard.com/blog/teampcp-part-2-the-threat-outlived-its-makers/",
+        "https://www.ossprey.com/blog/grammy-tools-malware",
+        "https://blog.centriole.io/coinme-security-docs-dependency-confusion"
+      ],
+      "priority_score": 88,
+      "priority_breakdown": {
+        "cpc": 27,
+        "trend": 23,
+        "tool": 19,
+        "data": 19
+      },
+      "verified_facts": "~5,400 packages Dec 2025-Oct 2026; 89% attacker-created / 0.2% downloads; 7% compromised legit / >99% downloads; 84 malicious versions of 42 @tanstack packages with valid SLSA provenance; 3 IronWorm packages at latest tag removed 2026-12-01; 8,000+ downloads in final month; crypto-javascri 6,972 downloads.",
+      "risk_note": "Databricks' dataset is a sample with attribution confidence levels; quote the confidence caveat.",
+      "theme": "Cloud security & compliance automation"
+    },
+    {
+      "title": "R2 vs S3: one terabyte stored, ten terabytes served, a $900 difference",
+      "slug": "2026-12-r2-vs-s3-egress-cost-object-storage",
+      "category": "SaaS & Tools",
+      "theme": "Bare-metal vs serverless & database TCO",
+      "cpc_rationale": "Cloud-storage and CDN keywords carry steady CPC ($13.94 for 'cloud storage' at 550,000 US searches a month; cloud hosting $8-25). The reader is moving a media or backup workload.",
+      "trend_signal": "Cloudflare R2 charges no egress on any storage class and $0.015/GB-month standard storage, rising to $0.0185/GB-month for subscriptions started or renewed on or after 1 January 2027 (existing subscribers keep $0.015 until 15 March 2027). AWS S3 Standard is $0.023/GB-month in us-east-1 with $0.09/GB egress after 100 GB free, billed in binary gigabytes, and LIST requests billed at the PUT rate. A workload of 1 TB stored and 10 TB served costs about $16 on R2 and about $937 on S3 before operations.",
+      "interactive_tool_idea": "Object-storage bill model: stored TB, monthly egress TB, PUT/GET request counts, storage class mix and free-tier allowances; outputs = monthly cost on R2 and S3, the egress volume where R2 pays back its operation pricing, and the January 2027 R2 price change effect.",
+      "svg_diagrams": [
+        "Figure 1: monthly bill vs egress TB (0-50) for R2 and S3 at 1 TB stored, with the 100 GB free tier and volume tiers marked.",
+        "Figure 2: R2 cost composition — storage vs Class A vs Class B vs egress (zero) — against S3's storage/egress split for a media workload."
+      ],
+      "primary_sources": [
+        "https://developers.cloudflare.com/r2/pricing/",
+        "https://aws.amazon.com/s3/pricing/",
+        "https://www.alekseialeinikov.com/en/blog/topics/cloud/cloudflare-r2-vs-s3-egress-costs-2026",
+        "https://hivebook.wiki/wiki/cloudflare-r2-vs-s3"
+      ],
+      "priority_score": 87,
+      "priority_breakdown": {
+        "cpc": 26,
+        "trend": 21,
+        "tool": 20,
+        "data": 20
+      },
+      "verified_facts": "R2 standard $0.015/GB-mo now, $0.0185 for new/renewed from 2027-01-01 (existing until 2027-03-15); IA $0.01; Class A $4.50/M; Class B $0.36/M; egress free; free 10 GB, 1M A, 10M B. S3 $0.023/GB-mo first 50 TB; egress $0.09/GB first 10 TB after 100 GB free; binary GB; LIST at PUT rate. 1 TB + 10 TB egress: R2 ~$16, S3 ~$937.",
+      "risk_note": "S3 egress tiers are account-wide across AWS services, so a flat multiplication overstates large bills; use tiers and say so.",
+      "id": 28
+    },
+    {
+      "title": "Passkeys are free in Entra ID. So why does passwordless still cost $1,000 for ten people?",
+      "slug": "2026-12-passkeys-vs-sso-okta-entra-pricing",
+      "category": "SaaS & Tools",
+      "theme": "Cloud security & compliance automation",
+      "cpc_rationale": "Identity-and-access and security keywords carry high CPC (cyber insurance $52.14; security software $10-40; B2B security RPM high). Buyers searching SSO and passkey pricing are procuring per-seat contracts.",
+      "trend_signal": "Microsoft now includes FIDO2 passkeys in every Entra ID edition, including the free tier, while Conditional Access — the policy that lets an admin require phishing-resistant sign-in — needs P1 at $7 per user per month (raised from $6 in July 2026) or P2 at $10 (from $9). Okta lists Starter at $6, Core Essentials at $14 and Essentials at $17 per user per month with a $1,500 annual minimum; SSO alone is $2 and adaptive MFA $6. A worked ten-user rollout: Entra P1 plus 12 security keys at $29 costs $1,068 in year one; Okta Starter hits the $1,500 minimum and costs $1,848; Duo Essentials plus keys costs $708.",
+      "interactive_tool_idea": "Identity TCO calculator: headcount, Microsoft 365 licence already owned, required controls (SSO, conditional access, PAM, lifecycle), hardware keys per user and replacement rate; outputs = year-one and year-three cost per provider, cost per seat, and the headcount where an annual minimum dominates.",
+      "svg_diagrams": [
+        "Figure 1: year-one cost stack for a 10-, 100- and 1,000-person company across Entra, Okta and Duo, separating licences, minimums and hardware keys.",
+        "Figure 2: decision tree — M365 estate? regulatory driver? admin/privileged accounts? — mapping to the cheapest configuration that meets the control."
+      ],
+      "primary_sources": [
+        "https://www.okta.com/pricing/",
+        "https://bizolaunch.com/best-passwordless-authentication-software/",
+        "https://nytech.in/passwordless-authentication-for-business/",
+        "https://shattered.io/okta-pricing-vs-entra-id-vs-auth0-2026/"
+      ],
+      "priority_score": 86,
+      "priority_breakdown": {
+        "cpc": 27,
+        "trend": 20,
+        "tool": 20,
+        "data": 19
+      },
+      "verified_facts": "Entra ID Free includes passkeys; P1 $7, P2 $10, Suite $12 (P1 up from $6, P2 from $9 in July 2026); Okta Starter $6, Core Essentials $14, Essentials $17, $1,500 annual minimum, SSO $2, MFA $6; Auth0 from $150/mo (500 users); 10-user example: Entra $1,068, Duo $708, Okta $1,848, JumpCloud $2,268; security key $29.",
+      "risk_note": "Entra features are often bundled in M365 E3/E5/Business Premium; counting them at list price double-charges the buyer. Ask what they already own.",
+      "id": 29
+    },
+    {
+      "id": 30,
+      "title": "Post-quantum by 2027: what migrating TLS, PKI and firmware actually costs",
+      "slug": "2027-post-quantum-migration-cost-tls-pki-inventory",
+      "category": "SaaS & Tools",
+      "cpc_rationale": "Security/compliance and certificate-management keywords (cyber insurance CPC $52.14; security software CPC $10-40). Deadline-driven searches from enterprises with budget.",
+      "trend_signal": "Cloudflare moved its full post-quantum deadline from 2029 to 2027 on 3 Dec 2026 after the ONCD/NSA/CISA joint statement of 2 Dec, which said recent advances 'impact the security of some cryptography currently in use' while not presenting an immediate widespread threat. 73% of browser connections to Cloudflare are already post-quantum. The same week: Cloudflare's Belgian 1.1.1.1 withdrawal (1,206 points), 'Cryptopocalypse' (786), OpenSSH switching its default key type to ECDSA NISTP384 (636), and WireGuard v2 plans (1,009).",
+      "interactive_tool_idea": "Migration inventory calculator: number of certificates, internal CAs, HSMs, TLS terminators, firmware/root-of-trust devices, and a per-unit migration cost; outputs = total cost, timeline in engineer-weeks, and the order of migration by exposure (harvest-now-decrypt-later first).",
+      "svg_diagrams": [
+        "Figure 1: migration phases — inventory, hybrid key exchange, PQ certificates (Merkle Tree Certs), HSM/firmware, decommission classical — with dates and dependencies.",
+        "Figure 2: hybrid handshake diagram showing classical + PQ share of the key exchange and where trust anchors change."
+      ],
+      "primary_sources": [
+        "https://blog.cloudflare.com/project-quantum-leap/",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/",
+        "https://blog.cloudflare.com/pq-ca-with-mtcs/",
+        "https://lists.zx2c4.com/pipermail/wireguard/2026-December/"
+      ],
+      "priority_score": 84,
+      "priority_breakdown": {
+        "cpc": 28,
+        "trend": 22,
+        "tool": 17,
+        "data": 17
+      },
+      "verified_facts": "Cloudflare fully PQ in 2027 (was 2029); 73% of browser-generated connections to Cloudflare PQ-encrypted; ONCD/NSA/CISA statement dated 2026-12-02; Cloudflare withdrawing 1.1.1.1 from Belgium on 2027-01-02 after a court order.",
+      "risk_note": "Per-unit migration costs are not public; build the calculator with user-supplied unit costs and label every default as an assumption.",
+      "theme": "Cloud security & compliance automation"
+    }
+  ]
+}

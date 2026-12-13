@@ -40,6 +40,10 @@ BARS = [
     ("Fable 5", "$50", 50.0, (244, 114, 182)),
 ]
 
+# Caption above the bar chart. Override from another script when the bars
+# measure something other than output price per million tokens.
+BAR_CAPTION = "OUTPUT PRICE · USD / 1M TOKENS"
+
 
 def font(size: int, weight: int = 400, mono: bool = False, opsz: int = 32) -> ImageFont.FreeTypeFont:
     path = FONT_DIR / ("JetBrainsMono.ttf" if mono else "Inter.ttf")
@@ -173,8 +177,7 @@ def draw_bars(img: Image.Image, w: int, h: int) -> None:
 
     frame_f = font(max(10, round(h / 78)), 500, mono=True)
     tracked(ImageDraw.Draw(img), (left, top_y - h * 0.055),
-            "OUTPUT PRICE · USD / 1M TOKENS", frame_f,
-            INK_MUTE + (255,), max(1, h / 900))
+            BAR_CAPTION, frame_f, INK_MUTE + (255,), max(1, h / 900))
 
 
 def draw_signal(img: Image.Image, w: int, h: int) -> None:
