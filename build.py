@@ -56,7 +56,7 @@ SITE = {
     "adsense_slots": {},
     "ga_id": "",          # e.g. "G-XXXXXXXXXX"; empty disables the GA snippet
     "founded": "2026",
-    "asset_version": "20261213c",
+    "asset_version": "20261213d",
 }
 
 CATEGORY_SLUGS = {
