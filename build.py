@@ -889,13 +889,21 @@ def build_page(page: dict, template: str) -> str:
 
 
 def contact_email_html() -> str:
-    """Email line for the contact page: nothing at all until an address is set."""
+    """Email block for the contact page.
+
+    With no address configured the section still says something true and useful
+    instead of leaving an empty "Email" heading on the page a reviewer sees.
+    """
     if not CONTACT_EMAIL:
-        return ""
+        return (
+            "<p>No public email address is published on this site yet. If you need a private "
+            "channel, open an issue that says so and contains no personal details; a private "
+            "thread is opened from there, usually the same day.</p>"
+        )
     return (
         f'<p><strong>Email:</strong> <a href="mailto:{esc(CONTACT_EMAIL)}">{esc(CONTACT_EMAIL)}</a>. '
-        "Use it for privacy requests, data corrections and anything that should not sit in a public issue."
-        "</p>"
+        "Use it for privacy requests, data corrections and anything that should not sit in a public "
+        "issue. It reaches the same person who answers the issue tracker.</p>"
     )
 
 

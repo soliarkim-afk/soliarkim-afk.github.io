@@ -39,12 +39,27 @@ Every published post must include:
 7. **Custom Cover & OG Image** (`1600x900` & `1200x630`) generated via `scripts/make-covers.py` (Inter + JetBrains Mono).
 
 ## 4. Pre-Publish QA Gate
-Run both checks before committing and pushing:
+Run these checks before committing and pushing:
 ```bash
 cd /workspace/blogs/curation-blog
 python3 research/slop-audit.py content/posts/<slug>.html
 python3 build.py
+python3 research/link-check.py
 ```
 - `slop-audit.py` must pass with **0 FAILs** (and check any WARN).
 - `build.py` must pass with **0 errors** and **0 Korean characters**.
+- `link-check.py` must report **0 dead links**; 403/429 lines are bot walls, not dead pages, but read them.
 - Commit, `git push origin main`, and verify HTTP 200 + live rendering.
+
+## 5. Monetization plumbing (do not hand-edit ad or affiliate markup)
+- **Ads**: leave `SITE["adsense_client"]` empty until AdSense approves the site. While it is empty,
+  `ad_slot()` emits nothing, so no empty "Advertisement" box appears. After approval, set the client
+  and slot ids in `build.py` once; every page then loads the unit and `ads.txt` line.
+- **Affiliate links**: write the vendor's official URL in the article. If that vendor has an
+  `affiliate_url` in `data/affiliates.json`, the build rewrites the link to the tracking URL and adds
+  `rel="sponsored noopener"`. Never paste a raw affiliate URL into a fragment, and never put an
+  affiliate link inside a verdict, a score or the methodology section. The disclosure sentence at
+  the foot of each article is generated from that JSON, so it stays accurate on its own.
+- **Contact and policy pages**: `/about.html`, `/contact.html` and `/privacy.html` must keep their
+  current sections (method, independence, FTC disclosure, corrections, contact routes). They are
+  what an AdSense reviewer reads first; edit the text, keep the anchors.
