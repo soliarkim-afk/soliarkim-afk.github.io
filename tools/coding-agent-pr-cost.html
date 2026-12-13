@@ -369,6 +369,10 @@ month    = prs * pr + seats * seat_price + prs * minutes / 60 * sandbox_rate</co
     return "$" + (Math.round((isFinite(v) ? v : 0) * 100) / 100).toFixed(2);
   }
 
+  function dollars(v) {
+    return "$" + Math.round(isFinite(v) ? v : 0).toLocaleString("en-US");
+  }
+
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
@@ -457,18 +461,18 @@ month    = prs * pr + seats * seat_price + prs * minutes / 60 * sandbox_rate</co
         + "<td class=\"num\">" + (row.tokens > 0 ? money(row.tokens) : "-") + "</td>"
         + "<td class=\"num\">" + money(row.total) + "</td>"
         + "<td class=\"num\">" + cents(row.perPR) + "</td>"
-        + "<td class=\"num\">" + money(row.value) + "</td>"
+        + "<td class=\"num\">" + dollars(row.value) + "</td>"
         + "</tr>";
     });
     el.rows.innerHTML = html;
 
     el.cheap.textContent = cheapest.name;
     el.perpr.textContent = cents(cheapest.perPR);
-    el.metered.textContent = money(d.tokenMonth);
+    el.metered.textContent = dollars(d.tokenMonth);
 
     var seatRows = fits.filter(function (r) { return r.kind === "seat" && r.fixed > 0; });
     var bestSeat = seatRows.length ? seatRows[0] : null;
-    var note = s.prs.toLocaleString("en-US") + " PRs cost " + money(d.tokenMonth)
+    var note = s.prs.toLocaleString("en-US") + " PRs cost " + dollars(d.tokenMonth)
       + " in metered tokens. " + Math.round(d.hours).toLocaleString("en-US") + " sandbox hours.";
     if (bestSeat && d.perPR > 0) {
       var cross = Math.ceil(bestSeat.total / d.perPR);
