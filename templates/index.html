@@ -86,13 +86,15 @@
   <div class="listing">
     <div class="wrap">
       {{FEATURED}}
-      <div class="section-head">
-        <h2 id="all-posts">All posts</h2>
-        <span id="list-count">{{POST_COUNT}} posts</span>
+      <div id="all-posts-block" {{GRID_HIDDEN}}>
+        <div class="section-head">
+          <h2 id="all-posts">All posts</h2>
+          <span id="list-count">{{POST_COUNT_LABEL}}</span>
+        </div>
+        <ul class="grid" id="post-grid">
+          {{CARDS}}
+        </ul>
       </div>
-      <ul class="grid" id="post-grid">
-        {{CARDS}}
-      </ul>
       <p class="empty" id="empty-state" {{EMPTY_HIDDEN}}>{{EMPTY_TEXT}}</p>
       {{AD_INDEX}}
     </div>

@@ -626,6 +626,8 @@ def build_index(posts: list[dict], template: str) -> str:
         "DESCRIPTION": esc(SITE["description"]),
         "ASSET_VER": SITE["asset_version"],
         "POST_COUNT": str(len(posts)),
+        "POST_COUNT_LABEL": f"{len(posts)} post" + ("" if len(posts) == 1 else "s"),
+        "GRID_HIDDEN": "hidden" if not cards else "",
         "UPDATED_HUMAN": human_date(posts[0]["date"] if posts else meta_updated()),
         "EMPTY_TEXT": (
             "The first benchmark is being written. Check back shortly."

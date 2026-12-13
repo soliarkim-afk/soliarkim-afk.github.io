@@ -122,7 +122,7 @@
 <li class="lvl-3"><a href="#task-classes">Four task classes, three tiers</a></li>
 <li class="lvl-3"><a href="#router-code">The router, in 40 lines</a></li>
 <li class="lvl-2"><a href="#calculator">Try it with your own numbers</a></li>
-<li class="lvl-3"><a href="#calc-title">Monthly API cost calculator Live</a></li>
+<li class="lvl-3"><a href="#calc-title">Monthly API cost calculator</a></li>
 <li class="lvl-3"><a href="#the-arithmetic">The arithmetic, spelled out</a></li>
 <li class="lvl-2"><a href="#where-it-breaks">Where this breaks</a></li>
 <li class="lvl-2"><a href="#stacks">What I actually run now</a></li>
@@ -498,7 +498,10 @@ def run(task, **flags):
 
 <section class="calc" id="calculator" aria-labelledby="calc-title">
   <div class="calc__head">
-    <h3 class="calc__title" id="calc-title">Monthly API cost calculator <span class="calc__live">Live</span></h3>
+    <div class="calc__title-wrap">
+      <h3 class="calc__title" id="calc-title">Monthly API cost calculator</h3>
+      <span class="calc__live">Live</span>
+    </div>
     <p class="calc__hint">Runs in your browser. Nothing is sent anywhere.</p>
   </div>
   <div class="calc__body">
@@ -586,8 +589,9 @@ def run(task, **flags):
   }
 
   function pct(v) {
-    var r = Math.round(v * 100);
-    return (r > 0 ? "−" : r < 0 ? "+" : "") + Math.abs(r) + "%";
+    var r = Math.round(v * 1000) / 10;
+    var shown = r % 1 === 0 ? r.toFixed(0) : r.toFixed(1);
+    return (r > 0 ? "−" : r < 0 ? "+" : "") + Math.abs(shown) + "%";
   }
 
   function perRequest(m, tin, tout) {
@@ -637,8 +641,8 @@ def run(task, **flags):
     var width = max > 0 ? Math.max(1.5, (cost / max) * 100) : 0;
     return '<div class="calc__row' + (isPick ? " calc__row--pick" : "") + '">'
       + '<span class="calc__row-name"><span class="dot" style="background:' + color + '"></span>' + name + "</span>"
-      + '<span class="calc__row-cost">' + usd(cost) + "</span>"
       + '<span class="calc__bar"><i style="width:' + width.toFixed(1) + "%;background:" + color + '"></i></span>'
+      + '<span class="calc__row-cost">' + usd(cost) + "</span>"
       + "</div>";
   }
 
@@ -811,7 +815,7 @@ def run(task, **flags):
 <li class="lvl-3"><a href="#task-classes">Four task classes, three tiers</a></li>
 <li class="lvl-3"><a href="#router-code">The router, in 40 lines</a></li>
 <li class="lvl-2"><a href="#calculator">Try it with your own numbers</a></li>
-<li class="lvl-3"><a href="#calc-title">Monthly API cost calculator Live</a></li>
+<li class="lvl-3"><a href="#calc-title">Monthly API cost calculator</a></li>
 <li class="lvl-3"><a href="#the-arithmetic">The arithmetic, spelled out</a></li>
 <li class="lvl-2"><a href="#where-it-breaks">Where this breaks</a></li>
 <li class="lvl-2"><a href="#stacks">What I actually run now</a></li>
