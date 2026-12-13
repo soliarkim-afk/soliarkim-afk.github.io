@@ -307,9 +307,9 @@ def header_html() -> str:
     <a class="brand" href="{SITE['base_url']}/"><span class="brand__mark" aria-hidden="true">줍</span>{SITE['name']}<span class="brand__tag">생활 혜택 큐레이션</span></a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="{SITE['base_url']}/">홈</a>
-      <a href="{SITE['base_url']}/#benefits"><span class="nav__label">혜택</span><span aria-hidden="true">🎁</span></a>
-      <a href="{SITE['base_url']}/#contests"><span class="nav__label">공모전</span><span aria-hidden="true">🏆</span></a>
-      <a href="{SITE['base_url']}/#shopping"><span class="nav__label">쇼핑</span><span aria-hidden="true">🛍️</span></a>
+      <a href="{SITE['base_url']}/#benefits">혜택</a>
+      <a href="{SITE['base_url']}/#contests">공모전</a>
+      <a href="{SITE['base_url']}/#shopping">쇼핑</a>
       <button type="button" data-search-jump="{SITE['base_url']}/#search" aria-label="글 검색">
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
       </button>

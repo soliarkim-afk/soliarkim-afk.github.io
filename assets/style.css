@@ -336,6 +336,7 @@ a:hover { color: var(--accent-text); }
   color: var(--muted);
 }
 .hero__meta div { display: flex; align-items: center; gap: 6px; }
+.hero__meta div.tight { gap: 0; }
 .hero__meta strong { color: var(--text); font-weight: 700; }
 
 /* ============================ 필터 ============================ */
