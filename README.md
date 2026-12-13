@@ -1,1 +1,1 @@
-# soliarkim-afk.githuh.io
+# soliarkim-afk.github.io
