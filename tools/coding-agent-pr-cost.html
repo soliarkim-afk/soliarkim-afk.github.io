@@ -358,10 +358,15 @@ month    = prs * pr + seats * seat_price + prs * minutes / 60 * sandbox_rate</co
 
   function money(v) {
     if (!isFinite(v)) return "-";
-    if (v >= 1000) return "$" + Math.round(v).toLocaleString("en-US");
-    if (v >= 100) return "$" + Math.round(v);
+    var r = Math.round(v);
+    if (v >= 1000) return "$" + r.toLocaleString("en-US");
+    if (Math.abs(v - r) < 0.005) return "$" + r;
     if (v >= 1) return "$" + v.toFixed(2);
     return "$" + v.toFixed(3);
+  }
+
+  function cents(v) {
+    return "$" + (Math.round((isFinite(v) ? v : 0) * 100) / 100).toFixed(2);
   }
 
   function esc(s) {
@@ -451,14 +456,14 @@ month    = prs * pr + seats * seat_price + prs * minutes / 60 * sandbox_rate</co
         + "<td class=\"num\">" + (row.sandbox > 0 ? money(row.sandbox) : "-") + "</td>"
         + "<td class=\"num\">" + (row.tokens > 0 ? money(row.tokens) : "-") + "</td>"
         + "<td class=\"num\">" + money(row.total) + "</td>"
-        + "<td class=\"num\">$" + row.perPR.toFixed(2) + "</td>"
+        + "<td class=\"num\">" + cents(row.perPR) + "</td>"
         + "<td class=\"num\">" + money(row.value) + "</td>"
         + "</tr>";
     });
     el.rows.innerHTML = html;
 
     el.cheap.textContent = cheapest.name;
-    el.perpr.textContent = "$" + cheapest.perPR.toFixed(2);
+    el.perpr.textContent = cents(cheapest.perPR);
     el.metered.textContent = money(d.tokenMonth);
 
     var seatRows = fits.filter(function (r) { return r.kind === "seat" && r.fixed > 0; });

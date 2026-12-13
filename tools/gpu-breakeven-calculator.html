@@ -368,7 +368,7 @@ breakeven_h  = fixed / (rate_per_gpu * gpus - variable)</code></pre>
     if (v >= 1000000) return "$" + (v / 1000000).toFixed(1) + "M";
     if (v >= 10000) return "$" + (Math.round(v / 100) / 10) + "k";
     if (v >= 1000) return "$" + Math.round(v).toLocaleString("en-US");
-    if (v >= 100) return "$" + Math.round(v);
+    if (Math.abs(v - Math.round(v)) < 0.005) return "$" + Math.round(v);
     if (v >= 1) return "$" + v.toFixed(2);
     return "$" + v.toFixed(3);
   }
