@@ -6,6 +6,12 @@
 
 <p>What follows is the spreadsheet, plus what happened when I ran it. Where a number is arithmetic on published prices, the arithmetic is on the page so you can redo it. Where it is my judgment from two weeks of logs, I say so. This is a blog post with a spreadsheet attached. Nobody peer-reviewed it.</p>
 
+<figure class="fig fig--media">
+  <div class="fig__head"><span class="fig__label">Illustration</span><span class="fig__title">The night the invoice doubled</span></div>
+  <img src="/assets/img/editorial-desk-night.jpg" alt="A laptop glowing blue on a dark wooden desk at night, with a printed invoice sheet, a cold cup of coffee and a loose cable beside it, and rain on the window behind." width="1344" height="756" loading="lazy" decoding="async">
+  <figcaption>Nobody photographed my desk, so this is an illustration standing in for it: the laptop, the printed sheet, the coffee that went cold while I checked the arithmetic twice. The bill underneath was real. $1,284.41 for November, then a pricing page with double the numbers on December 1.</figcaption>
+</figure>
+
 <h2 id="what-the-leaderboard-says">What the coding board actually says</h2>
 
 <p>The Arena coding board is the number everyone quotes, so let me quote it exactly. Snapshot dated <strong>November 22, 2026</strong>, checked again December 12–13, built from 1.99 million votes across 422 model configurations:</p>
@@ -29,6 +35,12 @@
 </div>
 
 <p>Two neighbours are missing on purpose. Gemini 4 Argon (#3, 1,554) is sold through Google Cloud tiers whose per-token price depends on where you buy it, so it does not fit a one-row comparison. Muse Wonder (#6, 1,549) lists at $4/$20 and behaves like Neon in the routing model below. Neither changes the answer.</p>
+
+<figure class="fig fig--media">
+  <div class="fig__head"><span class="fig__label">Screenshot</span><span class="fig__title">The board itself, loaded 14 December 2026</span></div>
+  <img src="/assets/img/screenshot-arena-coding-2026-12-14.png" alt="Screenshot of the arena.ai Coding leaderboard: horizontal bars with 95% confidence intervals for fifteen models, topped by Gemini 4 Carbon at 1,567 and ending at MiMo-V2.6-Pro at 1,539, over a ranked table showing score and median cost per task in dollars." width="1175" height="688" loading="lazy" decoding="async">
+  <figcaption>Screenshot from the Coding view on arena.ai, captured 14 December 2026. Every score in my table is still there, and so are the error bars: Carbon's interval runs 1,548 to 1,586, while Fable 5's stops at 1,558. The date stamp has rolled to November 23 and the vote counter reads 1,988,743, one day and a few thousand votes past the snapshot I quote. The order did not move.</figcaption>
+</figure>
 
 <h3 id="elo-gap">28 Elo points is a coin flip</h3>
 
@@ -557,6 +569,12 @@ def run(task, **flags):
 
 <p>Three setups keep coming up when people write back, so here they are with real numbers. Same request geometry as the calculator, standard tier, 8% retry allowance:</p>
 
+<figure class="fig fig--media">
+  <div class="fig__head"><span class="fig__label">Illustration</span><span class="fig__title">Most of the traffic runs through dark ports</span></div>
+  <img src="/assets/img/editorial-patch-panel.jpg" alt="Close macro photograph of a network switch with lit ports and blue, teal and black ethernet cables fanning out to the right, most ports unlit." width="1344" height="756" loading="lazy" decoding="async">
+  <figcaption>The policy in hardware form, drawn rather than photographed. A few ports lit, most of them dark, and the cheap lanes carrying nearly everything. Not my rack, in case that matters to you. The 40 lines of router code above are what actually runs.</figcaption>
+</figure>
+
 <div class="verdict-grid">
   <article class="verdict">
     <span class="verdict__tag">Solo builder</span>
@@ -597,7 +615,7 @@ def run(task, **flags):
 <p>Every figure in this article traces to one of the pages below. Where a number was computed, the computation is in the text or in the calculator; where it was quoted, the snapshot date is named.</p>
 
 <ol class="src-list">
-  <li><a href="https://arena.ai/leaderboard/chat/text/coding">LMArena, Text Arena Coding</a>: Elo ratings, ranks and vote counts. Snapshot dated 2026-11-22; checked 2026-12-13.<span class="checked">arena.ai</span></li>
+  <li><a href="https://arena.ai/leaderboard/chat/text/coding">LMArena, Text Arena Coding</a>: Elo ratings, ranks and vote counts. Snapshot dated 2026-11-22; checked 2026-12-13 and again 2026-12-14, when the stamp read 2026-11-23 with the same ratings.<span class="checked">arena.ai</span></li>
   <li><a href="https://benchize.com/benchmarks/lmarena%3Atext%3Acoding.md">Benchize reproduction of the LMArena coding board</a>: per-model confidence intervals and vote counts used in the noise argument. Snapshot 2026-12-12.<span class="checked">benchize.com</span></li>
   <li><a href="https://aistudio.google.com/docs/pricing">Google, Gemini Developer API pricing</a>: Carbon $4/$20, Neon $3/$15, 1M context, 65,536 default max output. Checked 2026-12-13.<span class="checked">aistudio.google.com</span></li>
   <li><a href="https://cloud.google.com/model-garden/pricing">Google Cloud, Model Garden pricing</a>: the Carbon promotional rate of $2/$10 through 2026-11-30 and the $4/$20 rate from 2026-12-01. Checked 2026-12-13.<span class="checked">cloud.google.com</span></li>
@@ -637,3 +655,8 @@ def run(task, **flags):
 </div>
 
 <p>If you get a different number, it is almost always one of four inputs: the tokenizer that counted, whether thinking tokens are included, the context tier, or today's price. All four are visible in the calculator and the CSV. <a href="/data/pricing-2026-12.csv">Download it</a> and rerun the math on your own traffic. Corrections are welcome as a GitHub issue. Several of the guard rails in this article came from readers pointing at cases I had missed.</p>
+
+<div class="callout">
+  <span class="callout__label">Changelog</span>
+  <p><strong>2026-12-13:</strong> published. <strong>2026-12-14:</strong> added a screenshot of the live coding board and two illustrations, then re-checked the board. Ratings, ranks and vote totals match what the tables above quote. The arena's own date stamp now reads 2026-11-23 with 1,988,743 votes, where the text above cites the November 22 snapshot I originally pulled. No price, Elo or pass-rate number in this article changed in that pass.</p>
+</div>

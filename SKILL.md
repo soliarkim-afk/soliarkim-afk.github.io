@@ -36,7 +36,7 @@ Every published post must include:
 4. **1 Interactive JavaScript Widget** (cost calculator, breakeven slider, or TCO simulator) reproducing the article's exact math client-side.
 5. **Accompanying CSV Dataset** in `data/` when pricing/benchmark tables are central.
 6. **Verdict / Decision Framework** + **Primary Source Links (5+)** + **Internal Topic-Cluster Links (1+)** to related StackSignal posts.
-7. **Custom Cover & OG Image** (`1600x900` & `1200x630`) generated via `scripts/make-covers.py` (Inter + JetBrains Mono).
+7. **Custom Cover & OG Image + In-Article Images (`images` / Screenshots)**: Every post must include a custom Cover & OG PNG (`1600x900` & `1200x630`, generated via `scripts/make-covers.py` or `images`), **plus** at least 1 in-article editorial illustration (`images` CLI) or real browser screenshot/photo (`assets/img/`, explicit `width`/`height`, descriptive `alt`) so articles never feel like "SVG-only".
 
 ## 4. Pre-Publish QA Gate
 Run these checks before committing and pushing:

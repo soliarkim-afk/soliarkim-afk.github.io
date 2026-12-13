@@ -1,6 +1,6 @@
 {
   "site": "StackSignal",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "posts": [
     {
       "slug": "2026-12-gemini-4-carbon-vs-claude-fable-5-gpt-6-astra",
@@ -16,10 +16,18 @@
         "<strong>Run your own numbers</strong> in the calculator below. Same arithmetic, and the price table ships as a CSV you can audit."
       ],
       "date": "2026-12-13",
-      "updated": "2026-12-13",
+      "updated": "2026-12-14",
       "verified": "2026-12-13",
       "category": "AI Models",
-      "tags": ["LMArena", "API pricing", "model routing", "Gemini 4", "Claude Fable 5", "GPT-6 Astra", "cost engineering"],
+      "tags": [
+        "LMArena",
+        "API pricing",
+        "model routing",
+        "Gemini 4",
+        "Claude Fable 5",
+        "GPT-6 Astra",
+        "cost engineering"
+      ],
       "featured": true,
       "cover": "cover-carbon-fable5-astra.png",
       "cover_alt": "Abstract editorial cover: three vertical signal bars in indigo, teal and violet on a dark grid, representing three frontier coding models.",

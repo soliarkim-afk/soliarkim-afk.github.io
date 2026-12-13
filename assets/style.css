@@ -702,6 +702,14 @@ table { border-collapse: collapse; width: 100%; }
 .fig svg { width: 100%; height: auto; display: block; }
 .fig figcaption { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12.5px; line-height: 1.55; color: var(--text-3); }
 .fig--flush { padding: 14px; }
+/* photographic and screenshot figures: no chart chrome, image edge to edge */
+.fig--media { padding: 12px 12px 12px; background: var(--surface-2); }
+.fig--media .fig__head { padding: 2px 4px 0; }
+.fig--media img {
+  width: 100%; height: auto; display: block; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface);
+}
+.fig--media figcaption { margin: 10px 4px 0; }
 .chart-text { font-family: var(--font-mono); }
 .chart-axis { stroke: var(--border); stroke-width: 1; }
 .chart-grid { stroke: var(--border); stroke-width: 1; stroke-dasharray: 2 4; opacity: .8; }
