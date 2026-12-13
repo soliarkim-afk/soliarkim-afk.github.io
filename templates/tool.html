@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{PAGE_TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="author" content="{{AUTHOR}}">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index, follow, max-snippet:-1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="{{CANONICAL}}">
+<link rel="alternate" type="application/rss+xml" title="{{SITE_NAME}} RSS" href="{{BASE_URL}}/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{SITE_NAME}}">
+<meta property="og:title" content="{{PAGE_TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:url" content="{{CANONICAL}}">
+<meta property="og:image" content="{{BASE_URL}}/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{SITE_NAME}} — {{TAGLINE}}">
+<meta property="og:locale" content="{{LOCALE}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{PAGE_TITLE}}">
+<meta name="twitter:description" content="{{DESCRIPTION}}">
+<meta name="twitter:image" content="{{BASE_URL}}/assets/img/og-default.png">
+<meta name="twitter:image:alt" content="{{SITE_NAME}} — {{TAGLINE}}">
+<link rel="icon" href="{{BASE_URL}}/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{BASE_URL}}/assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{BASE_URL}}/assets/style.css?v={{ASSET_VER}}">
+{{HEAD_SCRIPTS}}
+<script type="application/ld+json">{{JSONLD}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+{{HEADER}}
+<main id="main">
+  <article class="article article--tool">
+    <div class="wrap">
+      <div class="article__main">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="{{BASE_URL}}/">Home</a><span class="sep">/</span><a href="{{BASE_URL}}/tools/">Tools</a><span class="sep">/</span><span aria-current="page">{{TITLE}}</span>
+        </nav>
+        <header class="article__header">
+          <h1>{{TITLE}}</h1>
+          <p class="article__deck">{{DESCRIPTION}}</p>
+          <div class="byline">
+            <span class="byline__avatar" aria-hidden="true">S</span>
+            <span class="byline__text">
+              <span class="byline__name">{{AUTHOR}}</span>
+              <span class="byline__meta"><span>Prices checked <time datetime="{{DATE_ISO}}">{{DATE_HUMAN}}</time></span><span>·</span><span>{{BYLINE_NOTE}}</span></span>
+            </span>
+          </div>
+        </header>
+        <div class="article__body">
+{{CONTENT}}
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+{{FOOTER}}
+<script src="{{BASE_URL}}/assets/app.js?v={{ASSET_VER}}" defer></script>
+</body>
+</html>

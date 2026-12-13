@@ -86,7 +86,7 @@ SITE = {
     "adsense_slots": {},
     "ga_id": "",          # e.g. "G-XXXXXXXXXX"; empty disables the GA snippet
     "founded": "2026",
-    "asset_version": "20261214a",
+    "asset_version": "20261214b",
 }
 
 
@@ -109,6 +109,7 @@ PAGE_TEMPLATE = ROOT / "templates" / "page.html"
 POSTS_DIR = ROOT / "posts"
 AFFILIATES_JSON = ROOT / "data" / "affiliates.json"
 NOT_FOUND_TEMPLATE = ROOT / "templates" / "404.html"
+TOOL_TEMPLATE = ROOT / "templates" / "tool.html"
 
 PAGES = [
     {
@@ -134,6 +135,52 @@ PAGES = [
         "fragment": "content/pages/privacy.html",
         "date": "2026-12-13",
         "schema": "WebPage",
+    },
+]
+
+TOOLS = [
+    {
+        "file": "tools/index.html",
+        "url": "/tools/",
+        "title": "Free Tools: AI and Automation Cost Calculators",
+        "description": (
+            "Two client-side calculators built from provider list prices: what an AI request "
+            "really costs with caching, and what an automation stack costs against the work "
+            "it replaces."
+        ),
+        "fragment": "content/tools/index.html",
+        "date": "2026-12-14",
+        "schema": "CollectionPage",
+        "byline_note": "Both tools run in your browser",
+        "priority": "0.8",
+    },
+    {
+        "file": "tools/llm-cost-calculator.html",
+        "url": "/tools/llm-cost-calculator.html",
+        "title": "LLM API Cost Calculator with Context Caching",
+        "description": (
+            "Price one AI request across seven 2026 models: input and output tokens, cache hit "
+            "rate, batch tier, monthly volume, and a comparison table you can export as CSV."
+        ),
+        "fragment": "content/tools/llm-cost-calculator.html",
+        "date": "2026-12-14",
+        "schema": "WebApplication",
+        "byline_note": "Prices checked against seven provider pages",
+        "priority": "0.7",
+    },
+    {
+        "file": "tools/automation-roi-calculator.html",
+        "url": "/tools/automation-roi-calculator.html",
+        "title": "Automation Stack Cost and Breakeven Calculator",
+        "description": (
+            "Price Zapier, n8n, Make, Temporal and Cloud Run at your run volume, add the model "
+            "call, and see monthly cost, savings and the month the build pays for itself."
+        ),
+        "fragment": "content/tools/automation-roi-calculator.html",
+        "date": "2026-12-14",
+        "schema": "WebApplication",
+        "byline_note": "Ladders checked against the December 14 teardown",
+        "priority": "0.7",
     },
 ]
 
@@ -529,6 +576,7 @@ def header_html() -> str:
       <a href="{SITE['base_url']}/#ai-models">AI Models</a>
       <a href="{SITE['base_url']}/#automation">Automation</a>
       <a href="{SITE['base_url']}/#saas-tools">SaaS &amp; Tools</a>
+      <a href="{SITE['base_url']}/tools/">Tools</a>
       <a href="{SITE['base_url']}/about.html">About</a>
       <a href="{SITE['base_url']}/contact.html">Contact</a>
     </nav>
@@ -568,6 +616,7 @@ def footer_html() -> str:
     <div>
       <h2>Site</h2>
       <ul>
+        <li><a href="{SITE['base_url']}/tools/">Free calculators</a></li>
         <li><a href="{SITE['base_url']}/feed.xml">RSS feed</a></li>
         <li><a href="{SITE['base_url']}/about.html">About &amp; editorial policy</a></li>
         <li><a href="{SITE['base_url']}/contact.html">Contact</a></li>
@@ -888,6 +937,69 @@ def build_page(page: dict, template: str) -> str:
     return fill(template, mapping)
 
 
+def build_tool(tool: dict, template: str) -> str:
+    """A standalone tool page: same chrome as the site, own schema, no article metadata."""
+    fragment = (ROOT / tool["fragment"]).read_text(encoding="utf-8")
+    url = site_url(tool["url"])
+    site_node = {"@type": "WebSite", "name": SITE["name"], "url": f"{SITE['base_url']}/"}
+    if tool["schema"] == "WebApplication":
+        node = {
+            "@type": "WebApplication",
+            "@id": url,
+            "name": tool["title"],
+            "description": tool["description"],
+            "url": url,
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Any browser",
+            "browserRequirements": "Requires JavaScript; no account and no server call",
+            "isAccessibleForFree": True,
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+            "inLanguage": "en",
+            "dateModified": tool["date"],
+            "isPartOf": site_node,
+            "publisher": organization_node(),
+        }
+    else:
+        node = {
+            "@type": "CollectionPage",
+            "@id": url,
+            "name": tool["title"],
+            "description": tool["description"],
+            "url": url,
+            "inLanguage": "en",
+            "dateModified": tool["date"],
+            "isPartOf": site_node,
+            "publisher": organization_node(),
+            "hasPart": [
+                {"@type": "WebApplication", "name": t["title"], "url": site_url(t["url"])}
+                for t in TOOLS if t["schema"] == "WebApplication"
+            ],
+        }
+    jsonld = json.dumps({"@context": "https://schema.org", "@graph": [node]}, ensure_ascii=False)
+    mapping = {
+        "SITE_NAME": SITE["name"],
+        "TAGLINE": SITE["tagline"],
+        "BASE_URL": SITE["base_url"],
+        "REPO": SITE["repo"],
+        "AUTHOR": SITE["author"],
+        "LOCALE": SITE["locale"],
+        "PAGE_TITLE": f"{tool['title']} | {SITE['name']}",
+        "ASSET_VER": SITE["asset_version"],
+        "TITLE": esc(tool["title"]),
+        "DESCRIPTION": esc(tool["description"]),
+        "CANONICAL": url,
+        "DATE_ISO": tool["date"],
+        "DATE_HUMAN": human_date(tool["date"]),
+        "BYLINE_NOTE": esc(tool["byline_note"]),
+        "CONTENT": fragment,
+        "HEADER": header_html(),
+        "FOOTER": footer_html(),
+        "HEAD_SCRIPTS": head_scripts(),
+        "JSONLD": jsonld,
+    }
+    return fill(template, mapping)
+
+
 def contact_email_html() -> str:
     """Email block for the contact page.
 
@@ -955,6 +1067,15 @@ def build_sitemap(posts: list[dict]) -> str:
     <lastmod>{page['date']}</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>"""
+        )
+    for tool in TOOLS:
+        urls.append(
+            f"""  <url>
+    <loc>{site_url(tool['url'])}</loc>
+    <lastmod>{tool['date']}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>{tool['priority']}</priority>
   </url>"""
         )
     return (
@@ -1092,6 +1213,18 @@ def check(posts: list[dict]) -> list[str]:
             problems.append(f"{page['slug']}: page body missing")
         elif KOREAN_RE.search(frag.read_text(encoding="utf-8")):
             problems.append(f"{page['slug']}: non-English characters in page body")
+    for tool in TOOLS:
+        frag = ROOT / tool["fragment"]
+        if not frag.exists():
+            problems.append(f"{tool['file']}: tool body missing ({tool['fragment']})")
+            continue
+        text = frag.read_text(encoding="utf-8")
+        if KOREAN_RE.search(text):
+            problems.append(f"{tool['file']}: non-English characters in tool body")
+        if "{{" in text:
+            problems.append(f"{tool['file']}: unresolved template variable in tool body")
+        if not tool["url"].startswith("/tools/"):
+            problems.append(f"{tool['file']}: tool url must live under /tools/")
     # Affiliate registry: valid JSON, https URLs, and domains for every vendor.
     try:
         vendors = load_affiliates()
@@ -1127,8 +1260,10 @@ def main() -> None:
     index_tpl = INDEX_TEMPLATE.read_text(encoding="utf-8")
     post_tpl = POST_TEMPLATE.read_text(encoding="utf-8")
     page_tpl = PAGE_TEMPLATE.read_text(encoding="utf-8")
+    tool_tpl = TOOL_TEMPLATE.read_text(encoding="utf-8")
     notfound_tpl = NOT_FOUND_TEMPLATE.read_text(encoding="utf-8")
     POSTS_DIR.mkdir(exist_ok=True)
+    (ROOT / "tools").mkdir(exist_ok=True)
 
     outputs: dict[Path, str] = {}
     outputs[ROOT / "index.html"] = build_index(posts, index_tpl)
@@ -1136,6 +1271,8 @@ def main() -> None:
         outputs[POSTS_DIR / f"{p['slug']}.html"] = build_post(p, posts, post_tpl)
     for page in PAGES:
         outputs[ROOT / f"{page['slug']}.html"] = build_page(page, page_tpl)
+    for tool in TOOLS:
+        outputs[ROOT / tool["file"]] = build_tool(tool, tool_tpl)
     outputs[ROOT / "404.html"] = build_404(notfound_tpl)
     outputs[ROOT / "sitemap.xml"] = build_sitemap(posts)
     outputs[ROOT / "feed.xml"] = build_feed(posts)
@@ -1156,6 +1293,8 @@ def main() -> None:
         print(f"  - posts/{p['slug']}.html ({human_date(p['date'])}, {p['reading']} min, {p['words']} words)")
     for page in PAGES:
         print(f"  - {page['slug']}.html")
+    for tool in TOOLS:
+        print(f"  - {tool['file']}")
 
 
 if __name__ == "__main__":

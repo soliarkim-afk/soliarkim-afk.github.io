@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automation Stack Cost and Breakeven Calculator | StackSignal</title>
+<meta name="description" content="Price Zapier, n8n, Make, Temporal and Cloud Run at your run volume, add the model call, and see monthly cost, savings and the month the build pays for itself.">
+<meta name="author" content="StackSignal Research">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index, follow, max-snippet:-1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://soliarkim-afk.github.io/tools/automation-roi-calculator.html">
+<link rel="alternate" type="application/rss+xml" title="StackSignal RSS" href="https://soliarkim-afk.github.io/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StackSignal">
+<meta property="og:title" content="Automation Stack Cost and Breakeven Calculator | StackSignal">
+<meta property="og:description" content="Price Zapier, n8n, Make, Temporal and Cloud Run at your run volume, add the model call, and see monthly cost, savings and the month the build pays for itself.">
+<meta property="og:url" content="https://soliarkim-afk.github.io/tools/automation-roi-calculator.html">
+<meta property="og:image" content="https://soliarkim-afk.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="StackSignal — Independent AI, SaaS & Automation Benchmarks">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Automation Stack Cost and Breakeven Calculator | StackSignal">
+<meta name="twitter:description" content="Price Zapier, n8n, Make, Temporal and Cloud Run at your run volume, add the model call, and see monthly cost, savings and the month the build pays for itself.">
+<meta name="twitter:image" content="https://soliarkim-afk.github.io/assets/img/og-default.png">
+<meta name="twitter:image:alt" content="StackSignal — Independent AI, SaaS & Automation Benchmarks">
+<link rel="icon" href="https://soliarkim-afk.github.io/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://soliarkim-afk.github.io/assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://soliarkim-afk.github.io/assets/style.css?v=20261214b">
+<!-- No ad or analytics scripts load here: SITE['adsense_client'] and SITE['ga_id'] are empty. -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://soliarkim-afk.github.io/tools/automation-roi-calculator.html", "name": "Automation Stack Cost and Breakeven Calculator", "description": "Price Zapier, n8n, Make, Temporal and Cloud Run at your run volume, add the model call, and see monthly cost, savings and the month the build pays for itself.", "url": "https://soliarkim-afk.github.io/tools/automation-roi-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any browser", "browserRequirements": "Requires JavaScript; no account and no server call", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "dateModified": "2026-12-14", "isPartOf": {"@type": "WebSite", "name": "StackSignal", "url": "https://soliarkim-afk.github.io/"}, "publisher": {"@type": "Organization", "name": "StackSignal", "url": "https://soliarkim-afk.github.io/", "logo": "https://soliarkim-afk.github.io/assets/img/og-default.png", "description": "Hands-on benchmarks of AI models, SaaS stacks and automation workflows, with transparent cost math, reproducible setups and zero fluff.", "foundingDate": "2026", "sameAs": ["https://github.com/soliarkim-afk/soliarkim-afk.github.io"], "contactPoint": {"@type": "ContactPoint", "contactType": "editorial", "url": "https://soliarkim-afk.github.io/contact.html", "availableLanguage": ["English"]}}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="https://soliarkim-afk.github.io/" aria-label="StackSignal home">
+      <span class="brand__mark" aria-hidden="true">S</span>
+      <span class="brand__text">
+        <span class="brand__name">StackSignal</span>
+        <span class="brand__tag">AI · SaaS · Automation benchmarks</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="https://soliarkim-afk.github.io/">Home</a>
+      <a href="https://soliarkim-afk.github.io/#ai-models">AI Models</a>
+      <a href="https://soliarkim-afk.github.io/#automation">Automation</a>
+      <a href="https://soliarkim-afk.github.io/#saas-tools">SaaS &amp; Tools</a>
+      <a href="https://soliarkim-afk.github.io/tools/">Tools</a>
+      <a href="https://soliarkim-afk.github.io/about.html">About</a>
+      <a href="https://soliarkim-afk.github.io/contact.html">Contact</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" class="icon-btn" data-search-jump="https://soliarkim-afk.github.io/#search" aria-label="Search posts">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <article class="article article--tool">
+    <div class="wrap">
+      <div class="article__main">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="https://soliarkim-afk.github.io/">Home</a><span class="sep">/</span><a href="https://soliarkim-afk.github.io/tools/">Tools</a><span class="sep">/</span><span aria-current="page">Automation Stack Cost and Breakeven Calculator</span>
+        </nav>
+        <header class="article__header">
+          <h1>Automation Stack Cost and Breakeven Calculator</h1>
+          <p class="article__deck">Price Zapier, n8n, Make, Temporal and Cloud Run at your run volume, add the model call, and see monthly cost, savings and the month the build pays for itself.</p>
+          <div class="byline">
+            <span class="byline__avatar" aria-hidden="true">S</span>
+            <span class="byline__text">
+              <span class="byline__name">StackSignal Research</span>
+              <span class="byline__meta"><span>Prices checked <time datetime="2026-12-14">December 14, 2026</time></span><span>·</span><span>Ladders checked against the December 14 teardown</span></span>
+            </span>
+          </div>
+        </header>
+        <div class="article__body">
+<p class="lead">Automation gets sold on the platform fee. The fee is usually the smallest number in the decision. What decides it is the volume you run, the actions each run bills, the model call inside it, and the work it removes. This page prices all four, then tells you the month the build pays for itself.</p>
+
+<p>The ladders are the vendors' own published stops, read on December 14, 2026, the same ones behind the one-million-run teardown. Between two stops the calculator interpolates and says so; past the last self-serve stop it prints <em>quote</em> instead of inventing a number, because that is what would actually happen to you.</p>
+
+<p>My own month that started this was $1,269 of orchestration and $4,125 of model calls in the same runs. I had been arguing about the first number for a week while the second one tripled. Put both in the table and the argument ends where it should.</p>
+
+<section class="calc" id="roi-calc" aria-labelledby="roi-calc-title">
+  <div class="calc__head">
+    <div class="calc__title-wrap">
+      <h2 class="calc__title" id="roi-calc-title">Automation stack cost and breakeven</h2>
+      <span class="calc__live">Live</span>
+    </div>
+    <p class="calc__hint">Ladders checked 2026-12-14</p>
+  </div>
+
+  <div class="calc__body">
+    <div class="field-grid">
+      <div class="field">
+        <label for="r-runs">Runs per month</label>
+        <input id="r-runs" type="number" min="0" max="20000000" step="500" value="5000" inputmode="numeric">
+        <span class="field__hint">One workflow execution. Retries bill extra.</span>
+      </div>
+      <div class="field">
+        <label for="r-actions">Billable actions per run</label>
+        <input id="r-actions" type="number" min="1" max="40" step="1" value="4" inputmode="numeric">
+        <span class="field__hint">Steps, modules or activities in one run.</span>
+      </div>
+      <div class="field">
+        <label for="r-manual">Manual minutes per run</label>
+        <input id="r-manual" type="number" min="0" max="240" step="0.5" value="2" inputmode="decimal">
+        <span class="field__hint">Copy, paste, check, click send.</span>
+      </div>
+      <div class="field">
+        <label for="r-rate">Loaded hourly cost</label>
+        <input id="r-rate" type="number" min="0" max="500" step="5" value="45" inputmode="numeric">
+        <span class="field__hint">Wage plus overhead, not the salary line.</span>
+      </div>
+      <div class="field">
+        <label for="r-build">Build hours, one time</label>
+        <input id="r-build" type="number" min="0" max="2000" step="5" value="40" inputmode="numeric">
+        <span class="field__hint">Self-hosting adds 16 for the four services around it.</span>
+      </div>
+      <div class="field">
+        <label for="r-maint">Maintenance hours per month</label>
+        <input id="r-maint" type="number" min="0" max="200" step="1" value="6" inputmode="numeric">
+        <span class="field__hint">Workflow edits, failed-run triage.</span>
+      </div>
+      <div class="field">
+        <label for="r-calls">Model calls per run</label>
+        <input id="r-calls" type="number" min="0" max="20" step="1" value="1" inputmode="numeric">
+        <span class="field__hint">3,000 input and 500 output tokens each.</span>
+      </div>
+      <div class="field">
+        <label for="r-fail">Failure rate <em id="o-fail">0%</em></label>
+        <input id="r-fail" type="range" min="0" max="20" step="1" value="0">
+        <span class="field__hint">Zapier and Make bill the retried actions.</span>
+      </div>
+      <div class="field field--wide">
+        <label for="r-model-none">Model inside each run</label>
+        <div class="calc__strategy" role="radiogroup" aria-label="Model inside each run">
+          <label class="calc__radio"><input type="radio" name="roi-model" id="r-model-none" value="none"><span>No model</span></label>
+          <label class="calc__radio"><input type="radio" name="roi-model" value="deepseek"><span>DeepSeek V4.1</span></label>
+          <label class="calc__radio"><input type="radio" name="roi-model" value="flash" checked><span>Gemini 3.8 Flash</span></label>
+          <label class="calc__radio"><input type="radio" name="roi-model" value="sonnet"><span>Sonnet 5.5</span></label>
+          <label class="calc__radio"><input type="radio" name="roi-model" value="opus"><span>Opus 5.5</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-table-wrap">
+      <table>
+        <caption class="sr-only">Monthly cost and payback by stack</caption>
+        <thead>
+          <tr>
+            <th scope="col">Stack</th>
+            <th scope="col" class="num">Platform</th>
+            <th scope="col" class="num">Model</th>
+            <th scope="col" class="num">Ops</th>
+            <th scope="col" class="num">Per month</th>
+            <th scope="col" class="num">Per 1k runs</th>
+            <th scope="col" class="num">Payback</th>
+          </tr>
+        </thead>
+        <tbody id="roi-rows">
+          <tr><td colspan="7">Turn on JavaScript to see the comparison.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <dl class="calc__total">
+      <div><dt>Cheapest stack</dt><dd id="t-stack">n8n Cloud</dd></div>
+      <div><dt>Saves per month</dt><dd id="t-save" class="good">$7,173</dd></div>
+      <div><dt>Build pays back in</dt><dd id="t-pay">0.3 mo</dd></div>
+    </dl>
+
+    <div class="tool-actions">
+      <p class="calc__hint" id="roi-hint">5,000 runs a month is 167 hours of manual work, about 1.0 FTE.</p>
+      <button class="btn btn--sm btn--mono" type="button" id="roi-csv">Export CSV</button>
+      <button class="btn btn--sm btn--ghost" type="button" id="roi-reset">Reset</button>
+    </div>
+  </div>
+
+  <p class="calc__foot">Platform bills follow each vendor's published ladder for the December 14, 2026 snapshot: Zapier per task, n8n per execution, Make per credit, Temporal per Action with its $500 minimum, Cloud Run per vCPU-second plus $0.40 per million requests. A 4-action run bills 6 Make credits and 7 Temporal Actions, because both count the start, the finish and a timer that a task-based product folds into one step. Self-hosted carries 6 extra maintenance hours and 16 extra build hours for the queue, the database, the dead-letter table and the backup you have to test once. The teardown's own-worker row instead amortises engineering into the monthly figure; here engineering is the payback column. <a href="/data/automation-stack-costs-2026-12.csv">Published dataset CSV</a>.</p>
+</section>
+
+<noscript><p class="small">This calculator needs JavaScript. The published rate table further down has the same ladders as plain numbers.</p></noscript>
+
+<h2 id="how-breakeven-works">How the breakeven works</h2>
+
+<p>Six lines, and only two of them are usually in the spreadsheet.</p>
+
+<pre><code>platform = vendor_ladder(runs, actions, retries)
+model    = runs * calls * (3,000 * in_price + 500 * out_price) / 1,000,000
+ops      = maintenance_hours * hourly_cost
+month    = platform + model + ops
+manual   = runs * manual_minutes / 60 * hourly_cost
+
+payback  = build_hours * hourly_cost / (manual - month)</code></pre>
+
+<p>Payback in months, against the saving the stack actually produces. A negative saving never pays back, and the table says <em>never</em> rather than a large number, because a negative saving does not become positive with patience.</p>
+
+<p>The manual baseline is the line most estimates get wrong in the flattering direction. It is only real if somebody would otherwise do that work. The hint under the table converts your manual hours into full-time equivalents, so at 5,000 runs of 2 minutes you get 167 hours a month, which is one person with a coffee break, and the saving is credible. Push the volume to 100,000 runs at the same 2 minutes and the baseline becomes 3,333 hours, twenty people who do not exist. The stack did not save twenty salaries. It saved whatever headcount you were actually going to hire, and that is the number to enter here.</p>
+
+<h2 id="published-rates">The published ladders</h2>
+
+<p>Platform bill only, no model and no engineering, at four actions per run and no retries. This is the December 14, 2026 snapshot as a static table, so you can check the calculator against it.</p>
+
+<div class="table-wrap">
+  <table>
+    <caption>USD per month, platform only, checked 2026-12-14</caption>
+    <thead>
+      <tr>
+        <th scope="col">Stack</th>
+        <th scope="col" class="num">100,000 runs</th>
+        <th scope="col" class="num">1,000,000 runs</th>
+        <th scope="col" class="num">10,000,000 runs</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Zapier Pro</td><td class="num">$1,269</td><td class="num">quote</td><td class="num">quote</td></tr>
+      <tr><td>n8n Cloud</td><td class="num">$244</td><td class="num">quote</td><td class="num">quote</td></tr>
+      <tr><td>n8n Business, self-hosted</td><td class="num">$1,656</td><td class="num">$14,294</td><td class="num">$158,294</td></tr>
+      <tr><td>Make Pro</td><td class="num">$679</td><td class="num">$5,074</td><td class="num">$50,738</td></tr>
+      <tr><td>Temporal</td><td class="num">$500</td><td class="num">$725</td><td class="num">$2,950</td></tr>
+      <tr><td>Self-hosted Cloud Run</td><td class="num">$98</td><td class="num">$305</td><td class="num">$2,375</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="small">Zapier's largest self-serve plan covers 2,000,000 tasks, which a 4-action run exhausts at 500,000 runs. n8n Cloud sells extra executions to 500,000 and stops; beyond that it is the Business licence or nothing. Temporal's figures include the $500 plan minimum, which is why the line barely moves between 100,000 and a million runs and then collapses per run. The Cloud Run row is compute, egress and a $75 platform allowance, with engineering in its own column as above.</p>
+
+<h2 id="what-moves-it">Three things that move the answer</h2>
+
+<ul>
+  <li><strong>The model call can be the whole bill.</strong> At 100,000 runs with one Gemini 3.8 Flash call each, the model adds $413 a month against n8n Cloud's $244. Swap to Opus 5.5 and the same calls cost $2,200, which is more than the platform bill of every stack on this page at that volume. Routing the hard 10% of runs to the expensive model is the only cost control that has ever survived contact with production.</li>
+  <li><strong>Actions per run beat volume.</strong> Doubling the actions in a run doubles Zapier's task bill and nearly doubles Make's credit bill, while n8n stays flat because it bills executions. That single difference is why the cheap end of this table flips when a workflow grows from four steps to nine.</li>
+  <li><strong>Retries are invisible until they are not.</strong> A 3% failure rate with two retries is a 6% bigger bill on the platforms that charge for them. Set the slider to 3% and watch the Make and Zapier rows, then watch the model line, which retries too if your code re-runs the call.</li>
+</ul>
+
+<h2 id="limits">What this does not price</h2>
+
+<ul>
+  <li><strong>Your migration.</strong> Moving between these stacks is a project, and the eleven days the teardown spent on it are not in any monthly figure.</li>
+  <li><strong>Seats and concurrency limits.</strong> Zapier, Make and n8n sell user seats on some tiers. This page prices one operator.</li>
+  <li><strong>Logging, alerting and storage.</strong> The run log that answers "what happened to order 8812" survives on a self-hosted stack only if you pay for the database that holds it.</li>
+  <li><strong>The cost of being wrong at 3 a.m.</strong> No calculator prices the pager. Budget for one anyway.</li>
+</ul>
+
+<h2 id="sources">Sources</h2>
+
+<ol class="src-list">
+  <li><a href="https://zapier.com/pricing" rel="noopener noreferrer">Zapier, plans and pricing</a>. The Pro and Team ladder from 750 to 2,000,000 tasks. Checked 2026-12-14.<span class="checked">zapier.com</span></li>
+  <li><a href="https://zapier.com/pricing/rates" rel="noopener noreferrer">Zapier, task rate sheet</a>. Which actions bill one task, and which bill three or five. Checked 2026-12-14.<span class="checked">zapier.com</span></li>
+  <li><a href="https://n8n.io/pricing/" rel="noopener noreferrer">n8n, plans and pricing</a>. Starter at $24 for 2,500 executions, Pro at $60 for 10,000 and $144 for 50,000, Business self-hosted from $960. Checked 2026-12-14.<span class="checked">n8n.io</span></li>
+  <li><a href="https://support.n8n.io/article/can-i-add-more-executions" rel="noopener noreferrer">n8n, adding executions</a>. Extra Cloud executions at $2 per 1,000 to a 500,000 ceiling. Checked 2026-12-14.<span class="checked">support.n8n.io</span></li>
+  <li><a href="https://www.make.com/pricing" rel="noopener noreferrer">Make, pricing and credits</a>. Credit tiers from 10,000 to 1,500,000 and which modules consume credits. Checked 2026-12-14.<span class="checked">make.com</span></li>
+  <li><a href="https://docs.temporal.io/cloud/pricing" rel="noopener noreferrer">Temporal Cloud pricing</a>. $50 per million Actions, the volume tiers, the 2.5 million included Actions and the $500 Business minimum. Checked 2026-12-14.<span class="checked">docs.temporal.io</span></li>
+  <li><a href="https://cloud.google.com/run/pricing" rel="noopener noreferrer">Google Cloud, Cloud Run pricing</a>. $0.000024 per vCPU-second, $0.0000025 per GiB-second, $0.40 per million requests. Checked 2026-12-14.<span class="checked">cloud.google.com</span></li>
+  <li><a href="https://aistudio.google.com/docs/pricing" rel="noopener noreferrer">Gemini API pricing</a>. Gemini 3.8 Flash at $0.75/$3.75 through December 31, 2026. Checked 2026-12-14.<span class="checked">aistudio.google.com</span></li>
+  <li><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener noreferrer">Anthropic pricing</a>. Sonnet 5.5 at $2/$10, Opus 5.5 at $4/$20. Checked 2026-12-14.<span class="checked">platform.claude.com</span></li>
+  <li><a href="/posts/2026-12-automation-stack-cost-teardown.html">One million automation runs</a>. The teardown these ladders came from, with the invoice that started it and the eleven-day migration.</li>
+</ol>
+
+<div class="cta-grid">
+  <a class="cta-link" href="/tools/llm-cost-calculator.html">
+    <span class="cta-link__title">LLM API cost calculator</span>
+    <span class="cta-link__desc">When the calls inside your runs are bigger than 3,000 tokens, price them here.</span>
+  </a>
+  <a class="cta-link" href="/data/automation-stack-costs-2026-12.csv">
+    <span class="cta-link__title">The published dataset</span>
+    <span class="cta-link__desc">Every platform, three volumes, and the derived rate per 1,000 runs.</span>
+  </a>
+</div>
+
+<p class="small">Corrections are welcome and get a dated line in this page's footnote, same as an article. If a vendor moves a ladder, the calculator is wrong the moment they do; open an issue and it gets re-checked the same day.</p>
+
+<script>
+(function () {
+  "use strict";
+
+  var ZAPIER = [[750, 19.99], [1500, 39], [2000, 49], [5000, 89], [10000, 129],
+                [20000, 189], [50000, 289], [100000, 489], [200000, 769],
+                [300000, 1069], [400000, 1269], [500000, 1499], [750000, 1999],
+                [1000000, 2199], [1500000, 2999], [1750000, 3199], [2000000, 3389]];
+  var N8N = [[2500, 24], [10000, 60], [50000, 144]];
+  var N8N_BIZ = [[40000, 960], [500000, 6294]];
+  var MAKE = [[10000, 18.82], [20000, 34.12], [40000, 62.35], [80000, 107.06],
+              [150000, 180.53], [300000, 315.93], [500000, 482.67],
+              [750000, 678.75], [1500000, 1268.44]];
+  var N8N_EXT_CAP = 500000;
+  var N8N_EXT_RATE = 0.002;
+  var N8N_BIZ_OVERAGE = 4800 / 300000;
+  var MAKE_TOP_RATE = 1268.44 / 1500000;
+
+  var MODELS = {
+    none:     { name: "No model",          pin: 0,    pout: 0 },
+    deepseek: { name: "DeepSeek V4.1",     pin: 0.30, pout: 1.20 },
+    flash:    { name: "Gemini 3.8 Flash",  pin: 0.75, pout: 3.75 },
+    sonnet:   { name: "Sonnet 5.5",        pin: 2.00, pout: 10.00 },
+    opus:     { name: "Opus 5.5",          pin: 4.00, pout: 20.00 }
+  };
+  var TIN = 3000;
+  var TOUT = 500;
+  var DEFAULTS = {
+    runs: 5000, actions: 4, manual: 2, rate: 45, build: 40, maint: 6, calls: 1, fail: 0, model: "flash"
+  };
+
+  var el = {
+    runs: document.getElementById("r-runs"),
+    actions: document.getElementById("r-actions"),
+    manual: document.getElementById("r-manual"),
+    rate: document.getElementById("r-rate"),
+    build: document.getElementById("r-build"),
+    maint: document.getElementById("r-maint"),
+    calls: document.getElementById("r-calls"),
+    fail: document.getElementById("r-fail"),
+    oFail: document.getElementById("o-fail"),
+    rows: document.getElementById("roi-rows"),
+    stack: document.getElementById("t-stack"),
+    save: document.getElementById("t-save"),
+    pay: document.getElementById("t-pay"),
+    hint: document.getElementById("roi-hint"),
+    csv: document.getElementById("roi-csv"),
+    reset: document.getElementById("roi-reset")
+  };
+  if (!el.rows) return;
+  var pickedStack = null;
+
+  function number(input, fallback) {
+    var v = Number(input && input.value);
+    return isFinite(v) && v >= 0 ? v : fallback;
+  }
+
+  function interp(ladder, units) {
+    if (units <= ladder[0][0]) return ladder[0][1];
+    for (var i = 1; i < ladder.length; i++) {
+      if (units <= ladder[i][0]) {
+        var a = ladder[i - 1], b = ladder[i];
+        return a[1] + (b[1] - a[1]) * (units - a[0]) / (b[0] - a[0]);
+      }
+    }
+    return null;
+  }
+
+  function covering(ladder, units) {
+    for (var i = 0; i < ladder.length; i++) {
+      if (units <= ladder[i][0]) return ladder[i][1];
+    }
+    return null;
+  }
+
+  function temporal(actions) {
+    var left = Math.max(0, actions / 1000000 - 2.5);
+    var tiers = [[5, 50], [5, 45], [10, 40], [30, 35], [50, 30], [100, 25]];
+    var cost = 0;
+    for (var i = 0; i < tiers.length; i++) {
+      var take = Math.min(left, tiers[i][0]);
+      cost += take * tiers[i][1];
+      left -= take;
+      if (left <= 0) break;
+    }
+    if (left > 0) cost += left * 25;
+    return cost + Math.max(500, cost * 0.10);
+  }
+
+  function money(v) {
+    if (v >= 1000000) return "$" + (v / 1000000).toFixed(1) + "M";
+    if (v >= 10000) return "$" + Math.round(v / 100) / 10 + "k";
+    if (v >= 1000) return "$" + Math.round(v).toLocaleString("en-US");
+    if (v >= 100) return "$" + Math.round(v);
+    if (v >= 1) return "$" + v.toFixed(2);
+    return "$" + v.toFixed(3);
+  }
+
+  function months(v) {
+    if (v === null || !isFinite(v)) return "never";
+    if (v > 240) return ">240 mo";
+    if (v < 0.1) return "<0.1 mo";
+    return v.toFixed(1) + " mo";
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function modelChoice() {
+    var checked = document.querySelector('input[name="roi-model"]:checked');
+    return MODELS[checked ? checked.value : DEFAULTS.model] || MODELS.flash;
+  }
+
+  function compute() {
+    var runs = number(el.runs, DEFAULTS.runs);
+    var actions = Math.max(1, number(el.actions, DEFAULTS.actions));
+    var manualMin = number(el.manual, DEFAULTS.manual);
+    var rate = number(el.rate, DEFAULTS.rate);
+    var build = number(el.build, DEFAULTS.build);
+    var maint = number(el.maint, DEFAULTS.maint);
+    var calls = number(el.calls, DEFAULTS.calls);
+    var fail = number(el.fail, DEFAULTS.fail) / 100;
+    var m = modelChoice();
+
+    var retry = 1 + fail * 2;
+    var tasks = runs * actions * retry;
+    var z = interp(ZAPIER, tasks);
+    var nCloud = null;
+    var nNote = "Cloud ends at 500k";
+    if (runs <= 50000) { nCloud = interp(N8N, runs); nNote = "Cloud plan"; }
+    else if (runs <= N8N_EXT_CAP) { nCloud = 144 + (runs - 50000) * N8N_EXT_RATE; nNote = "Cloud, bought executions"; }
+
+    var nBiz = runs <= 500000 ? interp(N8N_BIZ, runs) : 6294 + (runs - 500000) * N8N_BIZ_OVERAGE;
+    var credits = runs * (actions + 2) * retry;
+    var make = covering(MAKE, credits);
+    var makeNote = "next credit tier";
+    if (make === null) { make = credits * MAKE_TOP_RATE; makeNote = "estimate past 1.5M credits"; }
+
+    var temp = temporal(runs * (actions + 3) * retry);
+    var computeCost = runs * retry * (6 * 0.000024 + 3 * 0.0000025 + 0.0000004);
+    var egress = runs * 2048 / 1048576 * 0.04;
+    var own = computeCost + egress + 75;
+
+    var call = calls * (TIN / 1000000 * m.pin + TOUT / 1000000 * m.pout) * runs;
+    var opsHosted = maint * rate;
+    var opsSelf = (maint + 6) * rate;
+    var buildSelf = (build + 16) * rate;
+    var buildCost = build * rate;
+
+    var manual = runs * manualMin / 60 * rate;
+
+    var stacks = [
+      { name: "Zapier Pro", platform: z, ops: opsHosted, build: buildCost, note: z === null ? "quote past 2M tasks" : "" },
+      { name: "n8n Cloud", platform: nCloud, ops: opsHosted, build: buildCost, note: nNote },
+      { name: "n8n Business", platform: nBiz, ops: opsHosted, build: buildCost, note: runs > 500000 ? "licence past 500k" : "self-hosted licence" },
+      { name: "Make Pro", platform: make, ops: opsHosted, build: buildCost, note: makeNote },
+      { name: "Temporal", platform: temp, ops: opsHosted, build: buildCost, note: "includes $500 minimum" },
+      { name: "Self-hosted Cloud Run", platform: own, ops: opsSelf, build: buildSelf, note: "6h infra + 16h extra build" }
+    ];
+
+    stacks.forEach(function (s) {
+      s.model = call;
+      s.month = s.platform === null ? null : s.platform + call + s.ops;
+      s.saving = s.month === null ? null : manual - s.month;
+      s.payback = (s.month === null || s.saving === null || s.saving <= 0) ? null : s.build / s.saving;
+    });
+
+    return {
+      runs: runs, manual: manual, fail: fail, stacks: stacks, rate: rate,
+      hours: runs * manualMin / 60, buildCost: buildCost, manualMin: manualMin
+    };
+  }
+
+  function render() {
+    var d = compute();
+    el.oFail.textContent = Math.round(d.fail * 100) + "%";
+
+    var priced = d.stacks.filter(function (s) { return s.month !== null; });
+    priced.sort(function (a, b) { return a.month - b.month; });
+    var cheapest = priced[0];
+
+    if (!pickedStack) pickedStack = cheapest ? cheapest.name : null;
+
+    var html = "<tr class=\"is-base\">"
+      + "<td>Do it by hand</td>"
+      + "<td class=\"num\">-</td>"
+      + "<td class=\"num\">-</td>"
+      + "<td class=\"num\">" + money(d.manual) + "</td>"
+      + "<td class=\"num\">" + money(d.manual) + "</td>"
+      + "<td class=\"num\">" + money(d.runs > 0 ? d.manual / d.runs * 1000 : 0) + "</td>"
+      + "<td class=\"num\">-</td></tr>";
+
+    priced.forEach(function (s) {
+      var cls = s === cheapest ? "is-cheap" : (s.name === pickedStack ? "is-pick" : "");
+      var tag = s === cheapest ? "<span class=\"tag-inline tag-inline--good\">cheapest</span>" : "";
+      if (s.saving !== null && s.saving <= 0) tag += "<span class=\"tag-inline tag-inline--warn\">costs more than doing it</span>";
+      html += "<tr" + (cls ? " class=\"" + cls + "\"" : "") + ">"
+        + "<td><button class=\"tool-pick\" type=\"button\" data-stack=\"" + esc(s.name) + "\" aria-pressed=\"" + (s.name === pickedStack ? "true" : "false") + "\">"
+        + esc(s.name) + "</button>" + tag + (s.note ? "<span class=\"tag-inline\">" + esc(s.note) + "</span>" : "") + "</td>"
+        + "<td class=\"num\">" + money(s.platform) + "</td>"
+        + "<td class=\"num\">" + money(s.model) + "</td>"
+        + "<td class=\"num\">" + money(s.ops) + "</td>"
+        + "<td class=\"num\">" + money(s.month) + "</td>"
+        + "<td class=\"num\">" + money(d.runs > 0 ? s.month / d.runs * 1000 : 0) + "</td>"
+        + "<td class=\"num\">" + months(s.payback) + "</td>"
+        + "</tr>";
+    });
+
+    d.stacks.forEach(function (s) {
+      if (s.month !== null) return;
+      html += "<tr><td><button class=\"tool-pick\" type=\"button\" data-stack=\"" + esc(s.name) + "\" aria-pressed=\"false\">"
+        + esc(s.name) + "</button><span class=\"tag-inline\">" + esc(s.note) + "</span></td>"
+        + "<td class=\"num\">quote</td><td class=\"num\">" + money(s.model) + "</td><td class=\"num\">" + money(s.ops) + "</td>"
+        + "<td class=\"num\">quote</td><td class=\"num\">-</td><td class=\"num\">-</td></tr>";
+    });
+
+    el.rows.innerHTML = html;
+
+    var buttons = el.rows.querySelectorAll("button[data-stack]");
+    Array.prototype.forEach.call(buttons, function (btn) {
+      btn.addEventListener("click", function () {
+        pickedStack = btn.getAttribute("data-stack");
+        render();
+      });
+    });
+
+    el.stack.textContent = cheapest ? cheapest.name : "-";
+    el.save.textContent = cheapest ? money(cheapest.saving) : "-";
+    el.pay.textContent = cheapest ? months(cheapest.payback) : "-";
+
+    var fte = d.hours / 160;
+    var note = d.runs.toLocaleString("en-US") + " runs a month is " + Math.round(d.hours).toLocaleString("en-US")
+      + " hours of manual work, about " + fte.toFixed(1) + " FTE.";
+    if (fte > 2) {
+      note += " That baseline assumes " + fte.toFixed(0) + " full-time people you probably would not hire. Lower the minutes or the volume until it is a headcount you would actually pay for.";
+    }
+    el.hint.textContent = note;
+  }
+
+  function download(name, text) {
+    var blob = new Blob([text], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      URL.revokeObjectURL(a.href);
+      if (a.parentNode) a.parentNode.removeChild(a);
+    }, 0);
+  }
+
+  if (el.csv) {
+    el.csv.addEventListener("click", function () {
+      var d = compute();
+      var m = modelChoice();
+      var lines = ["stack,platform_usd,model_usd,ops_usd,month_usd,per_1k_runs_usd,manual_baseline_usd,saving_usd,payback_months,runs_per_month,actions_per_run,failure_pct,model_calls_per_run,model,manual_minutes,loaded_hourly,build_hours,maintenance_hours"];
+      d.stacks.forEach(function (s) {
+        lines.push([
+          s.name,
+          s.platform === null ? "quote" : s.platform.toFixed(2),
+          s.model.toFixed(2), s.ops.toFixed(2),
+          s.month === null ? "quote" : s.month.toFixed(2),
+          s.month === null ? "quote" : (d.runs > 0 ? (s.month / d.runs * 1000).toFixed(4) : "0"),
+          d.manual.toFixed(2),
+          s.saving === null ? "quote" : s.saving.toFixed(2),
+          s.payback === null ? "never" : s.payback.toFixed(2),
+          d.runs, number(el.actions, DEFAULTS.actions), Math.round(d.fail * 100),
+          number(el.calls, DEFAULTS.calls), m.name,
+          number(el.manual, DEFAULTS.manual), number(el.rate, DEFAULTS.rate),
+          number(el.build, DEFAULTS.build), number(el.maint, DEFAULTS.maint)
+        ].join(","));
+      });
+      download("automation-roi-" + d.runs + "-runs.csv", lines.join("\n") + "\n");
+    });
+  }
+
+  if (el.reset) {
+    el.reset.addEventListener("click", function () {
+      el.runs.value = DEFAULTS.runs;
+      el.actions.value = DEFAULTS.actions;
+      el.manual.value = DEFAULTS.manual;
+      el.rate.value = DEFAULTS.rate;
+      el.build.value = DEFAULTS.build;
+      el.maint.value = DEFAULTS.maint;
+      el.calls.value = DEFAULTS.calls;
+      el.fail.value = DEFAULTS.fail;
+      var radio = document.querySelector('input[name="roi-model"][value="' + DEFAULTS.model + '"]');
+      if (radio) radio.checked = true;
+      pickedStack = null;
+      render();
+    });
+  }
+
+  [el.runs, el.actions, el.manual, el.rate, el.build, el.maint, el.calls, el.fail].forEach(function (input) {
+    if (!input) return;
+    input.addEventListener("input", render);
+    input.addEventListener("change", render);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="roi-model"]'), function (radio) {
+    radio.addEventListener("change", render);
+  });
+
+  render();
+})();
+</script>
+
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <div class="site-footer__about">
+      <a class="brand brand--footer" href="https://soliarkim-afk.github.io/">
+        <span class="brand__mark" aria-hidden="true">S</span>
+        <span class="brand__name">StackSignal</span>
+      </a>
+      <p>Independent AI, SaaS & Automation Benchmarks. Every number is re-checked against the provider's own price page, and every test setup is documented so you can rerun it.</p>
+      <p class="muted">Written and maintained by StackSignal Research.</p>
+    </div>
+    <div>
+      <h2>Topics</h2>
+      <ul>
+        <li><a href="https://soliarkim-afk.github.io/#ai-models">AI Models</a></li>
+        <li><a href="https://soliarkim-afk.github.io/#automation">Automation</a></li>
+        <li><a href="https://soliarkim-afk.github.io/#saas-tools">SaaS &amp; Tools</a></li>
+        <li><a href="https://soliarkim-afk.github.io/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Site</h2>
+      <ul>
+        <li><a href="https://soliarkim-afk.github.io/tools/">Free calculators</a></li>
+        <li><a href="https://soliarkim-afk.github.io/feed.xml">RSS feed</a></li>
+        <li><a href="https://soliarkim-afk.github.io/about.html">About &amp; editorial policy</a></li>
+        <li><a href="https://soliarkim-afk.github.io/contact.html">Contact</a></li>
+        <li><a href="https://soliarkim-afk.github.io/privacy.html">Privacy Policy</a></li>
+        <li><a href="https://github.com/soliarkim-afk/soliarkim-afk.github.io/issues" rel="noopener noreferrer">Corrections</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap site-footer__legal">
+    <p>© <span data-year>2026</span> StackSignal. Independent testing. Prices and benchmark scores change, so always confirm on the provider's page before you commit budget.</p>
+    <p>Advertising and affiliate links are disclosed wherever they appear, and neither can buy a placement or a ranking. Read the <a href="https://soliarkim-afk.github.io/about.html#independence">editorial policy</a>.</p>
+  </div>
+</footer>
+<script src="https://soliarkim-afk.github.io/assets/app.js?v=20261214b" defer></script>
+</body>
+</html>

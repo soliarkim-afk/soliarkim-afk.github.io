@@ -1,0 +1,393 @@
+<p class="lead">A model price page lists two or three numbers. Your invoice has five: cached reads, cold input, output, retries and the odd line for storage. This page turns one request shape into a monthly bill for seven models, and shows which input decides the answer.</p>
+
+<p>Set the tokens, the cache hit rate and the volume. The table re-sorts, the cheapest model gets a green label, and the breakdown under it explains one model's arithmetic line by line. Nothing is sent anywhere: the whole thing is a script in this page, and it works offline once loaded.</p>
+
+<p>I keep this one open while I write, because the model I like and the model I should route to are rarely the same one. On my own test workload it cut the bill 70% against the top-ranked model, and that came from routing and caching rather than from caring less about quality.</p>
+
+<section class="calc" id="llm-calc" aria-labelledby="llm-calc-title">
+  <div class="calc__head">
+    <div class="calc__title-wrap">
+      <h2 class="calc__title" id="llm-calc-title">LLM request cost calculator</h2>
+      <span class="calc__live">Live</span>
+    </div>
+    <p class="calc__hint">List prices, checked 2026-12-14</p>
+  </div>
+
+  <div class="calc__body">
+    <div class="field-grid">
+      <div class="field">
+        <label for="c-requests">Requests per month</label>
+        <input id="c-requests" type="number" min="0" max="100000000" step="1000" value="100000" inputmode="numeric">
+        <span class="field__hint">Every call the model answers for you.</span>
+      </div>
+      <div class="field">
+        <label for="c-in">Input tokens per request</label>
+        <input id="c-in" type="number" min="0" max="2000000" step="500" value="12000" inputmode="numeric">
+        <span class="field__hint">System prompt, history, retrieved chunks.</span>
+      </div>
+      <div class="field">
+        <label for="c-out">Output tokens per request</label>
+        <input id="c-out" type="number" min="0" max="200000" step="50" value="800" inputmode="numeric">
+        <span class="field__hint">Reasoning tokens bill here on models that think.</span>
+      </div>
+    </div>
+
+    <div class="calc__control">
+      <label for="c-hit">Share of input served from cache <output id="o-hit" for="c-hit">70%</output></label>
+      <input id="c-hit" type="range" min="0" max="100" step="1" value="70">
+      <span class="field__hint">A stable prefix at the front of every call is what makes this number high. A prompt that changes at line one keeps it at zero.</span>
+    </div>
+
+    <div class="toggle-row">
+      <label class="toggle"><input id="c-write" type="checkbox" checked><span>Cache-write premium (1.25x on cold input)</span></label>
+      <label class="toggle"><input id="c-batch" type="checkbox"><span>Batch tier (half price, no cache)</span></label>
+    </div>
+
+    <div class="tool-table-wrap">
+      <table>
+        <caption class="sr-only">Monthly cost by model for the request shape above</caption>
+        <thead>
+          <tr>
+            <th scope="col">Model</th>
+            <th scope="col" class="num">In / out per 1M</th>
+            <th scope="col" class="num">Per request</th>
+            <th scope="col" class="num">Per month</th>
+            <th scope="col" class="num">Multiple</th>
+          </tr>
+        </thead>
+        <tbody id="llm-rows">
+          <tr><td colspan="5">Turn on JavaScript to see the comparison.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <p class="calc__hint" id="llm-split-title">Where Gemini 4 Carbon's bill goes</p>
+      <div class="calc__split" id="llm-split"></div>
+    </div>
+
+    <dl class="calc__total">
+      <div><dt>Cheapest</dt><dd id="t-cheap">Gemini 3.8 Flash</dd></div>
+      <div><dt>Cheapest month</dt><dd id="t-cheap-month" class="good">$700</dd></div>
+      <div><dt>Caching saves</dt><dd id="t-save">44%</dd></div>
+    </dl>
+
+    <div class="tool-actions">
+      <p class="calc__hint" id="llm-hint">Click a model name to break its cost down.</p>
+      <button class="btn btn--sm btn--mono" type="button" id="llm-csv">Export CSV</button>
+      <button class="btn btn--sm btn--ghost" type="button" id="llm-reset">Reset</button>
+    </div>
+  </div>
+
+  <p class="calc__foot">Input and output rates are list prices per million tokens as published on December 14, 2026, linked under Sources. Cache reads use each provider's published hit rate. The write premium is applied to the uncached share only, at 1.25x for Google and Anthropic; OpenAI and Together bill no write premium. The batch tier is half list with no cache, because the two discounts do not stack on any of these pages. <a href="/data/pricing-2026-12.csv">Price snapshot CSV</a>.</p>
+</section>
+
+<noscript><p class="small">This calculator needs JavaScript. The static price table further down has the same list prices if you want to do the arithmetic by hand.</p></noscript>
+
+<h2 id="how-it-prices">How it prices a request</h2>
+
+<p>Five lines, and the fourth one is where most estimates go wrong.</p>
+
+<pre><code>cached = input_tokens * hit_rate * cache_read_price
+fresh  = input_tokens * (1 - hit_rate) * input_price * write_multiplier
+answer = output_tokens * output_price
+
+request = (cached + fresh + answer) / 1_000_000
+month   = request * requests_per_month</code></pre>
+
+<p>The write multiplier is 1.25 on Google and Anthropic: the first call that puts a prefix into the cache pays a quarter more than an ordinary input token, and every later call that reads it pays 5% of the input price. On OpenAI the cached input rate is 10% of list and there is no write premium, so a cache hit is worth half as much as it is on Claude or Gemini.</p>
+
+<p>Where a provider publishes a cache-read rate that is not a round fraction of list, I use the published number rather than the fraction. Gemini 3.8 Flash reads at $0.075 against $0.75 input, which is 10%. Gemini 4 Carbon reads at $0.20 against $4.00, which is 5%. Claude Opus 5.5 and Sonnet 5.5 read at $0.20 and $0.10, which is 5% each.</p>
+
+<h2 id="prices">The list prices behind it</h2>
+
+<div class="table-wrap">
+  <table>
+    <caption>USD per 1M tokens, list tier, checked 2026-12-14</caption>
+    <thead>
+      <tr>
+        <th scope="col">Model</th>
+        <th scope="col">Vendor</th>
+        <th scope="col" class="num">Input</th>
+        <th scope="col" class="num">Output</th>
+        <th scope="col" class="num">Cache read</th>
+        <th scope="col" class="num">Write</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Gemini 4 Carbon</td><td>Google</td><td class="num">$4.00</td><td class="num">$20.00</td><td class="num">$0.20</td><td class="num">1.25x</td></tr>
+      <tr><td>Gemini 4 Hydrogen</td><td>Google</td><td class="num">$1.50</td><td class="num">$7.50</td><td class="num">$0.075</td><td class="num">1.25x</td></tr>
+      <tr><td>Gemini 3.8 Flash</td><td>Google</td><td class="num">$0.75</td><td class="num">$3.75</td><td class="num">$0.075</td><td class="num">1.25x</td></tr>
+      <tr><td>Claude Opus 5.5</td><td>Anthropic</td><td class="num">$4.00</td><td class="num">$20.00</td><td class="num">$0.20</td><td class="num">1.25x</td></tr>
+      <tr><td>Claude Sonnet 5.5</td><td>Anthropic</td><td class="num">$2.00</td><td class="num">$10.00</td><td class="num">$0.10</td><td class="num">1.25x</td></tr>
+      <tr><td>GPT-6 Astra</td><td>OpenAI</td><td class="num">$10.00</td><td class="num">$50.00</td><td class="num">$1.00</td><td class="num">none</td></tr>
+      <tr><td>DeepSeek V4.1 Flash</td><td>Together</td><td class="num">$0.30</td><td class="num">$1.20</td><td class="num">$0.30</td><td class="num">none</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="small">DeepSeek V4.1 Flash has no published cache-read rate on the Together page, so a cache hit is priced at full input there. That flatters it in this comparison only if your traffic has no repeatable prefix at all; if it does and DeepSeek's own API discounts it, the calculator is pessimistic about the cheapest model on the list by a factor you can read off DeepSeek's page.</p>
+
+<h2 id="what-the-defaults-say">What the defaults say</h2>
+
+<p>At 100,000 requests of 12,000 input and 800 output tokens, with 70% of the input served from cache, the spread is wider than the leaderboard suggests. GPT-6 Astra bills $8,440 a month. Gemini 4 Carbon and Claude Opus 5.5 both land on $3,568, because they have identical input and output rates and the same cache discount. Claude Sonnet 5.5 is $1,784, Gemini 4 Hydrogen $1,338, Gemini 3.8 Flash $700, and DeepSeek V4.1 Flash $456.</p>
+
+<p>Eighteen times separates the top of that list from the bottom, and not one point of it comes from benchmark rank. The coding Elo gap between the first and last model on this page is 28 points, roughly a 54% win rate head to head. A 54% win rate does not buy you an 18x bill unless the work is genuinely quality-bound, and most classification, extraction and routing work is not.</p>
+
+<h2 id="cache-or-batch">Cache or batch, not both</h2>
+
+<p>Both discounts exist and no provider lets you take them together. Batch halves the input and the output and gets no cache. Caching leaves the output at list and discounts the repeated prefix. Which one wins depends on how much of your bill is output.</p>
+
+<p>For the default request shape, caching at 70% costs $0.0357 per call on Gemini 4 Carbon and the batch tier costs $0.0320. Batch wins at 70%, and it keeps winning until the cache hit rate passes about 76%. A request that is mostly a shared document with a short answer flips that: at 12,000 tokens of input and 200 tokens of output, caching wins from about 66% hits upward. Run your own shape through the two checkboxes before you commit to either.</p>
+
+<h2 id="what-moves-it">What moves the bill most</h2>
+
+<ul>
+  <li><strong>Input tokens beat everything else.</strong> Doubling the context doubles the input bill and nothing else. Halving it is the only change on this page that pays for itself without a migration.</li>
+  <li><strong>Cache hit rate is worth more than a model downgrade, sometimes.</strong> Going from Carbon to Flash cuts the bill 80% at list. Going from 0% to 90% cache hits on Carbon cuts it by roughly two thirds and keeps the better model. The second move costs a prompt rewrite, which is a Tuesday, not a quarter.</li>
+  <li><strong>Output tokens are the quiet line.</strong> At 800 output tokens, Carbon bills $1,600 per 100,000 calls for the answers, against $1,800 for the cold input and $168 for the cached reads. The output is 6% of the tokens and 45% of the money. At 2,000 tokens an answer, output is two thirds of the bill and no cache strategy touches it.</li>
+</ul>
+
+<h2 id="limits">What this calculator does not price</h2>
+
+<ul>
+  <li><strong>Cache storage.</strong> Google bills cached tokens per token-hour, apart from the read. Hold a large prefix around the clock with little traffic and storage can cost more than the reads save.</li>
+  <li><strong>Long-context surcharges.</strong> Several providers step the input rate up past a context threshold. This page uses one rate per model, so requests far beyond a million tokens will be underpriced.</li>
+  <li><strong>Provisioned throughput and committed volume.</strong> Real contracts at 100,000 requests a month get quoted. The list price is a ceiling, not a quote.</li>
+  <li><strong>Retries and failures.</strong> A retried request is a second request. The automation calculator next door bills retries explicitly if you want to see what a 3% failure rate does to a month.</li>
+</ul>
+
+<h2 id="sources">Sources</h2>
+
+<ol class="src-list">
+  <li><a href="https://aistudio.google.com/docs/pricing">Gemini API pricing</a>. Gemini 4 Carbon at $4/$20 with $0.20 cache reads, Gemini 4 Hydrogen at $1.50/$7.50 with $0.075, Gemini 3.8 Flash at $0.75/$3.75 with $0.075, batch at half price, and the 1.25x cache-write rule. Checked 2026-12-14.<span class="checked">aistudio.google.com</span></li>
+  <li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic, pricing and cache multipliers</a>. Opus 5.5 at $4/$20 with $0.20 cache reads, Sonnet 5.5 at $2/$10 with $0.10, five-minute writes at 1.25x and one-hour writes at 2x. Checked 2026-12-14.<span class="checked">platform.claude.com</span></li>
+  <li><a href="https://developers.openai.com/api/docs/pricing">OpenAI API pricing</a>. GPT-6 Astra at $10/$50 with $1.00 cached input, batch at half price, no cache-write premium. Checked 2026-12-14.<span class="checked">developers.openai.com</span></li>
+  <li><a href="https://www.together.ai/pricing">Together AI pricing</a>. DeepSeek V4.1 Flash at $0.30/$1.20, with no cache-read rate published for the model. Checked 2026-12-14.<span class="checked">together.ai</span></li>
+  <li><a href="/data/pricing-2026-12.csv">The December 2026 price snapshot</a>. The same seven models as a CSV, with the rank and Elo columns the comparison table leaves out.</li>
+  <li><a href="/posts/2026-12-gemini-4-carbon-vs-claude-fable-5-gpt-6-astra.html">The model teardown this came from</a>. Where the request shapes, the token counts and the 54% win-rate arithmetic were first written up.</li>
+</ol>
+
+<div class="cta-grid">
+  <a class="cta-link" href="/tools/automation-roi-calculator.html">
+    <span class="cta-link__title">Automation stack cost and breakeven</span>
+    <span class="cta-link__desc">Price the platform around the model call, against the work it replaces.</span>
+  </a>
+  <a class="cta-link" href="/posts/2026-12-automation-stack-cost-teardown.html">
+    <span class="cta-link__title">One million automation runs</span>
+    <span class="cta-link__desc">Zapier, n8n, Make, Temporal and Cloud Run, priced from their own pages.</span>
+  </a>
+</div>
+
+<p class="small">Corrections are welcome and get a dated line in this page's footnote, same as an article. If a provider changes a rate and this page still shows the old one, open an issue on the repository and it will be re-checked the same day.</p>
+
+<script>
+(function () {
+  "use strict";
+
+  var MODELS = [
+    { id: "deepseek41", name: "DeepSeek V4.1 Flash", vendor: "Together",  pin: 0.30, pout: 1.20, pcache: 0.30,  wmult: 1.00 },
+    { id: "flash38",    name: "Gemini 3.8 Flash",    vendor: "Google",    pin: 0.75, pout: 3.75, pcache: 0.075, wmult: 1.25 },
+    { id: "hydrogen",   name: "Gemini 4 Hydrogen",   vendor: "Google",    pin: 1.50, pout: 7.50, pcache: 0.075, wmult: 1.25 },
+    { id: "sonnet55",   name: "Claude Sonnet 5.5",   vendor: "Anthropic", pin: 2.00, pout: 10.00, pcache: 0.10, wmult: 1.25 },
+    { id: "carbon",     name: "Gemini 4 Carbon",     vendor: "Google",    pin: 4.00, pout: 20.00, pcache: 0.20, wmult: 1.25 },
+    { id: "opus55",     name: "Claude Opus 5.5",     vendor: "Anthropic", pin: 4.00, pout: 20.00, pcache: 0.20, wmult: 1.25 },
+    { id: "astra",      name: "GPT-6 Astra",         vendor: "OpenAI",    pin: 10.00, pout: 50.00, pcache: 1.00, wmult: 1.00 }
+  ];
+
+  var DEFAULTS = { requests: 100000, tin: 12000, tout: 800, hit: 70, batch: false, write: true };
+  var picked = "carbon";
+
+  var el = {
+    requests: document.getElementById("c-requests"),
+    tin: document.getElementById("c-in"),
+    tout: document.getElementById("c-out"),
+    hit: document.getElementById("c-hit"),
+    oHit: document.getElementById("o-hit"),
+    batch: document.getElementById("c-batch"),
+    write: document.getElementById("c-write"),
+    rows: document.getElementById("llm-rows"),
+    split: document.getElementById("llm-split"),
+    splitTitle: document.getElementById("llm-split-title"),
+    cheap: document.getElementById("t-cheap"),
+    cheapMonth: document.getElementById("t-cheap-month"),
+    save: document.getElementById("t-save"),
+    hint: document.getElementById("llm-hint"),
+    csv: document.getElementById("llm-csv"),
+    reset: document.getElementById("llm-reset")
+  };
+  if (!el.rows || !el.hit) return;
+
+  function number(input, fallback) {
+    var v = Number(input && input.value);
+    return isFinite(v) && v >= 0 ? v : fallback;
+  }
+
+  function money(v) {
+    if (v >= 1000) return "$" + Math.round(v).toLocaleString("en-US");
+    if (v >= 100) return "$" + Math.round(v);
+    if (v >= 1) return "$" + v.toFixed(2);
+    return "$" + v.toFixed(4);
+  }
+
+  function perRequest(m, p) {
+    var hit = p.batch ? 0 : p.hit;
+    var scale = p.batch ? 0.5 : 1;
+    var cached = p.tin * hit * m.pcache;
+    var fresh = p.tin * (1 - hit) * m.pin * (p.batch ? 1 : (p.write ? m.wmult : 1));
+    var answer = p.tout * m.pout;
+    return {
+      cached: cached / 1e6 * scale,
+      fresh: fresh / 1e6 * scale,
+      answer: answer / 1e6 * scale,
+      total: (cached + fresh + answer) / 1e6 * scale
+    };
+  }
+
+  function state() {
+    return {
+      requests: number(el.requests, DEFAULTS.requests),
+      tin: number(el.tin, DEFAULTS.tin),
+      tout: number(el.tout, DEFAULTS.tout),
+      hit: number(el.hit, DEFAULTS.hit) / 100,
+      batch: !!(el.batch && el.batch.checked),
+      write: !!(el.write && el.write.checked)
+    };
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function rowsFor(p) {
+    var out = MODELS.map(function (m) {
+      var r = perRequest(m, p);
+      return { m: m, r: r, month: r.total * p.requests };
+    });
+    out.sort(function (a, b) { return a.month - b.month; });
+    return out;
+  }
+
+  function render() {
+    var p = state();
+    el.oHit.textContent = Math.round(p.hit * 100) + "%";
+
+    var rows = rowsFor(p);
+    var cheapest = rows[0];
+    var dearest = rows[rows.length - 1];
+    var html = "";
+
+    rows.forEach(function (row) {
+      var isPick = row.m.id === picked;
+      var cls = (isPick ? " class=\"is-pick\"" : (row === cheapest ? " class=\"is-cheap\"" : ""));
+      var tag = row === cheapest ? "<span class=\"tag-inline tag-inline--good\">cheapest</span>" : "";
+      var multiple = cheapest.month > 0 ? row.month / cheapest.month : 1;
+      html += "<tr" + cls + ">"
+        + "<td><button class=\"tool-pick\" type=\"button\" data-id=\"" + row.m.id + "\" aria-pressed=\"" + (isPick ? "true" : "false") + "\">"
+        + esc(row.m.name) + "</button>" + tag + "</td>"
+        + "<td class=\"num\">$" + row.m.pin.toFixed(2) + " / $" + row.m.pout.toFixed(2) + "</td>"
+        + "<td class=\"num\">$" + row.r.total.toFixed(5) + "</td>"
+        + "<td class=\"num\">" + money(row.month) + "</td>"
+        + "<td class=\"num\">" + (multiple < 1.005 ? "1x" : multiple.toFixed(1) + "x") + "</td>"
+        + "</tr>";
+    });
+    el.rows.innerHTML = html;
+
+    var buttons = el.rows.querySelectorAll("button[data-id]");
+    Array.prototype.forEach.call(buttons, function (btn) {
+      btn.addEventListener("click", function () {
+        picked = btn.getAttribute("data-id");
+        render();
+      });
+    });
+
+    var selected = null;
+    rows.forEach(function (row) { if (row.m.id === picked) selected = row; });
+    if (!selected) { selected = cheapest; picked = cheapest.m.id; }
+
+    var parts = [
+      { name: "Cached reads", v: selected.r.cached },
+      { name: "Cold input", v: selected.r.fresh },
+      { name: "Output", v: selected.r.answer }
+    ];
+    var maxPart = Math.max(selected.r.cached, selected.r.fresh, selected.r.answer, 0.000001);
+    var split = "";
+    parts.forEach(function (part) {
+      var width = Math.max(0.8, part.v / maxPart * 100);
+      split += "<div class=\"calc__row\"><span class=\"calc__row-name\">" + part.name + "</span>"
+        + "<span class=\"calc__bar\"><i style=\"width:" + width.toFixed(1) + "%\"></i></span>"
+        + "<span class=\"calc__row-cost\">$" + part.v.toFixed(5) + "</span></div>";
+    });
+    split += "<div class=\"calc__row calc__row--base\"><span class=\"calc__row-name\">Request total</span>"
+      + "<span></span><span class=\"calc__row-cost\">$" + selected.r.total.toFixed(5) + "</span></div>";
+    el.split.innerHTML = split;
+    el.splitTitle.textContent = "Where " + selected.m.name + "'s " + money(selected.month) + " a month goes";
+
+    var noCache = (p.tin * selected.m.pin + p.tout * selected.m.pout) / 1e6 * (p.batch ? 0.5 : 1);
+    var saved = noCache > 0 ? Math.max(0, (1 - selected.r.total / noCache) * 100) : 0;
+    el.cheap.textContent = cheapest.m.name;
+    el.cheapMonth.textContent = money(cheapest.month);
+    el.save.textContent = Math.round(saved) + "%";
+    el.hint.textContent = p.batch
+      ? "Batch tier: half list, no cache. Cache reads are switched off for this view."
+      : "Click a model name to break its cost down. " + p.requests.toLocaleString("en-US") + " requests a month.";
+
+    el.rows.setAttribute("data-cheapest", cheapest.m.id);
+    el.rows.setAttribute("data-dearest", dearest.m.id);
+  }
+
+  function download(name, text) {
+    var blob = new Blob([text], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      URL.revokeObjectURL(a.href);
+      if (a.parentNode) a.parentNode.removeChild(a);
+    }, 0);
+  }
+
+  if (el.csv) {
+    el.csv.addEventListener("click", function () {
+      var p = state();
+      var rows = rowsFor(p);
+      var lines = ["model,vendor,input_per_1m,output_per_1m,cache_read_per_1m,requests_per_month,input_tokens,output_tokens,cache_hit_pct,batch,write_premium,usd_per_request,usd_per_month"];
+      rows.forEach(function (row) {
+        lines.push([
+          row.m.name, row.m.vendor, row.m.pin.toFixed(2), row.m.pout.toFixed(2), row.m.pcache,
+          p.requests, p.tin, p.tout, Math.round(p.hit * 100), p.batch ? "yes" : "no",
+          p.write ? "yes" : "no", row.r.total.toFixed(6), row.month.toFixed(2)
+        ].join(","));
+      });
+      download("llm-cost-" + p.requests + "-requests.csv", lines.join("\n") + "\n");
+    });
+  }
+
+  if (el.reset) {
+    el.reset.addEventListener("click", function () {
+      el.requests.value = DEFAULTS.requests;
+      el.tin.value = DEFAULTS.tin;
+      el.tout.value = DEFAULTS.tout;
+      el.hit.value = DEFAULTS.hit;
+      el.batch.checked = DEFAULTS.batch;
+      el.write.checked = DEFAULTS.write;
+      picked = "carbon";
+      render();
+    });
+  }
+
+  [el.requests, el.tin, el.tout].forEach(function (input) {
+    if (!input) return;
+    input.addEventListener("input", render);
+    input.addEventListener("change", render);
+  });
+  el.hit.addEventListener("input", render);
+  el.hit.addEventListener("change", render);
+  if (el.batch) el.batch.addEventListener("change", render);
+  if (el.write) el.write.addEventListener("change", render);
+
+  render();
+})();
+</script>

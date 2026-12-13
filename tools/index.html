@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Tools: AI and Automation Cost Calculators | StackSignal</title>
+<meta name="description" content="Two client-side calculators built from provider list prices: what an AI request really costs with caching, and what an automation stack costs against the work it replaces.">
+<meta name="author" content="StackSignal Research">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index, follow, max-snippet:-1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://soliarkim-afk.github.io/tools/">
+<link rel="alternate" type="application/rss+xml" title="StackSignal RSS" href="https://soliarkim-afk.github.io/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StackSignal">
+<meta property="og:title" content="Free Tools: AI and Automation Cost Calculators | StackSignal">
+<meta property="og:description" content="Two client-side calculators built from provider list prices: what an AI request really costs with caching, and what an automation stack costs against the work it replaces.">
+<meta property="og:url" content="https://soliarkim-afk.github.io/tools/">
+<meta property="og:image" content="https://soliarkim-afk.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="StackSignal — Independent AI, SaaS & Automation Benchmarks">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Tools: AI and Automation Cost Calculators | StackSignal">
+<meta name="twitter:description" content="Two client-side calculators built from provider list prices: what an AI request really costs with caching, and what an automation stack costs against the work it replaces.">
+<meta name="twitter:image" content="https://soliarkim-afk.github.io/assets/img/og-default.png">
+<meta name="twitter:image:alt" content="StackSignal — Independent AI, SaaS & Automation Benchmarks">
+<link rel="icon" href="https://soliarkim-afk.github.io/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://soliarkim-afk.github.io/assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://soliarkim-afk.github.io/assets/style.css?v=20261214b">
+<!-- No ad or analytics scripts load here: SITE['adsense_client'] and SITE['ga_id'] are empty. -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://soliarkim-afk.github.io/tools/", "name": "Free Tools: AI and Automation Cost Calculators", "description": "Two client-side calculators built from provider list prices: what an AI request really costs with caching, and what an automation stack costs against the work it replaces.", "url": "https://soliarkim-afk.github.io/tools/", "inLanguage": "en", "dateModified": "2026-12-14", "isPartOf": {"@type": "WebSite", "name": "StackSignal", "url": "https://soliarkim-afk.github.io/"}, "publisher": {"@type": "Organization", "name": "StackSignal", "url": "https://soliarkim-afk.github.io/", "logo": "https://soliarkim-afk.github.io/assets/img/og-default.png", "description": "Hands-on benchmarks of AI models, SaaS stacks and automation workflows, with transparent cost math, reproducible setups and zero fluff.", "foundingDate": "2026", "sameAs": ["https://github.com/soliarkim-afk/soliarkim-afk.github.io"], "contactPoint": {"@type": "ContactPoint", "contactType": "editorial", "url": "https://soliarkim-afk.github.io/contact.html", "availableLanguage": ["English"]}}, "hasPart": [{"@type": "WebApplication", "name": "LLM API Cost Calculator with Context Caching", "url": "https://soliarkim-afk.github.io/tools/llm-cost-calculator.html"}, {"@type": "WebApplication", "name": "Automation Stack Cost and Breakeven Calculator", "url": "https://soliarkim-afk.github.io/tools/automation-roi-calculator.html"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="https://soliarkim-afk.github.io/" aria-label="StackSignal home">
+      <span class="brand__mark" aria-hidden="true">S</span>
+      <span class="brand__text">
+        <span class="brand__name">StackSignal</span>
+        <span class="brand__tag">AI · SaaS · Automation benchmarks</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="https://soliarkim-afk.github.io/">Home</a>
+      <a href="https://soliarkim-afk.github.io/#ai-models">AI Models</a>
+      <a href="https://soliarkim-afk.github.io/#automation">Automation</a>
+      <a href="https://soliarkim-afk.github.io/#saas-tools">SaaS &amp; Tools</a>
+      <a href="https://soliarkim-afk.github.io/tools/">Tools</a>
+      <a href="https://soliarkim-afk.github.io/about.html">About</a>
+      <a href="https://soliarkim-afk.github.io/contact.html">Contact</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" class="icon-btn" data-search-jump="https://soliarkim-afk.github.io/#search" aria-label="Search posts">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <article class="article article--tool">
+    <div class="wrap">
+      <div class="article__main">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="https://soliarkim-afk.github.io/">Home</a><span class="sep">/</span><a href="https://soliarkim-afk.github.io/tools/">Tools</a><span class="sep">/</span><span aria-current="page">Free Tools: AI and Automation Cost Calculators</span>
+        </nav>
+        <header class="article__header">
+          <h1>Free Tools: AI and Automation Cost Calculators</h1>
+          <p class="article__deck">Two client-side calculators built from provider list prices: what an AI request really costs with caching, and what an automation stack costs against the work it replaces.</p>
+          <div class="byline">
+            <span class="byline__avatar" aria-hidden="true">S</span>
+            <span class="byline__text">
+              <span class="byline__name">StackSignal Research</span>
+              <span class="byline__meta"><span>Prices checked <time datetime="2026-12-14">December 14, 2026</time></span><span>·</span><span>Both tools run in your browser</span></span>
+            </span>
+          </div>
+        </header>
+        <div class="article__body">
+<p class="lead">Two calculators, both built out of the same provider pages the articles cite. One prices an AI request. The other prices the automation stack around it and tells you when the build pays for itself. No account, no email, no analytics on the numbers you type: each page is a single script that runs in your browser.</p>
+
+<div class="tool-hero">
+  <span class="tool-hero__kicker">Why these exist</span>
+  <p>Every cost article on this site ends with a spreadsheet nobody can open. A calculator is the same arithmetic with the inputs left exposed, so you can put your own traffic in and watch the conclusion change. If a number here disagrees with yours, the difference is in a field you can see.</p>
+</div>
+
+<div class="tool-grid">
+  <a class="tool-card" href="/tools/llm-cost-calculator.html">
+    <span class="tool-card__tag">AI models</span>
+    <span class="tool-card__title">LLM API and context caching cost calculator</span>
+    <span class="tool-card__desc">Seven models at list prices, priced per request with a real cache hit rate, a batch toggle and your monthly volume.</span>
+    <ul class="tool-card__list">
+      <li>Gemini 4 Carbon, Hydrogen and 3.8 Flash</li>
+      <li>Claude Opus 5.5 and Sonnet 5.5</li>
+      <li>GPT-6 Astra and DeepSeek V4.1 Flash</li>
+      <li>Per-request cost, monthly bill, cache-write premium, CSV out</li>
+    </ul>
+    <span class="tool-card__go">Open the calculator</span>
+  </a>
+  <a class="tool-card" href="/tools/automation-roi-calculator.html">
+    <span class="tool-card__tag">Automation</span>
+    <span class="tool-card__title">Automation stack cost and breakeven calculator</span>
+    <span class="tool-card__desc">The platform ladder plus the model call plus your maintenance hours, measured against the manual work the stack removes.</span>
+    <ul class="tool-card__list">
+      <li>Zapier, n8n Cloud and n8n Business</li>
+      <li>Make, Temporal and self-hosted Cloud Run</li>
+      <li>Payback in months on the build, not just the monthly fee</li>
+      <li>Retry billing, cost per 1,000 runs, CSV out</li>
+    </ul>
+    <span class="tool-card__go">Open the calculator</span>
+  </a>
+</div>
+
+<h2 id="what-they-answer">What a click gets you</h2>
+
+<p>The AI calculator answers the question a price page hides: given 12,000 tokens of context, 800 tokens of answer and 70% of the context cached, what does a month cost? At 100,000 requests, Gemini 4 Carbon comes back at $3,568 and DeepSeek V4.1 Flash at $456. Same request shape, same month, 7.8x apart. Change the cache hit rate to zero and Carbon's bill more than doubles, to $7,600, which is the strongest argument for prompt structure you will find outside an invoice.</p>
+
+<p>The automation calculator answers a different question: at 5,000 runs a month, one model call per run and two minutes of manual work saved per run, n8n Cloud costs $327 all in and the manual version costs $7,500. A 40-hour build pays back in nine days. At 100,000 runs the same arithmetic puts Zapier at $1,269 of platform and Temporal at $500, and the gap between those two is a migration project rather than a discount.</p>
+
+<h2 id="how-they-stay-honest">How the numbers stay honest</h2>
+
+<ul>
+  <li><strong>Every rate has a date and a page.</strong> The list prices were read from the providers' own pricing pages on December 14, 2026, and each calculator links to all of them under Sources. When a vendor moves a price, the page carries a dated note, same as an article.</li>
+  <li><strong>Published ladders are not smoothed.</strong> Where a vendor sells fixed tiers, the calculator buys the tier you would actually be sold, and where your volume passes the last self-serve tier it prints <em>quote</em> instead of extrapolating a discount you cannot have.</li>
+  <li><strong>Nothing is tracked.</strong> The arithmetic is a script in the page. No request leaves your browser, no input is stored, and both pages keep working with the network off once the fonts are cached.</li>
+  <li><strong>The dataset ships with it.</strong> The price snapshot and the automation cost table are in the repository as CSV, so a disagreement can be settled by reading a file rather than trusting a widget.</li>
+</ul>
+
+<h2 id="limits">What they deliberately leave out</h2>
+
+<p>Neither page prices seats, storage, logging, egress beyond a single payload line, or the cost of the migration itself. Those are real bills and they live in the articles. The calculators do the part that a spreadsheet does badly: the per-unit arithmetic, at your volume, with the discount structure each vendor actually publishes.</p>
+
+<h2 id="next">What is next on the bench</h2>
+
+<p>Two more are being built from the drafts already staged: a coding-agent cost per pull request, and a GPU-versus-API breakeven for self-hosted inference. If one of them would answer a question you actually have, say so through the contact page and it moves up the list. A tool nobody needs is a worse use of a Tuesday than a post somebody reads.</p>
+
+<div class="cta-grid">
+  <a class="cta-link" href="/posts/2026-12-gemini-4-carbon-vs-claude-fable-5-gpt-6-astra.html">
+    <span class="cta-link__title">The model teardown</span>
+    <span class="cta-link__desc">Where the request shapes and token counts behind the AI calculator came from.</span>
+  </a>
+  <a class="cta-link" href="/posts/2026-12-automation-stack-cost-teardown.html">
+    <span class="cta-link__title">One million automation runs</span>
+    <span class="cta-link__desc">The invoice that started it, and the eleven-day migration between stacks.</span>
+  </a>
+  <a class="cta-link" href="/contact.html">
+    <span class="cta-link__title">Ask for a calculator</span>
+    <span class="cta-link__desc">Tell me the bill you cannot model and it goes on the bench.</span>
+  </a>
+  <a class="cta-link" href="/data/pricing-2026-12.csv">
+    <span class="cta-link__title">Price snapshot CSV</span>
+    <span class="cta-link__desc">Seven models, list prices, checked 2026-12-14.</span>
+  </a>
+</div>
+
+<p class="small">Built and maintained by the same person who writes the articles. Corrections get a dated line; errors are worse than slow, so if a number looks wrong, it probably is and an issue is the fastest fix.</p>
+
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <div class="site-footer__about">
+      <a class="brand brand--footer" href="https://soliarkim-afk.github.io/">
+        <span class="brand__mark" aria-hidden="true">S</span>
+        <span class="brand__name">StackSignal</span>
+      </a>
+      <p>Independent AI, SaaS & Automation Benchmarks. Every number is re-checked against the provider's own price page, and every test setup is documented so you can rerun it.</p>
+      <p class="muted">Written and maintained by StackSignal Research.</p>
+    </div>
+    <div>
+      <h2>Topics</h2>
+      <ul>
+        <li><a href="https://soliarkim-afk.github.io/#ai-models">AI Models</a></li>
+        <li><a href="https://soliarkim-afk.github.io/#automation">Automation</a></li>
+        <li><a href="https://soliarkim-afk.github.io/#saas-tools">SaaS &amp; Tools</a></li>
+        <li><a href="https://soliarkim-afk.github.io/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Site</h2>
+      <ul>
+        <li><a href="https://soliarkim-afk.github.io/tools/">Free calculators</a></li>
+        <li><a href="https://soliarkim-afk.github.io/feed.xml">RSS feed</a></li>
+        <li><a href="https://soliarkim-afk.github.io/about.html">About &amp; editorial policy</a></li>
+        <li><a href="https://soliarkim-afk.github.io/contact.html">Contact</a></li>
+        <li><a href="https://soliarkim-afk.github.io/privacy.html">Privacy Policy</a></li>
+        <li><a href="https://github.com/soliarkim-afk/soliarkim-afk.github.io/issues" rel="noopener noreferrer">Corrections</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap site-footer__legal">
+    <p>© <span data-year>2026</span> StackSignal. Independent testing. Prices and benchmark scores change, so always confirm on the provider's page before you commit budget.</p>
+    <p>Advertising and affiliate links are disclosed wherever they appear, and neither can buy a placement or a ranking. Read the <a href="https://soliarkim-afk.github.io/about.html#independence">editorial policy</a>.</p>
+  </div>
+</footer>
+<script src="https://soliarkim-afk.github.io/assets/app.js?v=20261214b" defer></script>
+</body>
+</html>

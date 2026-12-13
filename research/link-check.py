@@ -40,7 +40,8 @@ REQUIRED_META = (CANONICAL, TITLE, DESC, OG_IMAGE)
 
 def pages() -> list[Path]:
     return [ROOT / "index.html", ROOT / "about.html", ROOT / "contact.html",
-            ROOT / "privacy.html", ROOT / "404.html"] + sorted((ROOT / "posts").glob("*.html"))
+            ROOT / "privacy.html", ROOT / "404.html"] + sorted((ROOT / "posts").glob("*.html")) \
+        + sorted((ROOT / "tools").glob("*.html"))
 
 
 def local_target(url: str, from_page: Path) -> tuple[Path | None, str]:
