@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{PAGE_TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="theme-color" content="#fcfbf8">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="{{CANONICAL}}">
+<link rel="alternate" type="application/rss+xml" title="{{SITE_NAME}} RSS" href="{{BASE_URL}}/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{SITE_NAME}}">
+<meta property="og:title" content="{{PAGE_TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:url" content="{{CANONICAL}}">
+<meta property="og:image" content="{{BASE_URL}}/assets/img/og-default.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="{{BASE_URL}}/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{BASE_URL}}/assets/style.css">
+{{ADSENSE_HEAD}}
+<script type="application/ld+json">{{JSONLD}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+{{HEADER}}
+<main id="main">
+  <article class="article">
+    <div class="wrap">
+      <div class="article__main">
+        <nav class="breadcrumb" aria-label="위치">
+          <a href="{{BASE_URL}}/">홈</a><span class="sep">/</span><span>{{TITLE}}</span>
+        </nav>
+        <header class="article__header">
+          <h1>{{TITLE}}</h1>
+          <p class="article__deck">{{DESCRIPTION}}</p>
+          <div class="byline">
+            <span class="byline__avatar" aria-hidden="true">줍</span>
+            <span class="byline__text">
+              <span class="byline__name">{{AUTHOR}}</span>
+              <span class="byline__meta"><time datetime="{{DATE_ISO}}">{{DATE_HUMAN}}</time></span>
+            </span>
+          </div>
+        </header>
+        <div class="article__body">
+{{CONTENT}}
+        </div>
+        <footer class="article__foot">
+          <p>문의나 정정 요청은 <a href="{{REPO}}/issues">GitHub 저장소 이슈</a>로 남겨 주세요.</p>
+        </footer>
+      </div>
+    </div>
+  </article>
+</main>
+{{FOOTER}}
+<script src="{{BASE_URL}}/assets/app.js" defer></script>
+</body>
+</html>

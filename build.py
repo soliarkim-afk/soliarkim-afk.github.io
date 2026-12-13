@@ -67,7 +67,26 @@ CATEGORY_SLUGS = {
 POSTS_JSON = ROOT / "data" / "posts.json"
 INDEX_TEMPLATE = ROOT / "templates" / "index.html"
 POST_TEMPLATE = ROOT / "templates" / "post.html"
+PAGE_TEMPLATE = ROOT / "templates" / "page.html"
 POSTS_DIR = ROOT / "posts"
+
+# 고정 페이지(소개·개인정보 처리방침). 본문은 content/pages/ 아래에 있다.
+PAGES = [
+    {
+        "slug": "about",
+        "title": "블로그 소개",
+        "description": "줍줍레터가 무엇을 다루고, 어떤 기준으로 글을 쓰는지 소개합니다.",
+        "fragment": "content/pages/about.html",
+        "date": "2026-12-13",
+    },
+    {
+        "slug": "privacy",
+        "title": "개인정보 처리방침",
+        "description": "줍줍레터의 쿠키·광고·접속 기록 처리 방침을 안내합니다.",
+        "fragment": "content/pages/privacy.html",
+        "date": "2026-12-13",
+    },
+]
 
 WEEKDAYS = ["월", "화", "수", "목", "금", "토", "일"]
 
@@ -324,7 +343,8 @@ def footer_html() -> str:
       <h2>구독과 문의</h2>
       <ul>
         <li><a href="{SITE['base_url']}/feed.xml">RSS 피드</a></li>
-        <li><a href="{SITE['repo']}">GitHub 저장소</a></li>
+        <li><a href="{SITE['base_url']}/about.html">블로그 소개</a></li>
+        <li><a href="{SITE['base_url']}/privacy.html">개인정보 처리방침</a></li>
         <li><a href="{SITE['repo']}/issues">정보 정정 요청</a></li>
       </ul>
     </div>
@@ -343,9 +363,19 @@ def build_post(post: dict, all_posts: list[dict], template: str) -> str:
     toc, fragment = extract_toc(fragment)
     url = f"{SITE['base_url']}/posts/{post['slug']}.html"
 
-    content = fragment
-    content = content.replace("<!--AD:MID-->", ad_slot("mid", "ad-slot--inline", "banner"))
+    # 광고: 조각에 마커가 있으면 그 위치에, 없으면 기본 위치(중간=두 번째 h2 앞,
+    # 하단=본문 끝)에 넣는다. 글마다 광고가 두 번 들어가는 일을 막는다.
+    has_mid_marker = "<!--AD:MID-->" in fragment
+    has_bottom_marker = "<!--AD:BOTTOM-->" in fragment
+
+    content = fragment.replace("<!--AD:MID-->", ad_slot("mid", "ad-slot--inline", "banner"))
     content = content.replace("<!--AD:BOTTOM-->", ad_slot("bottom", "ad-slot--inline", "banner"))
+
+    if not has_mid_marker:
+        h2_positions = [m.start() for m in re.finditer(r"<h2\b", content)]
+        if len(h2_positions) >= 2:
+            pos = h2_positions[1]
+            content = content[:pos] + ad_slot("mid", "ad-slot--inline", "banner") + "\n\n" + content[pos:]
 
     cover = ""
     if post.get("cover"):
@@ -452,7 +482,8 @@ def build_post(post: dict, all_posts: list[dict], template: str) -> str:
         "CONTENT": content,
         "TAGS": tags,
         "AD_TOP": ad_slot("top", "ad-slot--top", "banner"),
-        "AD_BOTTOM": ad_slot("bottom", "ad-slot--inline", "banner"),
+        # 본문에 하단 마커가 이미 있으면 템플릿 쪽 하단 광고는 비운다(중복 방지)
+        "AD_BOTTOM": "" if has_bottom_marker else ad_slot("bottom", "ad-slot--inline", "banner"),
         "AD_ASIDE": ad_slot("aside", "aside-ad", "rect"),
         "ASIDE_RELATED": aside_related(post, candidates),
         "RELATED": related_cards(post, candidates),
@@ -540,6 +571,42 @@ def build_index(posts: list[dict], template: str) -> str:
     return fill(template, mapping)
 
 
+# ---------------------------------------------------------------- 고정 페이지
+def build_page(page: dict, template: str) -> str:
+    fragment = (ROOT / page["fragment"]).read_text(encoding="utf-8")
+    url = f"{SITE['base_url']}/{page['slug']}.html"
+    jsonld = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": page["title"],
+            "description": page["description"],
+            "url": url,
+            "inLanguage": "ko",
+            "isPartOf": {"@type": "WebSite", "name": SITE["name"], "url": f"{SITE['base_url']}/"},
+        },
+        ensure_ascii=False,
+    )
+    mapping = {
+        "SITE_NAME": SITE["name"],
+        "BASE_URL": SITE["base_url"],
+        "REPO": SITE["repo"],
+        "AUTHOR": SITE["author"],
+        "PAGE_TITLE": f"{page['title']} | {SITE['name']}",
+        "TITLE": page["title"],
+        "DESCRIPTION": esc(page["description"]),
+        "CANONICAL": url,
+        "DATE_ISO": page["date"],
+        "DATE_HUMAN": human_date(page["date"]),
+        "CONTENT": fragment,
+        "HEADER": header_html(),
+        "FOOTER": footer_html(),
+        "ADSENSE_HEAD": adsense_head(),
+        "JSONLD": jsonld,
+    }
+    return fill(template, mapping)
+
+
 # ---------------------------------------------------------------- 사이트맵·피드
 def build_sitemap(posts: list[dict]) -> str:
     urls = [
@@ -557,6 +624,15 @@ def build_sitemap(posts: list[dict]) -> str:
     <lastmod>{p.get('updated', p['date'])}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>"""
+        )
+    for page in PAGES:
+        urls.append(
+            f"""  <url>
+    <loc>{SITE['base_url']}/{page['slug']}.html</loc>
+    <lastmod>{page['date']}</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>"""
         )
     return (
@@ -676,18 +752,23 @@ def main() -> None:
 
     index_tpl = INDEX_TEMPLATE.read_text(encoding="utf-8")
     post_tpl = POST_TEMPLATE.read_text(encoding="utf-8")
+    page_tpl = PAGE_TEMPLATE.read_text(encoding="utf-8")
     POSTS_DIR.mkdir(exist_ok=True)
 
     (ROOT / "index.html").write_text(build_index(posts, index_tpl), encoding="utf-8")
     for p in posts:
         (POSTS_DIR / f"{p['slug']}.html").write_text(build_post(p, posts, post_tpl), encoding="utf-8")
+    for page in PAGES:
+        (ROOT / f"{page['slug']}.html").write_text(build_page(page, page_tpl), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(build_sitemap(posts), encoding="utf-8")
     (ROOT / "feed.xml").write_text(build_feed(posts), encoding="utf-8")
     (ROOT / "robots.txt").write_text(build_robots(), encoding="utf-8")
 
-    print(f"빌드 완료: 글 {len(posts)}편")
+    print(f"빌드 완료: 글 {len(posts)}편, 페이지 {len(PAGES)}개")
     for p in posts:
         print(f"  - posts/{p['slug']}.html ({human_date(p['date'])}, {p['reading']}분)")
+    for page in PAGES:
+        print(f"  - {page['slug']}.html")
 
 
 if __name__ == "__main__":

@@ -22,9 +22,18 @@ SPECS = {
 }
 
 
-def compose(src: Image.Image, size: tuple[int, int]) -> Image.Image:
+def compose(src: Image.Image, size: tuple[int, int], *, fit: str = "pad") -> Image.Image:
+    """fit="pad": 원본 전체를 중앙에 두고 배경을 흐리게 채운다(OG용).
+    fit="crop": 16:9로 가운데를 잘라 채운다(카드 썸네일용)."""
     tw, th = size
     src = src.convert("RGB")
+
+    if fit == "crop":
+        scale = max(tw / src.width, th / src.height)
+        resized = src.resize((max(tw, int(src.width * scale)), max(th, int(src.height * scale))), Image.LANCZOS)
+        left = (resized.width - tw) // 2
+        top = (resized.height - th) // 2
+        return resized.crop((left, top, left + tw, top + th))
 
     bg = src.copy()
     scale = max(tw / bg.width, th / bg.height)
@@ -54,7 +63,7 @@ def main() -> None:
         with Image.open(src_path) as raw:
             og = compose(raw, (1200, 630))
             og.save(IMG / og_name, "JPEG", quality=86, optimize=True, progressive=True)
-            thumb = compose(raw, (800, 450))
+            thumb = compose(raw, (800, 450), fit="crop")
             thumb.save(IMG / thumb_name, "JPEG", quality=80, optimize=True, progressive=True)
         print(f"ok: {og_name}, {thumb_name}")
 

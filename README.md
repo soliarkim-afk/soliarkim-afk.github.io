@@ -12,10 +12,13 @@ GitHub Pages에 그대로 올라갑니다.
 ```
 index.html                 목록 페이지 (build.py가 생성)
 posts/<slug>.html          글 페이지 (build.py가 생성)
+about.html, privacy.html   소개·개인정보 처리방침 (build.py가 생성)
 content/posts/<slug>.html  글 본문 조각 (사람이 쓰는 파일)
+content/pages/*.html       소개·방침 본문 조각
 data/posts.json            글 메타데이터 목록 (이 파일이 유일한 목록 원본)
 templates/index.html       목록 템플릿
 templates/post.html        글 템플릿
+templates/page.html        고정 페이지 템플릿
 assets/style.css           디자인 (라이트·다크, 반응형)
 assets/app.js              검색·필터·목차·진행바·테마 전환
 assets/img/                커버·OG 이미지, 파비콘
@@ -34,6 +37,8 @@ build.py                   빌드·검증 스크립트
    - 자주 쓰는 블록: `.summary`(한눈에 보기), `.event`(혜택·공모전 카드),
      `.callout--warn / --note / --tip`(주의·참고·팁), `.table-scroll > table`(표)
    - 광고 위치를 직접 지정하려면 `<!--AD:MID-->`, `<!--AD:BOTTOM-->` 마커를 넣습니다.
+     마커가 없으면 중간 광고는 두 번째 `h2` 앞, 하단 광고는 글 끝에 자동으로 들어갑니다.
+     (글마다 광고가 두 번 들어가지 않도록 마커와 자동 삽입은 서로 배타적입니다.)
 2. **메타데이터 추가** — `data/posts.json`의 `posts` 배열에 항목 추가
    ```json
    {
@@ -85,3 +90,5 @@ build.py                   빌드·검증 스크립트
 - 사이트 기준 주소는 `build.py`의 `SITE["base_url"]` 한 곳에서 관리합니다.
 - 다크 모드는 `prefers-color-scheme`을 따르고, 방문자가 토글하면 `localStorage`에 저장됩니다.
 - 추적 스크립트는 넣지 않았습니다. 필요하면 `SITE["ga_id"]`를 채우세요.
+- 소개·개인정보 처리방침 페이지는 `build.py`의 `PAGES` 목록과 `content/pages/`로 관리합니다.
+  애드센스는 소개·개인정보 처리방침·문의 경로가 있는 사이트를 심사에서 유리하게 봅니다.
