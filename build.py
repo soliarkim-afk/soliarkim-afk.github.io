@@ -56,6 +56,7 @@ SITE = {
     "adsense_slots": {},
     "ga_id": "",          # e.g. "G-XXXXXXXXXX"; empty disables the GA snippet
     "founded": "2026",
+    "asset_version": "20261213a",
 }
 
 CATEGORY_SLUGS = {
@@ -524,6 +525,7 @@ def build_post(post: dict, all_posts: list[dict], template: str) -> str:
         "AUTHOR": SITE["author"],
         "LOCALE": SITE["locale"],
         "PAGE_TITLE": f"{post['title']} | {SITE['name']}",
+        "ASSET_VER": SITE["asset_version"],
         "TITLE": esc(post["title"]),
         "SHORT_TITLE": esc(post["card_title"] if post.get("card_title") else post["title"]),
         "DESCRIPTION": esc(post["description"]),
@@ -622,6 +624,7 @@ def build_index(posts: list[dict], template: str) -> str:
         "AUTHOR": SITE["author"],
         "PAGE_TITLE": f"{SITE['name']} — {SITE['tagline']}",
         "DESCRIPTION": esc(SITE["description"]),
+        "ASSET_VER": SITE["asset_version"],
         "POST_COUNT": str(len(posts)),
         "UPDATED_HUMAN": human_date(posts[0]["date"] if posts else meta_updated()),
         "EMPTY_TEXT": (
@@ -667,6 +670,7 @@ def build_page(page: dict, template: str) -> str:
         "AUTHOR": SITE["author"],
         "LOCALE": SITE["locale"],
         "PAGE_TITLE": f"{page['title']} | {SITE['name']}",
+        "ASSET_VER": SITE["asset_version"],
         "TITLE": page["title"],
         "DESCRIPTION": esc(page["description"]),
         "CANONICAL": url,
