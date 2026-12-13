@@ -1,10 +1,10 @@
-# 줍줍레터 — 생활 혜택·공모전·쇼핑 정보 큐레이션 블로그
+# soliarkim-afk.github.io
 
-공공기관 무료 이벤트, 마감 임박 공모전, 쇼핑 리뷰 노하우를 공식 공고 기준으로 정리하는
-정적 블로그입니다. 순수 HTML/CSS/JS + Python 빌드 스크립트로만 동작하며, 외부 프레임워크나
-데이터베이스가 없습니다. GitHub Pages에 그대로 올라갑니다.
+**줍줍레터** — 생활 혜택·공모전·쇼핑 정보를 공식 공고 기준으로 정리하는 정적 블로그입니다.
+순수 HTML/CSS/JS + Python 빌드 스크립트로만 동작하며, 외부 프레임워크나 데이터베이스가 없습니다.
+GitHub Pages에 그대로 올라갑니다.
 
-- 주소: https://soliarkim-afk.github.io/soliarkim-afk.githuh.io/
+- 주소: https://soliarkim-afk.github.io/
 - RSS: `/feed.xml` · 사이트맵: `/sitemap.xml`
 
 ## 폴더 구조
@@ -83,6 +83,5 @@ build.py                   빌드·검증 스크립트
 ## 알아 둘 점
 
 - 사이트 기준 주소는 `build.py`의 `SITE["base_url"]` 한 곳에서 관리합니다.
-  저장소 이름을 바꾸면 이 값과 `404.html`의 경로를 함께 고쳐야 합니다.
 - 다크 모드는 `prefers-color-scheme`을 따르고, 방문자가 토글하면 `localStorage`에 저장됩니다.
 - 추적 스크립트는 넣지 않았습니다. 필요하면 `SITE["ga_id"]`를 채우세요.

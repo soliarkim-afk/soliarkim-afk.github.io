@@ -43,8 +43,8 @@ SITE = {
         "공공기관 무료 이벤트, 마감 임박 공모전, 쇼핑 리뷰 노하우를 "
         "공식 공고를 확인해 정리하는 정보 블로그입니다."
     ),
-    "base_url": "https://soliarkim-afk.github.io/soliarkim-afk.githuh.io",
-    "repo": "https://github.com/soliarkim-afk/soliarkim-afk.githuh.io",
+    "base_url": "https://soliarkim-afk.github.io",
+    "repo": "https://github.com/soliarkim-afk/soliarkim-afk.github.io",
     "author": "줍줍레터 편집부",
     "lang": "ko",
     # 애드센스 승인 후 아래 두 값을 채우면 자리 표시가 실제 광고 유닛으로 바뀐다.
@@ -276,7 +276,7 @@ def subscribe_block() -> str:
   <p>매일 오전 10시 30분, 마감이 남은 혜택과 공모전만 골라 정리합니다. RSS 리더에 주소를 넣으면 알림을 받을 수 있습니다.</p>
   <div class="subscribe__actions">
     <a class="btn btn--primary" href="{SITE['base_url']}/feed.xml">RSS로 구독하기</a>
-    <a class="btn" href="https://github.com/soliarkim-afk/soliarkim-afk.githuh.io">저장소 보기</a>
+    <a class="btn" href="{SITE['repo']}">저장소 보기</a>
   </div>
 </section>"""
 
