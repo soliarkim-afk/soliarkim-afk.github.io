@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{PAGE_TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="theme-color" content="#fcfbf8">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{{BASE_URL}}/">
+<link rel="alternate" type="application/rss+xml" title="{{SITE_NAME}} RSS" href="{{BASE_URL}}/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{SITE_NAME}}">
+<meta property="og:title" content="{{PAGE_TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:url" content="{{BASE_URL}}/">
+<meta property="og:image" content="{{BASE_URL}}/assets/img/og-default.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{BASE_URL}}/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{BASE_URL}}/assets/style.css">
+{{ADSENSE_HEAD}}
+<script type="application/ld+json">{{JSONLD}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+{{HEADER}}
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <span class="hero__eyebrow"><span class="dot"></span>매일 아침 10시 30분 업데이트</span>
+      <h1>오늘 바로 쓸 수 있는 <em>혜택</em>만 골라 담았습니다</h1>
+      <p>공공기관 무료 이벤트, 마감 임박 공모전, 쇼핑 리뷰 노하우까지. 광고성 정보가 아니라 직접 확인한 공고와 안내문을 기준으로 정리합니다.</p>
+      <div class="hero__meta">
+        <div><strong>{{POST_COUNT}}</strong>편의 글</div>
+        <div>최근 업데이트 <strong>{{UPDATED_HUMAN}}</strong></div>
+        <div><a href="{{BASE_URL}}/feed.xml">RSS 구독</a></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="filters">
+    <div class="wrap filters__row">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <label class="sr-only" for="search">글 검색</label>
+        <input id="search" type="search" placeholder="키워드로 찾기 (예: 네이버페이, 공모전, 쿠팡)" autocomplete="off">
+        <span class="search__kbd">/</span>
+      </div>
+      <div class="chips" role="group" aria-label="카테고리 필터">
+        {{CATEGORIES}}
+      </div>
+    </div>
+  </div>
+
+  <div class="listing">
+    <div class="wrap">
+      {{FEATURED}}
+      <div class="section-head">
+        <h2>전체 글</h2>
+        <span id="list-count">{{POST_COUNT}}편</span>
+      </div>
+      <ul class="grid" id="post-grid">
+        {{CARDS}}
+      </ul>
+      <p class="empty" id="empty-state" hidden>조건에 맞는 글이 없습니다. 다른 키워드로 찾아보세요.</p>
+      {{AD_INDEX}}
+    </div>
+  </div>
+
+  {{SUBSCRIBE}}
+</main>
+{{FOOTER}}
+<button class="to-top" id="to-top" type="button" aria-label="맨 위로">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>
+</button>
+<script src="{{BASE_URL}}/assets/app.js" defer></script>
+</body>
+</html>
