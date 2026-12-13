@@ -6,8 +6,18 @@
   <description>Hands-on benchmarks of AI models, SaaS stacks and automation workflows, with transparent cost math, reproducible setups and zero fluff.</description>
   <language>en-us</language>
   <copyright>© 2026 StackSignal</copyright>
-  <lastBuildDate>Mon, 14 Dec 2026 05:40:26 +0900</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 06:13:42 +0900</lastBuildDate>
   <atom:link href="https://soliarkim-afk.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>What 1 Million Automation Runs Actually Cost: Zapier vs. n8n vs. Make vs. Temporal vs. Your Own Workers</title>
+    <link>https://soliarkim-afk.github.io/posts/2026-12-automation-stack-cost-teardown.html</link>
+    <guid isPermaLink="true">https://soliarkim-afk.github.io/posts/2026-12-automation-stack-cost-teardown.html</guid>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Automation</category>
+    <author>noreply@soliarkim-afk.github.io (StackSignal Research)</author>
+    <description>I priced one real 1.2M-run workflow on five platforms, rebuilt it on Cloud Run, and found that the ceiling is n8n&#x27;s Cloud shelf: $244 at 100,000 runs, $1,044 at 500,000, then a licence that costs six times more for the same executions. The orchestration bill was $1,269. The model calls inside the same runs were $4,125. Two charts, a calculator, and the two line items every comparison leaves out.</description>
+    <content:encoded><![CDATA[<p>I priced one real 1.2M-run workflow on five platforms, rebuilt it on Cloud Run, and found that the ceiling is n8n&#x27;s Cloud shelf: $244 at 100,000 runs, $1,044 at 500,000, then a licence that costs six times more for the same executions. The orchestration bill was $1,269. The model calls inside the same runs were $4,125. Two charts, a calculator, and the two line items every comparison leaves out.</p>]]></content:encoded>
+  </item>
   <item>
     <title>Gemini 4 Carbon vs. Claude Fable 5 vs. GPT-6 Astra: Dec 2026 Coding Benchmark &amp; API Cost Breakdown</title>
     <link>https://soliarkim-afk.github.io/posts/2026-12-gemini-4-carbon-vs-claude-fable-5-gpt-6-astra.html</link>

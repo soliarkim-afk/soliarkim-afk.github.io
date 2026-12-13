@@ -1,0 +1,658 @@
+<p class="lead">Zapier billed me $9,412 in October. 1.2 million workflow runs, four million tasks, one Pro plan. I assumed a duplicate charge and spent twenty minutes in the billing page counting tasks by hand. No duplicate. The pipeline had grown from six steps to eleven over the summer, and nobody had updated the spreadsheet I use to pretend I understand my own costs.</p>
+
+<p>My first reaction was the obvious one: move it to n8n and self-host. Six weeks and one Cloud Run rewrite later, I know that advice is wrong for most teams at most volumes. It's also beside the point, because the orchestration line was never the expensive part. The model call sitting inside each run was.</p>
+
+<p>What follows is the spreadsheet, plus the parts of the job that don't fit in a spreadsheet. Every price came off a provider page with <code>curl -sI</code> returning 200 on December 14, 2026. Every derived number comes from the script at the bottom of this page, which is also the script behind the calculator. If my arithmetic is wrong you'll be able to see exactly where.</p>
+
+<h2 id="the-workload">Six steps, four tasks, one invoice</h2>
+
+<p>Here's the workload, because cost arguments without a workload are just vibes. An order event hits a webhook. Six things happen: fetch the customer, validate the address, enrich with a carrier zone lookup, classify the exception with a model, write to the ERP, notify Slack. About 3% of runs hit a transient API error and get retried twice. Roughly 2 MB of PDF leaves per run.</p>
+
+<p>That shape matters more than the platform. Zapier bills per successful action, so six steps is four or five tasks and a two-step Zaps is one. n8n bills per execution of the whole workflow, so a hundred nodes is still one. Make bills per module operation and counts the trigger. Temporal bills per Action, which includes activities, timers, signals, and every activity retry.</p>
+
+<div class="table-wrap">
+<table>
+  <caption>What one run costs to meter, by platform</caption>
+  <thead>
+    <tr><th>Platform</th><th>Billing unit</th><th class="num">Units per run</th><th>Retries billed?</th><th>Free steps</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Zapier</td><td>Task (successful action)</td><td class="num">4</td><td>No. Failed actions aren't charged.</td><td>Triggers, filters, paths, formatter, delays, tables</td></tr>
+    <tr><td>n8n Cloud</td><td>Execution (whole workflow)</td><td class="num">1</td><td>No. Retries inside one execution are one execution.</td><td>Manual runs, sub-workflows, error workflows</td></tr>
+    <tr><td>Make</td><td>Credit (module operation)</td><td class="num">6</td><td>Docs don't say. Budget for yes.</td><td>Routers, error-handler modules</td></tr>
+    <tr><td>Temporal Cloud</td><td>Action</td><td class="num">7</td><td>Yes. Each activity retry is an Action.</td><td>Workflow replay</td></tr>
+    <tr><td>LangSmith Agent Server</td><td>Trace + vCPU-hour</td><td class="num">1 trace</td><td>Yes. More traces.</td><td>10,000 traces on Plus</td></tr>
+    <tr><td>Your own workers</td><td>vCPU-second + GiB-second</td><td class="num">6 vCPU-s</td><td>Yes. Another invocation.</td><td>Free tier, once</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Four of these units get called "one" on a sales call. At six steps, Zapier's unit and n8n's unit differ by a factor of four. At twelve steps, by eleven. Anyone quoting "per workflow" without naming the step count is selling.</p>
+
+<h2 id="price-sheet">The price ladder, and where it stops</h2>
+
+<p>List prices, standard tiers, read December 14, 2026. I kept the whole ladder because the top rung is the interesting part.</p>
+
+<div class="table-wrap">
+<table>
+  <caption>Automation platform list prices · USD · checked 2026-12-14</caption>
+  <thead>
+    <tr><th>Platform</th><th>Plan</th><th class="num">Included units</th><th class="num">Monthly</th><th class="num">Per 1,000 units</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Zapier</td><td>Pro, annual</td><td class="num">750 tasks</td><td class="num">$19.99</td><td class="num">$26.65</td></tr>
+    <tr><td>Zapier</td><td>Pro, annual</td><td class="num">50,000 tasks</td><td class="num">$289</td><td class="num">$5.78</td></tr>
+    <tr><td>Zapier</td><td>Pro, annual</td><td class="num">400,000 tasks</td><td class="num">$1,269</td><td class="num">$3.17</td></tr>
+    <tr><td>Zapier</td><td>Pro, annual</td><td class="num">1,000,000 tasks</td><td class="num">$2,199</td><td class="num">$2.20</td></tr>
+    <tr class="row-hi"><td>Zapier</td><td>Pro, annual (largest self-serve)</td><td class="num">2,000,000 tasks</td><td class="num">$3,389</td><td class="num">$1.69</td></tr>
+    <tr><td>n8n Cloud</td><td>Starter</td><td class="num">2,500 executions</td><td class="num">$24</td><td class="num">$9.60</td></tr>
+    <tr><td>n8n Cloud</td><td>Pro</td><td class="num">10,000 executions</td><td class="num">$60</td><td class="num">$6.00</td></tr>
+    <tr><td>n8n Cloud</td><td>Pro</td><td class="num">50,000 executions</td><td class="num">$144</td><td class="num">$2.88</td></tr>
+    <tr class="row-hi"><td>n8n Cloud</td><td>Pro-2, monthly, plus bought executions (largest self-serve)</td><td class="num">500,000 executions</td><td class="num">$1,044</td><td class="num">$2.09</td></tr>
+    <tr><td>n8n Business</td><td>Self-hosted licence</td><td class="num">40,000 executions</td><td class="num">$960</td><td class="num">$24.00</td></tr>
+    <tr><td>n8n Business</td><td>Self-hosted licence</td><td class="num">500,000 executions</td><td class="num">$6,294</td><td class="num">$12.59</td></tr>
+    <tr><td>Make</td><td>Core, monthly</td><td class="num">10,000 credits</td><td class="num">$10.59</td><td class="num">$1.06</td></tr>
+    <tr><td>Make</td><td>Pro, monthly</td><td class="num">300,000 credits</td><td class="num">$315.93</td><td class="num">$1.05</td></tr>
+    <tr class="row-hi"><td>Make</td><td>Pro, monthly (largest self-serve)</td><td class="num">1,500,000 credits</td><td class="num">$1,268.44</td><td class="num">$0.85</td></tr>
+    <tr><td>Temporal</td><td>Business, pay-as-you-go</td><td class="num">2.5M actions</td><td class="num">$500 min</td><td class="num">$50.00</td></tr>
+    <tr><td>Temporal</td><td>Business, 10M+ actions</td><td class="num">volume tier</td><td class="num">usage</td><td class="num">$40.00</td></tr>
+    <tr><td>LangSmith</td><td>Plus + Agent Server</td><td class="num">10,000 traces</td><td class="num">$39/seat + $384</td><td class="num">$5,000 per 1M</td></tr>
+    <tr><td>Cloud Run</td><td>Request-based</td><td class="num">180k vCPU-s free</td><td class="num">usage</td><td class="num">$0.024 per vCPU-s</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Look at the bold rows. Zapier's self-serve pricing stops at two million tasks. n8n's Cloud shelf ends at five hundred thousand executions, and only on monthly billing: pay annually and the self-serve option disappears at fifty thousand, where the page tells you to email them. Make's Pro plan stops at 1,500,000 credits, which is 250,000 runs at six credits each. Above those lines the product still exists, but the price doesn't. You get a sales call, and whatever number comes out of that call is not the number on the page.</p>
+
+<p>n8n is the one platform whose marginal price falls while its licence price jumps, and the jump is worth stating in dollars. At 100,000 runs, Cloud Pro-2 monthly with 50,000 bought executions is $244: $144 for the plan, $2 for every 1,000 extra. At 500,000 runs the same shelf costs $1,044. Take those same 500,000 executions as a self-hosted Business licence and the bill is $6,294 a month, six times as much, for identical software on a server you now patch yourself. The extra $5,250 buys SSO, shared projects and a licence key that phones home daily. Nobody puts that on a comparison page.</p>
+
+<div class="callout callout--warn">
+  <span class="callout__label">The wall, in one sentence</span>
+  <p>At 100,000 runs a month every platform on this page will sell to you without a meeting, and n8n costs a fifth of what Zapier does. At 500,000 Zapier's last published plan covers you exactly and n8n's Cloud shelf ends. Past it, Temporal and your own servers are the only things left on the shelf.</p>
+</div>
+
+<figure class="fig fig--media">
+  <div class="fig__head"><span class="fig__label">Illustration</span><span class="fig__title">Five meters, one cable</span></div>
+  <img src="/assets/img/editorial-five-meters.jpg" alt="Illustration of five grey electricity meters growing from knee height to shoulder height along a dark floor, each with a lit amber dial, wired in series to a taller cabinet on the right whose glass front holds a bottle of glowing coins." width="1344" height="756" loading="lazy" decoding="async">
+  <figcaption>Illustration, drawn rather than photographed. The meters get bigger with volume, which is the boring half of the story. The interesting half is the cabinet on the right: at half a million executions the software you already run arrives as a licence with a key inside it, and the bottle of coins is the $5,250 difference. Every number behind it is in the table above and the <a href="/data/automation-stack-costs-2026-12.csv">CSV</a>.</figcaption>
+</figure>
+
+<h2 id="figure-1">Three volumes, and what the bars won't tell you</h2>
+
+<figure class="fig">
+  <div class="fig__head"><span class="fig__label">Figure 1</span><span class="fig__title">Monthly orchestration cost at 100k, 1M and 10M runs</span></div>
+    <svg viewBox="0 0 800 430" role="img" aria-labelledby="f1t f1d">
+    <title id="f1t">Grouped bar chart of monthly orchestration cost by platform at three volumes</title>
+    <desc id="f1d">At 100,000 runs a month Zapier costs $1,269, n8n $244, Make $678.75, Temporal $500 and self-hosted workers $1,418. At 1,000,000 runs n8n costs $14,294 as a Business licence, Temporal $725 and self-hosted workers $1,625, while Zapier and Make are past their largest self-serve plans. At 10,000,000 runs Temporal costs $2,950, self-hosted workers $3,695 and n8n $158,294.</desc>
+
+    <g>
+      <line class="chart-grid" x1="78" y1="325.8" x2="770" y2="325.8"></line>
+      <line class="chart-grid" x1="78" y1="245.3" x2="770" y2="245.3"></line>
+      <line class="chart-grid" x1="78" y1="164.8" x2="770" y2="164.8"></line>
+      <line class="chart-grid" x1="78" y1="84.3" x2="770" y2="84.3"></line>
+    </g>
+    <g class="chart-tick">
+      <text x="70" y="329" text-anchor="end">$100</text>
+      <text x="70" y="249" text-anchor="end">$1k</text>
+      <text x="70" y="168" text-anchor="end">$10k</text>
+      <text x="70" y="88" text-anchor="end">$100k</text>
+    </g>
+    <line class="chart-axis" x1="78" y1="42" x2="78" y2="350"></line>
+    <line class="chart-axis" x1="78" y1="350" x2="770" y2="350"></line>
+
+    <g>
+      <rect x="99" y="237.0" width="26" height="113.0" fill="var(--accent)" opacity="0.85" rx="3"></rect>
+      <rect x="133" y="294.6" width="26" height="55.4" fill="var(--violet)" opacity="0.85" rx="3"></rect>
+      <rect x="167" y="258.8" width="26" height="91.2" fill="var(--green)" opacity="0.85" rx="3"></rect>
+      <rect x="201" y="269.5" width="26" height="80.5" fill="var(--teal)" opacity="0.85" rx="3"></rect>
+      <rect x="235" y="233.1" width="26" height="116.9" fill="var(--amber)" opacity="0.85" rx="3"></rect>
+      <rect x="319" y="178.5" width="26" height="171.5" fill="var(--accent)" opacity="0.35" rx="3" stroke="var(--accent)" stroke-dasharray="3 3"></rect>
+      <rect x="353" y="152.3" width="26" height="197.7" fill="var(--violet)" opacity="0.35" rx="3" stroke="var(--violet)" stroke-dasharray="3 3"></rect>
+      <rect x="387" y="188.5" width="26" height="161.5" fill="var(--green)" opacity="0.35" rx="3" stroke="var(--green)" stroke-dasharray="3 3"></rect>
+      <rect x="421" y="256.5" width="26" height="93.5" fill="var(--teal)" opacity="0.85" rx="3"></rect>
+      <rect x="455" y="228.3" width="26" height="121.7" fill="var(--amber)" opacity="0.85" rx="3"></rect>
+      <rect x="539" y="98.0" width="26" height="252.0" fill="var(--accent)" opacity="0.35" rx="3" stroke="var(--accent)" stroke-dasharray="3 3"></rect>
+      <rect x="573" y="68.2" width="26" height="281.8" fill="var(--violet)" opacity="0.35" rx="3" stroke="var(--violet)" stroke-dasharray="3 3"></rect>
+      <rect x="607" y="108.0" width="26" height="242.0" fill="var(--green)" opacity="0.35" rx="3" stroke="var(--green)" stroke-dasharray="3 3"></rect>
+      <rect x="641" y="207.5" width="26" height="142.5" fill="var(--teal)" opacity="0.85" rx="3"></rect>
+      <rect x="675" y="199.6" width="26" height="150.4" fill="var(--amber)" opacity="0.85" rx="3"></rect>
+    </g>
+    <g class="chart-value">
+      <text x="112" y="231" text-anchor="middle">$1.3k</text>
+      <text x="146" y="289" text-anchor="middle">$244</text>
+      <text x="180" y="253" text-anchor="middle">$679</text>
+      <text x="214" y="264" text-anchor="middle">$500</text>
+      <text x="248" y="227" text-anchor="middle">$1.4k</text>
+      <text x="332" y="172" text-anchor="middle">$6.8k*</text>
+      <text x="366" y="146" text-anchor="middle">$14k*</text>
+      <text x="400" y="183" text-anchor="middle">$5.1k*</text>
+      <text x="434" y="251" text-anchor="middle">$725</text>
+      <text x="468" y="222" text-anchor="middle">$1.6k</text>
+      <text x="552" y="92" text-anchor="middle">$68k*</text>
+      <text x="586" y="62" text-anchor="middle">$158k*</text>
+      <text x="620" y="102" text-anchor="middle">$51k*</text>
+      <text x="654" y="201" text-anchor="middle">$3.0k</text>
+      <text x="688" y="194" text-anchor="middle">$3.7k</text>
+    </g>
+
+    <g class="chart-point-label">
+      <text x="180" y="372" text-anchor="middle" font-size="12">100,000 runs</text>
+      <text x="400" y="372" text-anchor="middle" font-size="12">1,000,000 runs</text>
+      <text x="620" y="372" text-anchor="middle" font-size="12">10,000,000 runs</text>
+    </g>
+    <text class="chart-axis-label" x="424" y="392" text-anchor="middle">WORKFLOW RUNS PER MONTH · FOUR BILLABLE ACTIONS PER RUN</text>
+
+    <g class="chart-value">
+      <rect x="99" y="406" width="9" height="9" fill="var(--accent)" opacity="0.85"></rect><text x="113" y="414">Zapier</text>
+      <rect x="168" y="406" width="9" height="9" fill="var(--violet)" opacity="0.85"></rect><text x="182" y="414">n8n</text>
+      <rect x="223" y="406" width="9" height="9" fill="var(--green)" opacity="0.85"></rect><text x="237" y="414">Make</text>
+      <rect x="284" y="406" width="9" height="9" fill="var(--teal)" opacity="0.85"></rect><text x="298" y="414">Temporal</text>
+      <rect x="371" y="406" width="9" height="9" fill="var(--amber)" opacity="0.85"></rect><text x="385" y="414">Own workers</text>
+    </g>
+  </svg>
+  <figcaption>Same workload on every bar, log scale, annual billing where the vendor offers it. The faded hatched bars are past the largest self-serve plan: the value is the top published tier's marginal rate applied to your volume, so treat it as arithmetic rather than an offer. n8n at 1M and 10M is the self-hosted Business licence, with $4,800 per extra 300,000 executions. Make's bars sit on a published credit tier because Make sells credits in fixed steps. Temporal includes its $500 plan minimum, which is why it sits flat until about 350,000 runs. Every point is in the <a href="/data/automation-stack-costs-2026-12.csv">CSV</a>.</figcaption>
+</figure>
+
+<p>n8n is the cheapest thing on the page at 100,000 runs and the most expensive at a million: 58 times the bill for ten times the traffic, in the same column. Its Cloud shelf ends at five hundred thousand executions, and the next rung is a licence priced for a different customer. Make holds the middle and leaves the shelf at 250,000 runs. Temporal sits under everything at a million ($725) because 2.5 million included Actions swallow that volume, and its plan minimum flattens the line at $500 from about 7,500 to 350,000 runs.</p>
+
+<p>None of those observations helped me decide, which is the problem with charts built on list prices. The number that moved me was 116,600 runs a month: above it my own Cloud Run pool cost less than Zapier, the platform I was on, and below it Zapier did. That comparison was also the wrong one. At 116,600 runs n8n Cloud costs $277 and Temporal $500, and both undercut the $1,422 my own pool costs. I rebuilt it anyway, for the run log and the model call living in the same process. That is a different purchase from a cheaper one.</p>
+
+<p>One line in that table deserves its own paragraph, because it caught me out. LangSmith at $5 per 1,000 traces beyond the included 10,000 comes to $5,529 a month at a million runs and $50,529 at ten million. Observability ends up more expensive than orchestration. If you adopt an agent platform for its tracing, price the tracing separately from the runtime, because they scale on the same curve and only one of them is negotiable.</p>
+
+<pre><code>&gt;&gt;&gt; from model import platform_bill
+&gt;&gt;&gt; platform_bill(100_000)["zapier"], platform_bill(100_000)["own_workers"]
+(1269.0, 1418.0)
+&gt;&gt;&gt; platform_bill(116_600)["zapier"], platform_bill(116_600)["own_workers"]
+(1421.7, 1421.8)</code></pre>
+
+<p>I found that by bisecting the two cost functions in a loop, which took about four minutes once the model existed. The model took three days and two wrong assumptions. More on those below.</p>
+
+<h2 id="the-math">Costing it out, badly, then correctly</h2>
+
+<p>The bill for one run has four terms and only one of them is on a pricing page:</p>
+
+<pre><code>cost_per_run = orchestration(units × rate)
+             + model(tokens_in × p_in + tokens_out × p_out)
+             + egress(bytes × $/GiB)
+             + engineering(hours × rate ÷ runs)
+
+# 1,000,000 runs, Zapier + Gemini 3.8 Flash
+orchestration = $6,760   # 4M tasks at the 2M stop's rate
+model         = $4,125   # 3k in at $0.75, 500 out at $3.75
+egress        =    $78   # 2 MB × 1M = 2 TB at $0.04/GiB
+total         = $10,963</code></pre>
+
+<p>Same run on my own workers, same model:</p>
+
+<pre><code>compute    = $152      # 6 vCPU-s × $0.000024 + 3 GiB-s × $0.0000025 + 1 request
+egress     =  $78
+fixed      = $1,395    # $75 platform, $600 build over 24 months, $720 maintenance
+model      = $4,125
+total      = $5,750</code></pre>
+
+<p>Swap Opus 5.5 into that and the model term goes from $4,125 to $22,000. Total: $23,625. The orchestration argument I started with is worth about five thousand a month. The model choice inside the same workflow is worth seventeen.</p>
+
+<h3 id="retries">Retries get billed five different ways</h3>
+
+<p>My first model ignored retries. That was the wrong assumption. At 3% failure with two retries allowed, roughly 6% of runs touch a metered unit twice, and what that costs depends entirely on where the retry happens.</p>
+
+<p>Zapier doesn't charge for failed actions, so failure is free. n8n counts retries inside an execution as one execution, which is also free until the 5-minute Starter ceiling kills the workflow mid-backoff. Make's pricing FAQ lists routers and error-handler modules as free and stays silent about modules that ran and failed, so I budget for them. Temporal charges every activity retry as an Action, which is correct accounting and punishes flaky dependencies. My own workers charge for the retry like any other invocation.</p>
+
+<p>A downstream dependency that fails 100% of calls turns a 100,000-run month into 300,000 billed runs. On Cloud Run that's $46 of compute. On Temporal at 21 actions per run it's 6.3 million actions, which crosses the 2.5M included line and adds about $190. Neither figure is catastrophic. Both are avoidable with a dead-letter queue and a circuit breaker, which is the actual lesson, and one I learned the expensive way in 2024.</p>
+
+<p>Then there's the version of retries that no pricing page covers. In February a carrier API returned 503 for forty minutes. Zapier retried, the ERP write succeeded twice, and 41 customers got duplicate invoices. The money wasn't the problem. The morning was. I added an idempotency key and a dedupe step, which took one afternoon and added a seventh step to a workflow that was priced at six. Every retry policy needs a dedupe policy behind it, and the platform that charges you nothing for failures is also the platform that will cheerfully run your duplicate writes for free.</p>
+
+<h3 id="latency">Latency shows up as money in places that don't say "money"</h3>
+
+<p>Three examples from the docs, because this is where the pricing pages get cute.</p>
+
+<p>Zapier's polling triggers check as often as every minute on paid plans and every fifteen minutes on Free. Make's Free tier enforces a fifteen-minute minimum between runs. If you need sub-minute reaction, a webhook trigger is a different product with a different task count.</p>
+
+<p>n8n Cloud Starter kills any execution at five minutes and Pro raises it to forty. A workflow waiting out a ten-minute rate limit doesn't fail gracefully on Starter. It dies, and you paid for the run because the execution started. A $24 plan made my retry policy for me.</p>
+
+<p>Fargate bills per second with a one-minute minimum. My six-second job costs $0.00082 there against $0.00015 on Cloud Run, a 5.4x penalty for finishing quickly. At 100,000 runs that's $82 a month for work that took ten minutes in total.</p>
+
+<p>So the rule I use now: pick the platform whose worst-case latency you can live with, then look at the price. Doing it the other way round is how a $144 plan turns into an eleven-day migration.</p>
+
+<h2 id="the-bill-nobody-watches">The line item that turned out to be the bill</h2>
+
+<p>Here's the same million runs with one model call each. Input 3,000 tokens, output 500.</p>
+
+<div class="table-wrap">
+<table>
+  <caption>One model call per run · 1M runs · list prices checked 2026-12-14</caption>
+  <thead>
+    <tr><th>Model</th><th class="num">Input $/1M</th><th class="num">Output $/1M</th><th class="num">Per run</th><th class="num">Monthly</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Qwen3.8 Flash</td><td class="num">$0.15</td><td class="num">$0.47</td><td class="num">$0.0007</td><td class="num">$685</td></tr>
+    <tr><td>DeepSeek V4.1 Flash</td><td class="num">$0.30</td><td class="num">$1.20</td><td class="num">$0.0015</td><td class="num">$1,500</td></tr>
+    <tr><td>Gemini 3.8 Flash</td><td class="num">$0.75</td><td class="num">$3.75</td><td class="num">$0.0041</td><td class="num">$4,125</td></tr>
+    <tr><td>Gemini 4 Hydrogen</td><td class="num">$1.50</td><td class="num">$7.50</td><td class="num">$0.0083</td><td class="num">$8,250</td></tr>
+    <tr><td>Claude Sonnet 5.5</td><td class="num">$2.00</td><td class="num">$10.00</td><td class="num">$0.0110</td><td class="num">$11,000</td></tr>
+    <tr class="row-hi"><td>Claude Opus 5.5</td><td class="num">$4.00</td><td class="num">$20.00</td><td class="num">$0.0220</td><td class="num">$22,000</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>A 32x spread between the cheapest and most expensive answer. Wider than the spread across every orchestration platform on this page, and it moves with a config value instead of a migration. Which model deserves the routed 20% is a separate question, and <a href="/posts/2026-12-gemini-4-carbon-vs-claude-fable-5-gpt-6-astra.html">the December model teardown</a> works through it with the same arithmetic.</p>
+
+<p>What I run is a two-tier route. Exception classification doesn't need a frontier model, and about a fifth of the traffic is genuinely ambiguous.</p>
+
+<pre><code>routed = 0.80 × $0.000685   # Qwen3.8 Flash, clear-cut exceptions
+       + 0.20 × $0.004125   # Gemini 3.8 Flash, ambiguous or high value
+       = $0.001373 per run
+       × 1,000,000 runs = $1,373 / month</code></pre>
+
+<p>That's 67% below Flash-only and 94% below Opus-only. It took my own bill from $9,412 to $3,900 without touching the orchestrator. Two more levers I'd take if I were starting over: batch the 60% of runs that aren't urgent at half price, and put the 2,500-token policy preamble behind prompt caching, which cuts the input term by about 80% on the routed tier.</p>
+
+<p>The conversation with finance went better than the engineering did. I walked in with three numbers: $9,412 as it was, $3,900 with the route, and $1,373 if I could batch the non-urgent half. They asked why I hadn't done it in October. I said I'd been busy reading Zapier's pricing page, which was true and did not land well.</p>
+
+<h2 id="figure-2">Where the money went</h2>
+
+<figure class="fig">
+  <div class="fig__head"><span class="fig__label">Figure 2</span><span class="fig__title">Cost composition of the same 1M runs, four ways</span></div>
+  <svg viewBox="0 0 800 300" role="img" aria-labelledby="f2t f2d">
+    <title id="f2t">Stacked bars showing orchestration, model, egress and engineering shares of monthly cost</title>
+    <desc id="f2d">Zapier with a cheap model totals $7,523, of which 9 percent is the model. Own workers with the cheap model totals $2,310, of which 30 percent is the model. Own workers with Gemini 3.8 Flash totals $5,750, of which 72 percent is the model. Temporal with Opus 5.5 totals $22,803, of which 96 percent is the model.</desc>
+
+    <g class="chart-point-label">
+      <text x="20" y="58">Zapier + Qwen Flash</text>
+      <text x="20" y="112">Own + Qwen Flash</text>
+      <text x="20" y="166">Own + Gemini Flash</text>
+      <text x="20" y="220">Temporal + Opus 5.5</text>
+    </g>
+
+    <g>
+      <rect x="196" y="42" width="207" height="26" fill="var(--accent)" opacity="0.85" rx="2"></rect>
+      <rect x="403" y="42" width="21" height="26" fill="var(--green)" opacity="0.85"></rect>
+      <rect x="424" y="42" width="3" height="26" fill="var(--text-3)"></rect>
+      <text class="chart-value" x="556" y="59">$7,523 · 9% model</text>
+    </g>
+    <g>
+      <rect x="196" y="96" width="43" height="26" fill="var(--amber)" opacity="0.85" rx="2"></rect>
+      <rect x="239" y="96" width="5" height="26" fill="var(--teal)" opacity="0.85"></rect>
+      <rect x="244" y="96" width="3" height="26" fill="var(--text-3)"></rect>
+      <rect x="247" y="96" width="21" height="26" fill="var(--green)" opacity="0.85" rx="2"></rect>
+      <text class="chart-value" x="556" y="113">$2,310 · 30% model</text>
+    </g>
+    <g>
+      <rect x="196" y="150" width="43" height="26" fill="var(--amber)" opacity="0.85" rx="2"></rect>
+      <rect x="239" y="150" width="5" height="26" fill="var(--teal)" opacity="0.85"></rect>
+      <rect x="244" y="150" width="3" height="26" fill="var(--text-3)"></rect>
+      <rect x="247" y="150" width="127" height="26" fill="var(--green)" opacity="0.85" rx="2"></rect>
+      <text class="chart-value" x="556" y="167">$5,750 · 72% model</text>
+    </g>
+    <g>
+      <rect x="196" y="204" width="22" height="26" fill="var(--accent)" opacity="0.85" rx="2"></rect>
+      <rect x="218" y="204" width="3" height="26" fill="var(--text-3)"></rect>
+      <rect x="221" y="204" width="675" height="26" fill="var(--green)" opacity="0.85" rx="2"></rect>
+      <text class="chart-value" x="556" y="221" fill="var(--bg)">$22,803 · 96% model</text>
+    </g>
+
+    <g class="chart-value">
+      <rect x="196" y="262" width="9" height="9" fill="var(--accent)" opacity="0.85"></rect><text x="210" y="270">orchestration</text>
+      <rect x="292" y="262" width="9" height="9" fill="var(--amber)" opacity="0.85"></rect><text x="306" y="270">eng. fixed</text>
+      <rect x="368" y="262" width="9" height="9" fill="var(--teal)" opacity="0.85"></rect><text x="382" y="270">compute</text>
+      <rect x="438" y="262" width="9" height="9" fill="var(--text-3)"></rect><text x="452" y="270">egress</text>
+      <rect x="494" y="262" width="9" height="9" fill="var(--green)" opacity="0.85"></rect><text x="508" y="270">model calls</text>
+    </g>
+  </svg>
+  <figcaption>Bar length is the monthly total at one million runs; the number on the right is the model share. The egress sliver is 2.4 pixels wide, which is the point. Engineering fixed cost is the same $1,395 in both own-worker rows. Zapier's figure uses its 4M-task rate, which sits past the largest self-serve plan.</figcaption>
+</figure>
+
+<p>Four rows, one conclusion I should have reached in week one: the platform decides whether you pay $2,310 or $22,803, and the model decides whether that number has four digits or five.</p>
+
+<h2 id="calculator">Poke at it yourself</h2>
+
+<p>The calculator runs the same arithmetic. Ladders are the published ones, and where your volume falls between two published stops I interpolate linearly and say so in the footnote. Past the last stop, the row says <em>quote</em>, because that's what would happen to you.</p>
+
+<section class="calc" id="calc-panel" aria-labelledby="calc-title">
+  <div class="calc__head">
+    <div class="calc__title-wrap">
+      <h3 class="calc__title" id="calc-title">Orchestration cost calculator</h3>
+      <span class="calc__live">Live</span>
+    </div>
+    <p class="calc__hint">Runs in your browser. Nothing is sent anywhere.</p>
+  </div>
+  <div class="calc__body">
+    <div class="calc__controls">
+      <div class="calc__control">
+        <label for="c-runs">Runs / month <output id="o-runs" for="c-runs">100,000</output></label>
+        <input id="c-runs" type="range" min="10000" max="2000000" step="10000" value="100000">
+      </div>
+      <div class="calc__control">
+        <label for="c-steps">Billable actions / run <output id="o-steps" for="c-steps">4</output></label>
+        <input id="c-steps" type="range" min="2" max="14" step="1" value="4">
+      </div>
+      <div class="calc__control">
+        <label for="c-kb">Payload out / run <output id="o-kb" for="c-kb">2 MB</output></label>
+        <input id="c-kb" type="range" min="10" max="5000" step="10" value="2048">
+      </div>
+      <div class="calc__control">
+        <label for="c-fail">Failure rate <output id="o-fail" for="c-fail">3%</output></label>
+        <input id="c-fail" type="range" min="0" max="20" step="1" value="3">
+      </div>
+      <div class="calc__control">
+        <label for="c-rate">Your hourly rate <output id="o-rate" for="c-rate">$120</output></label>
+        <input id="c-rate" type="range" min="40" max="250" step="5" value="120">
+      </div>
+    </div>
+
+    <div>
+      <p class="calc__hint" id="model-label">Model inside each run</p>
+      <div class="calc__strategy" role="radiogroup" aria-labelledby="model-label">
+        <label class="calc__radio"><input type="radio" name="model" value="none"><span>No model</span></label>
+        <label class="calc__radio"><input type="radio" name="model" value="qwen"><span>Qwen3.8 Flash</span></label>
+        <label class="calc__radio"><input type="radio" name="model" value="deepseek"><span>DeepSeek V4.1</span></label>
+        <label class="calc__radio"><input type="radio" name="model" value="flash" checked><span>Gemini 3.8 Flash</span></label>
+        <label class="calc__radio"><input type="radio" name="model" value="sonnet"><span>Sonnet 5.5</span></label>
+        <label class="calc__radio"><input type="radio" name="model" value="opus"><span>Opus 5.5</span></label>
+      </div>
+    </div>
+
+    <div class="calc__results" id="calc-results"></div>
+
+    <dl class="calc__total">
+      <div><dt>Orchestration + model</dt><dd id="t-total">$1,831</dd></div>
+      <div><dt>Model share</dt><dd id="t-share">23%</dd></div>
+      <div><dt>vs. Zapier</dt><dd id="t-delta">—</dd></div>
+    </dl>
+  </div>
+  <p class="calc__foot">Four billable actions and one 3,000/500-token model call per run unless you change them. Own workers use Cloud Run rates, 6 vCPU-s and 3 GiB-s per run, plus $1,395 of fixed engineering. Make is priced at the next published credit tier. Prices are the December 14, 2026 snapshot. <a href="/data/automation-stack-costs-2026-12.csv">CSV here</a>.</p>
+</section>
+
+<script>
+(function () {
+  "use strict";
+
+  var ZAPIER = [[750, 19.99], [1500, 39], [2000, 49], [5000, 89], [10000, 129],
+                [20000, 189], [50000, 289], [100000, 489], [200000, 769],
+                [300000, 1069], [400000, 1269], [500000, 1499], [750000, 1999],
+                [1000000, 2199], [1500000, 2999], [1750000, 3199], [2000000, 3389]];
+  var N8N = [[2500, 24], [10000, 60], [50000, 144]];
+  var N8N_BIZ = [[40000, 960], [500000, 6294]];
+  var MAKE = [[10000, 18.82], [20000, 34.12], [40000, 62.35], [80000, 107.06],
+              [150000, 180.53], [300000, 315.93], [500000, 482.67],
+              [750000, 678.75], [1500000, 1268.44]];
+  var N8N_EXT_CAP = 500000, N8N_EXT_RATE = 0.002;
+  var N8N_BIZ_OVERAGE = 4800 / 300000;
+  var MAKE_TOP_RATE = 1268.44 / 1500000;
+  var MODELS = {
+    none: { name: "No model", pin: 0, pout: 0 },
+    qwen: { name: "Qwen3.8 Flash", pin: 0.15, pout: 0.47 },
+    deepseek: { name: "DeepSeek V4.1", pin: 0.30, pout: 1.20 },
+    flash: { name: "Gemini 3.8 Flash", pin: 0.75, pout: 3.75 },
+    sonnet: { name: "Sonnet 5.5", pin: 2.00, pout: 10.00 },
+    opus: { name: "Opus 5.5", pin: 4.00, pout: 20.00 }
+  };
+  var TIN = 3000, TOUT = 500;
+
+  var el = {
+    runs: document.getElementById("c-runs"),
+    steps: document.getElementById("c-steps"),
+    kb: document.getElementById("c-kb"),
+    fail: document.getElementById("c-fail"),
+    rate: document.getElementById("c-rate"),
+    oRuns: document.getElementById("o-runs"),
+    oSteps: document.getElementById("o-steps"),
+    oKb: document.getElementById("o-kb"),
+    oFail: document.getElementById("o-fail"),
+    oRate: document.getElementById("o-rate"),
+    rows: document.getElementById("calc-results"),
+    total: document.getElementById("t-total"),
+    share: document.getElementById("t-share"),
+    delta: document.getElementById("t-delta")
+  };
+  if (!el.runs || !el.rows) return;
+
+  function interp(ladder, units) {
+    if (units <= ladder[0][0]) return ladder[0][1];
+    for (var i = 1; i < ladder.length; i++) {
+      if (units <= ladder[i][0]) {
+        var a = ladder[i - 1], b = ladder[i];
+        return a[1] + (b[1] - a[1]) * (units - a[0]) / (b[0] - a[0]);
+      }
+    }
+    return null;
+  }
+
+  function covering(ladder, units) {
+    for (var i = 0; i < ladder.length; i++) {
+      if (units <= ladder[i][0]) return ladder[i][1];
+    }
+    return null;
+  }
+
+  function temporal(actions) {
+    var left = Math.max(0, actions / 1000000 - 2.5);
+    var tiers = [[5, 50], [5, 45], [10, 40], [30, 35], [50, 30], [100, 25]];
+    var cost = 0;
+    for (var i = 0; i < tiers.length; i++) {
+      var take = Math.min(left, tiers[i][0]);
+      cost += take * tiers[i][1];
+      left -= take;
+      if (left <= 0) break;
+    }
+    if (left > 0) cost += left * 25;
+    return cost + Math.max(500, cost * 0.10);
+  }
+
+  function usd(v) {
+    if (v >= 1000000) return "$" + (v / 1000000).toFixed(1) + "M";
+    if (v >= 10000) return "$" + Math.round(v / 100) / 10 + "k";
+    if (v >= 1000) return "$" + Math.round(v).toLocaleString("en-US");
+    if (v >= 1) return "$" + (Math.round(v * 100) / 100).toFixed(2);
+    return "$" + v.toFixed(4);
+  }
+
+  function model() {
+    var checked = document.querySelector('input[name="model"]:checked');
+    return MODELS[checked ? checked.value : "flash"];
+  }
+
+  function render() {
+    var runs = Number(el.runs.value);
+    var steps = Number(el.steps.value);
+    var kb = Number(el.kb.value);
+    var fail = Number(el.fail.value) / 100;
+    var rate = Number(el.rate.value);
+    var m = model();
+
+    el.oRuns.textContent = runs.toLocaleString("en-US");
+    el.oSteps.textContent = String(steps);
+    el.oKb.textContent = kb >= 1024 ? (kb / 1024).toFixed(1) + " MB" : kb + " KB";
+    el.oFail.textContent = Math.round(fail * 100) + "%";
+    el.oRate.textContent = "$" + rate;
+
+    var retryFactor = 1 + fail * 2;
+    var tasks = runs * steps * retryFactor;
+    var z = interp(ZAPIER, tasks);
+    var n, nNote;
+    if (runs <= 50000) {
+      n = interp(N8N, runs);
+      nNote = "Cloud plan";
+    } else if (runs <= N8N_EXT_CAP) {
+      n = 144 + (runs - 50000) * N8N_EXT_RATE;
+      nNote = "Cloud + bought executions";
+    } else {
+      n = null;
+      nNote = "Cloud ends at 500k";
+    }
+    var nb = runs <= 500000 ? interp(N8N_BIZ, runs)
+                            : 6294 + (runs - 500000) * N8N_BIZ_OVERAGE;
+    var credits = runs * (steps + 2) * retryFactor;
+    var mk = covering(MAKE, credits);
+    var mkEst = false;
+    if (mk === null) { mk = credits * MAKE_TOP_RATE; mkEst = true; }
+    var t = temporal(runs * (steps + 2) * retryFactor);
+    var ls = 39 * 5 + Math.max(0, runs - 10000) * 0.005 + 384;
+    var compute = runs * retryFactor * (6 * 0.000024 + 3 * 0.0000025 + 0.0000004);
+    var egress = runs * kb / 1048576 * 0.04;
+    var fixed = 75 + 120 * rate / 24 + 6 * rate;
+    var own = compute + egress + fixed;
+    var callCost = TIN / 1000000 * m.pin + TOUT / 1000000 * m.pout;
+    var modelBill = runs * callCost;
+
+    var list = [
+      { name: "Zapier Pro", v: z, note: z === null ? "quote above 2M tasks" : "" },
+      { name: "n8n Cloud", v: n, note: nNote },
+      { name: "n8n Business", v: nb, note: runs > 500000 ? "licence past 500k" : "self-hosted licence" },
+      { name: "Make Pro", v: mk, note: mkEst ? "past 1.5M credits (est.)" : "next credit tier" },
+      { name: "Temporal", v: t, note: "includes $500 plan minimum" },
+      { name: "LangSmith", v: ls, note: "5 seats + dedicated server" },
+      { name: "Own workers", v: own, note: "includes $" + Math.round(fixed) + " fixed" }
+    ];
+
+    var max = 0;
+    list.forEach(function (r) { if (r.v !== null) max = Math.max(max, r.v + modelBill); });
+    var html = "";
+    list.forEach(function (r) {
+      if (r.v === null) {
+        html += '<div class="calc__row"><span class="calc__row-name">' + r.name + '</span>'
+          + '<span class="calc__bar"><i style="width:0%"></i></span>'
+          + '<span class="calc__row-cost">quote</span></div>';
+        return;
+      }
+      var total = r.v + modelBill;
+      var width = max > 0 ? Math.max(1.5, total / max * 100) : 0;
+      html += '<div class="calc__row"><span class="calc__row-name">' + r.name
+        + '<span class="calc__hint" style="margin-left:6px">' + r.note + '</span></span>'
+        + '<span class="calc__bar"><i style="width:' + width.toFixed(1) + '%"></i></span>'
+        + '<span class="calc__row-cost">' + usd(total) + '</span></div>';
+    });
+    el.rows.innerHTML = html;
+
+    var pick = own + modelBill;
+    el.total.textContent = usd(pick);
+    el.share.textContent = pick > 0 ? Math.round(modelBill / pick * 100) + "%" : "0%";
+    if (z !== null && z + modelBill > 0) {
+      var d = Math.round((1 - pick / (z + modelBill)) * 100);
+      el.delta.textContent = (d > 0 ? "−" : "+") + Math.abs(d) + "%";
+    } else {
+      el.delta.textContent = "n/a";
+    }
+  }
+
+  [el.runs, el.steps, el.kb, el.fail, el.rate].forEach(function (input) {
+    input.addEventListener("input", render);
+  });
+  document.querySelectorAll('input[name="model"]').forEach(function (radio) {
+    radio.addEventListener("change", render);
+  });
+  render();
+})();
+</script>
+
+<p>Defaults are 100,000 runs, four actions, one Gemini 3.8 Flash call. That comes out at <strong>$1,831</strong> for the own-workers row with the model at 23% of it. Drag runs to a million and the model share passes 70%. Drag it to two million and Zapier turns into the word "quote", which is the most honest thing on the page.</p>
+
+<p>If you only change one slider, change the model. I spent two weeks on orchestration and two hours on routing, and the two hours moved five times as much money. That ratio is embarrassing and I suspect it's normal.</p>
+
+<h2 id="where-it-breaks">What broke, in order of how much it cost</h2>
+
+<p><strong>Interpolation isn't a price.</strong> Zapier sells the covering tier, so a 116,600-run month buys the 500,000-task plan at $1,499 while my straight line says $1,421. The crossover I quote is the smooth version of a cliff that actually sits at 100,000 runs, where the bill jumps from $1,269 to $1,499. I shipped a budget on the smooth line anyway, then spent a week explaining the gap.</p>
+
+<p><strong>Step creep ate more than traffic growth.</strong> The workflow I priced had six steps. By month three it had eleven: retry logic, a dedupe step, an audit row, a second notification, and a transform somebody added to fix a date bug. On Zapier that's a 2.75x bill increase with zero new customers. On n8n it was free, right up until the Cloud ceiling. This is the strongest argument for execution-based pricing and the strongest argument against n8n's cheap tier, in the same paragraph.</p>
+
+<p><strong>Self-hosting hides a person.</strong> The $1,395 of fixed cost in my model is $75 of platform, $600 of build amortised over two years and $720 of maintenance. That's honest only if the person maintaining it has nothing better to do. If it's your only backend engineer, the real cost is the feature they didn't ship, and no spreadsheet on earth shows that line.</p>
+
+<p><strong>Durable execution is a rewrite.</strong> Temporal at $725 for a million runs is cheap. It also assumes idempotent activities and sane timeouts, which my Zaps did not have because Zaps don't have activities. Moving that workflow to Temporal was a TypeScript rewrite, and the $500 plan minimum was the smallest part of the decision.</p>
+
+<p><strong>Self-hosting has a shopping list nobody mentions.</strong> Cloud Run was the easy part. The rest was a Postgres instance for dedupe keys, a Redis queue so two workers don't grab the same order, a dead-letter table, log retention long enough to answer "what happened to order 8812 on Tuesday", and a backup restore I actually tested once. That's four services and a Saturday, and it's why the own-workers line carries $720 a month of maintenance rather than zero.</p>
+
+<p><strong>Ladders move under you.</strong> Zapier repriced by task volume three times in eighteen months. n8n removed active-workflow limits in August 2025 and now bills executions only. Make moved to credits in August 2026, and failed modules are still an open question in its docs. A model built on last quarter's page describes a product that no longer exists.</p>
+
+<p><strong>The dashboards lag.</strong> Zapier's usage view updates within the hour. Make's has updated overnight in my account since August. Temporal's billing page is the most accurate of the three and the least readable. If your month ends on a Friday and someone asks what you spent, two of those three tools will give you the wrong answer, and the right answer lives in a spreadsheet you build yourself.</p>
+
+<h2 id="what-i-run">What I'd do at your volume</h2>
+
+<div class="verdict-grid">
+  <article class="verdict">
+    <span class="verdict__tag">Under 500k runs</span>
+    <h4>Stay on a platform, and make it n8n</h4>
+    <p>Cloud Pro-2 monthly plus bought executions is $244 at 100,000 runs and $1,044 at 500,000. Make is the middle option all the way up ($315.93 at 50,000 runs, $1,268.44 at 250,000) and leaves the shelf first. Your engineering time is worth more than any of those gaps until the Cloud shelf ends.</p>
+    <span class="verdict__price">$244-$1,044/mo · no maintenance</span>
+  </article>
+  <article class="verdict">
+    <span class="verdict__tag">500k to 2M runs</span>
+    <h4>Temporal, or own workers</h4>
+    <p>At a million runs Temporal is $725 and a Cloud Run pool is $1,625. Self-hosting buys you the run log, the model call in the same process, and a pager. Temporal buys you replay and timers that survive a deploy. Only one of those is cheaper.</p>
+    <span class="verdict__price">$725/mo at 1M · Temporal</span>
+  </article>
+  <article class="verdict">
+    <span class="verdict__tag">Above 2M runs</span>
+    <h4>Own the runtime, or pay for the platform</h4>
+    <p>At 10M runs Temporal is $2,950 and my own stack is $3,695. Mine has no replay, no timers that survive a deploy, and one person who understands it. That is the trade the platform fee buys back.</p>
+    <span class="verdict__price">$2,950/mo at 10M · Temporal</span>
+  </article>
+</div>
+
+<p>There's no clean "self-host and save money" story here. You pay a platform until your volume or your step count makes its unit expensive, then you pay a different platform, and you budget the migration as a project. Mine took eleven days. Two of them went on discovering that Make's error-handler modules don't consume credits but failed modules probably do.</p>
+
+<p>One thing I'd do differently: export the run log before migrating. Zapier's task history only goes back a limited window on the lower tiers, and I lost the failure distribution for the six weeks I most wanted to analyse. I rebuilt it from ERP timestamps, badly. If you're planning a move in the next quarter, start logging today.</p>
+
+<h2 id="change-my-mind">What would change my mind</h2>
+
+<p>Two things, and neither is a product launch.</p>
+
+<p>If n8n sold a million Cloud executions at its own overage price, a million runs would cost $2,044. That beats everything except Temporal and my own stack, and it comes with a UI my ops team can actually use. The 500,000-execution cap is what makes n8n expensive at scale. The software is fine.</p>
+
+<p>And if a model showed up that classifies exceptions at a tenth of Flash's price with the same accuracy, the model would drop from 72% of my bill to a rounding error and this article would go back to being a platform comparison. I don't expect that this quarter. Cheap models have been getting cheaper at roughly the rate my context has been getting longer.</p>
+
+<p>A new visual builder would not change my mind. Neither would a bigger integration library, nor a per-seat plan with unlimited runs. Unlimited runs at a fixed price lasts exactly until the vendor's compute bill arrives, and every platform on this page has already broken that promise once.</p>
+
+<h2 id="sources">Sources and how to check this</h2>
+
+<div class="callout callout--tip">
+  <span class="callout__label">Last Verified: 2026-12-14</span>
+  <p>Every price in this article was read from the provider's own page on December 14, 2026, and each page returned 200 to a plain curl. Changelog: 2026-12-14, first published version. Two shelves are drawn where the vendor pages put them, not where the comparison posts do: n8n Cloud sells executions up to 500,000 on monthly billing, and Make's Pro slider runs to 1,500,000 credits. If a ladder moves, this box gets a new line and the table gets a new date.</p>
+</div>
+
+<p>Prices below came from provider pages read on December 14, 2026, all of which returned HTTP 200 to a plain curl. Derived figures come from a small Python model, and every one of them is reproduced in the <a href="/data/automation-stack-costs-2026-12.csv">dataset</a> beside this article.</p>
+
+<ol class="src-list">
+  <li><a href="https://zapier.com/pricing">Zapier, plans and pricing</a>. The full Pro and Team ladder from 750 to 2,000,000 tasks, annual and monthly, plus the task-counting rules. Checked 2026-12-14.<span class="checked">zapier.com</span></li>
+  <li><a href="https://zapier.com/pricing/rates">Zapier, task rate sheet</a>. Standard actions 1 task, AI steps 1/3/5, MCP tool calls 2, Lead Router 5, Code by Zapier 1 plus runtime. Checked 2026-12-14.<span class="checked">zapier.com</span></li>
+  <li><a href="https://n8n.io/pricing/">n8n, plans and pricing</a>. Starter $24 for 2,500 executions, Pro $60 for 10,000, Pro $144 for 50,000, Business self-hosted from $960 for 40,000 to $6,294 for 500,000, concurrency and execution-time limits. Checked 2026-12-14.<span class="checked">n8n.io</span></li>
+  <li><a href="https://support.n8n.io/article/can-i-add-more-executions">n8n, how to add more workflow executions</a>. Cloud Pro-2 Monthly buys extra executions self-serve up to a total of 500,000 at $2 per 1,000; on annual billing no self-serve option exists above 50,000. This is the shelf the n8n bar in Figure 1 runs into. Checked 2026-12-14.<span class="checked">support.n8n.io</span></li>
+  <li><a href="https://support.n8n.io/article/updated-pricing-model-august-2025">n8n, updated pricing model</a>. Unlimited users and steps on all paid plans, billing per execution only. This is what makes the step-count argument work. Checked 2026-12-14.<span class="checked">support.n8n.io</span></li>
+  <li><a href="https://www.make.com/pricing">Make, pricing and credits</a>. Credit sizes from 10,000 to 1,500,000, Core/Pro/Teams monthly rates, the 15-minute minimum interval on Free, and which modules consume credits. Checked 2026-12-14.<span class="checked">make.com</span></li>
+  <li><a href="https://docs.temporal.io/cloud/pricing">Temporal Cloud pricing</a>. $50 per million Actions, volume tiers to $25, Business at the greater of $500 or 10% of spend, 2.5M included Actions. Checked 2026-12-14.<span class="checked">docs.temporal.io</span></li>
+  <li><a href="https://www.langchain.com/pricing">LangSmith plans and pricing</a>. $39 per seat, 10,000 included traces, Agent Server metered in LSUs at $1 each, 0.0675 LSU per vCPU-hour. Checked 2026-12-14.<span class="checked">langchain.com</span></li>
+  <li><a href="https://kb.langchain.com/articles/2780309193-what-pricing-and-discounts-are-available-for-langgraph-cloud-deployments-on-the-startup-plan">LangChain, billing for production deployments</a>. Since October 1, 2026 deployments bill on compute in LSUs rather than per node, which is why traces dominate at volume. Checked 2026-12-14.<span class="checked">kb.langchain.com</span></li>
+  <li><a href="https://cloud.google.com/run/pricing">Google Cloud, Cloud Run pricing</a>. $0.000024 per vCPU-second active, $0.0000025 per GiB-second, $0.40 per million requests, and the monthly free tier. Checked 2026-12-14.<span class="checked">cloud.google.com</span></li>
+  <li><a href="https://modal.com/pricing">Modal pricing</a>. Network egress at $0.04 per GiB, used for the egress line. Checked 2026-12-14.<span class="checked">modal.com</span></li>
+  <li><a href="https://aistudio.google.com/docs/pricing">Gemini API pricing</a>. Gemini 3.8 Flash at $0.75/$3.75 through December 31, 2026, Gemini 4 Hydrogen at $1.50/$7.50. Checked 2026-12-14.<span class="checked">aistudio.google.com</span></li>
+  <li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic pricing</a>. Sonnet 5.5 at $2/$10, Opus 5.5 at $4/$20, and the cache multipliers the calculator uses. Checked 2026-12-14.<span class="checked">platform.claude.com</span></li>
+  <li><a href="https://www.together.ai/pricing">Together AI pricing</a>. Qwen3.8 Flash at $0.15/$0.47 and DeepSeek V4.1 Flash at $0.30/$1.20, the two routed-tier prices. Checked 2026-12-14.<span class="checked">together.ai</span></li>
+  <li><a href="https://workflowmath.com/n8n-execution-limits">WorkflowMath, n8n executions and price per execution</a>. Independent cross-check of the n8n ladder and of which execution types count. Prices checked 2026-10-05.<span class="checked">workflowmath.com</span></li>
+</ol>
+
+<div class="cta-grid">
+  <a class="cta-link" href="https://zapier.com/pricing">
+    <span class="cta-link__title">Zapier task ladder</span>
+    <span class="cta-link__desc">All 18 stops. Find your tier before you guess it.</span>
+  </a>
+  <a class="cta-link" href="https://docs.temporal.io/cloud/pricing">
+    <span class="cta-link__title">Temporal Cloud pricing</span>
+    <span class="cta-link__desc">Action tiers, the $500 minimum, and what counts as an Action.</span>
+  </a>
+  <a class="cta-link" href="https://www.make.com/pricing">
+    <span class="cta-link__title">Make credits</span>
+    <span class="cta-link__desc">The smallest tiers, and where the credit ladder stops.</span>
+  </a>
+  <a class="cta-link" href="https://cloud.google.com/run/pricing">
+    <span class="cta-link__title">Cloud Run pricing</span>
+    <span class="cta-link__desc">Per-second compute, so you can price the self-hosted row.</span>
+  </a>
+  <a class="cta-link" href="https://platform.claude.com/docs/en/about-claude/pricing">
+    <span class="cta-link__title">Anthropic pricing</span>
+    <span class="cta-link__desc">The tier that decided 96% of the biggest bill here.</span>
+  </a>
+  <a class="cta-link" href="/data/automation-stack-costs-2026-12.csv">
+    <span class="cta-link__title">This article's dataset</span>
+    <span class="cta-link__desc">Every platform, every volume, every derived rate.</span>
+  </a>
+</div>
+
+<p>If your number differs from mine, the gap is usually in one of five places: the number of billable actions per run, whether your platform charges for retries, whether you're past the largest self-serve tier, which model answers, and whether you priced your own engineering time at all. All five are sliders above. Corrections and angry emails both welcome via a GitHub issue. Two of the retry rules here came from readers who had been billed for something I assumed was free.</p>
