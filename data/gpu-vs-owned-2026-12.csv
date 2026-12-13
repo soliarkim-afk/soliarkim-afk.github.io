@@ -1,0 +1,14 @@
+# StackSignal - rented versus owned GPU, checked 2026-12-14
+# Owned rows use one GPU, 36-month depreciation, engineering at 75 USD/hour unless the note says otherwise.
+gpu_class,option,usd_per_gpu_hour,month_400h_usd,month_730h_usd,breakeven_hours_vs_owned,source,note
+H100 SXM 80GB,own,4.2172,1686.89,1726.49,0,,capex 32000 over 36 months + rack 150 + 8h engineering
+H100 SXM 80GB,RunPod H100 SXM,4.39,1756.00,3204.70,384,,rented per GPU-hour
+H100 SXM 80GB,Lambda H100 SXM,4.69,1876.00,3423.70,359,,rented per GPU-hour
+H100 SXM 80GB,RunPod H100 cluster,5.27,2108.00,3847.10,318,,rented per GPU-hour
+H100 PCIe 80GB,own,3.6377,1455.07,1486.75,0,,capex 24000 over 36 months + rack 150 + 8h engineering
+H100 PCIe 80GB,RunPod H100 PCIe,2.89,1156.00,2109.70,507,,rented per GPU-hour
+H100 PCIe 80GB,Lambda H100 PCIe,3.79,1516.00,2766.70,384,,rented per GPU-hour
+RTX 5090 32GB,own,2.2803,912.11,941.81,0,,capex 8500 over 36 months + rack 40 + 8h engineering
+RTX 5090 32GB,RunPod RTX 5090,1.39,556.00,1014.70,674,,rented per GPU-hour
+RTX 5090 32GB,RunPod 5090 serverless,1.89,756.00,1379.70,487,,rented per GPU-hour
+H100 SXM 80GB,OverGPU H100 SXM flat month,3.00,2190.00,2190.00,569,https://overgpu.com/gpus/nvidia-h100,2190 USD a month flat any usage

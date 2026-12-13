@@ -142,16 +142,17 @@ TOOLS = [
     {
         "file": "tools/index.html",
         "url": "/tools/",
-        "title": "Free Tools: AI and Automation Cost Calculators",
+        "title": "Free Tools: AI, Agent and GPU Cost Calculators",
         "description": (
-            "Two client-side calculators built from provider list prices: what an AI request "
-            "really costs with caching, and what an automation stack costs against the work "
-            "it replaces."
+            "Four client-side calculators built from provider list prices: what an AI request "
+            "really costs with caching, what an automation stack costs against the work it "
+            "replaces, what a coding-agent pull request costs per plan, and when owning a GPU "
+            "beats renting one."
         ),
         "fragment": "content/tools/index.html",
         "date": "2026-12-14",
         "schema": "CollectionPage",
-        "byline_note": "Both tools run in your browser",
+        "byline_note": "Four calculators, all in your browser",
         "priority": "0.8",
     },
     {
@@ -180,6 +181,35 @@ TOOLS = [
         "date": "2026-12-14",
         "schema": "WebApplication",
         "byline_note": "Ladders from the December 14 teardown",
+        "priority": "0.7",
+    },
+    {
+        "file": "tools/coding-agent-pr-cost.html",
+        "url": "/tools/coding-agent-pr-cost.html",
+        "title": "Coding Agent Cost per Pull Request Calculator",
+        "description": (
+            "Price an agentic pull request three ways: a Claude Code or Copilot seat, a metered "
+            "E2B or Actions sandbox, or the API called directly, with tokens, retries and cache "
+            "hits at your PR volume."
+        ),
+        "fragment": "content/tools/coding-agent-pr-cost.html",
+        "date": "2026-12-14",
+        "schema": "WebApplication",
+        "byline_note": "Plans and rates checked 2026-12-14",
+        "priority": "0.7",
+    },
+    {
+        "file": "tools/gpu-breakeven-calculator.html",
+        "url": "/tools/gpu-breakeven-calculator.html",
+        "title": "GPU Rental vs Owned Hardware Breakeven Calculator",
+        "description": (
+            "Compare RunPod and Lambda H100 or RTX hours against the build cost, power, rack "
+            "and engineering hours of owning the card, and see the breakeven utilization."
+        ),
+        "fragment": "content/tools/gpu-breakeven-calculator.html",
+        "date": "2026-12-14",
+        "schema": "WebApplication",
+        "byline_note": "Rental rates checked 2026-12-14",
         "priority": "0.7",
     },
 ]

@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU Rental vs Owned Hardware Breakeven Calculator | StackSignal</title>
+<meta name="description" content="Compare RunPod and Lambda H100 or RTX hours against the build cost, power, rack and engineering hours of owning the card, and see the breakeven utilization.">
+<meta name="author" content="StackSignal Research">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index, follow, max-snippet:-1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://soliarkim-afk.github.io/tools/gpu-breakeven-calculator.html">
+<link rel="alternate" type="application/rss+xml" title="StackSignal RSS" href="https://soliarkim-afk.github.io/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StackSignal">
+<meta property="og:title" content="GPU Rental vs Owned Hardware Breakeven Calculator | StackSignal">
+<meta property="og:description" content="Compare RunPod and Lambda H100 or RTX hours against the build cost, power, rack and engineering hours of owning the card, and see the breakeven utilization.">
+<meta property="og:url" content="https://soliarkim-afk.github.io/tools/gpu-breakeven-calculator.html">
+<meta property="og:image" content="https://soliarkim-afk.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="StackSignal — Independent AI, SaaS & Automation Benchmarks">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GPU Rental vs Owned Hardware Breakeven Calculator | StackSignal">
+<meta name="twitter:description" content="Compare RunPod and Lambda H100 or RTX hours against the build cost, power, rack and engineering hours of owning the card, and see the breakeven utilization.">
+<meta name="twitter:image" content="https://soliarkim-afk.github.io/assets/img/og-default.png">
+<meta name="twitter:image:alt" content="StackSignal — Independent AI, SaaS & Automation Benchmarks">
+<link rel="icon" href="https://soliarkim-afk.github.io/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://soliarkim-afk.github.io/assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://soliarkim-afk.github.io/assets/style.css?v=20261214c">
+<!-- No ad or analytics scripts load here: SITE['adsense_client'] and SITE['ga_id'] are empty. -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://soliarkim-afk.github.io/tools/gpu-breakeven-calculator.html", "name": "GPU Rental vs Owned Hardware Breakeven Calculator", "description": "Compare RunPod and Lambda H100 or RTX hours against the build cost, power, rack and engineering hours of owning the card, and see the breakeven utilization.", "url": "https://soliarkim-afk.github.io/tools/gpu-breakeven-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any browser", "browserRequirements": "Requires JavaScript; no account and no server call", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "dateModified": "2026-12-14", "isPartOf": {"@type": "WebSite", "name": "StackSignal", "url": "https://soliarkim-afk.github.io/"}, "publisher": {"@type": "Organization", "name": "StackSignal", "url": "https://soliarkim-afk.github.io/", "logo": "https://soliarkim-afk.github.io/assets/img/og-default.png", "description": "Hands-on benchmarks of AI models, SaaS stacks and automation workflows, with transparent cost math, reproducible setups and zero fluff.", "foundingDate": "2026", "sameAs": ["https://github.com/soliarkim-afk/soliarkim-afk.github.io"], "contactPoint": {"@type": "ContactPoint", "contactType": "editorial", "url": "https://soliarkim-afk.github.io/contact.html", "availableLanguage": ["English"]}}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="https://soliarkim-afk.github.io/" aria-label="StackSignal home">
+      <span class="brand__mark" aria-hidden="true">S</span>
+      <span class="brand__text">
+        <span class="brand__name">StackSignal</span>
+        <span class="brand__tag">AI · SaaS · Automation benchmarks</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="https://soliarkim-afk.github.io/">Home</a>
+      <a href="https://soliarkim-afk.github.io/#ai-models">AI Models</a>
+      <a href="https://soliarkim-afk.github.io/#automation">Automation</a>
+      <a href="https://soliarkim-afk.github.io/#saas-tools">SaaS &amp; Tools</a>
+      <a href="https://soliarkim-afk.github.io/tools/">Tools</a>
+      <a href="https://soliarkim-afk.github.io/about.html">About</a>
+      <a href="https://soliarkim-afk.github.io/contact.html">Contact</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" class="icon-btn" data-search-jump="https://soliarkim-afk.github.io/#search" aria-label="Search posts">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <article class="article article--tool">
+    <div class="wrap">
+      <div class="article__main">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="https://soliarkim-afk.github.io/">Home</a><span class="sep">/</span><a href="https://soliarkim-afk.github.io/tools/">Tools</a><span class="sep">/</span><span aria-current="page">GPU Rental vs Owned Hardware Breakeven Calculator</span>
+        </nav>
+        <header class="article__header">
+          <h1>GPU Rental vs Owned Hardware Breakeven Calculator</h1>
+          <p class="article__deck">Compare RunPod and Lambda H100 or RTX hours against the build cost, power, rack and engineering hours of owning the card, and see the breakeven utilization.</p>
+          <div class="byline">
+            <span class="byline__avatar" aria-hidden="true">S</span>
+            <span class="byline__text">
+              <span class="byline__name">StackSignal Research</span>
+              <span class="byline__meta"><span>Prices checked <time datetime="2026-12-14">December 14, 2026</time></span><span>·</span><span>Rental rates checked 2026-12-14</span></span>
+            </span>
+          </div>
+        </header>
+        <div class="article__body">
+<p class="lead">An H100 SXM card costs $21,900 used and rents for $4.39 an hour. Divide the first number by the second and you get 4,989 hours, about seven months of running the card flat out. That is also the wrong number, because it compares a purchase against hours you would never rent in one go and it ignores the engineer, the rack and the power bill that arrive with the card. The question is how many hours a month you would rent before owning is cheaper.</p>
+
+<p>Two things break the naive division. The rented GPU needs no engineer, no rack and no electricity bill from you, and the owned GPU keeps costing money at 3 a.m. while you sleep. Price both properly and the comparison stops being about hardware and becomes about utilization, which is a number you can measure and almost never do.</p>
+
+<p>I have run this the wrong way round twice: once bought a card for a workload that ran 120 hours a month, once rented for a workload that ran 600. Both invoices are in the sections below as worked examples, because a breakeven calculator that does not show the losing case is a sales tool.</p>
+
+<section class="calc" id="gpu-calc" aria-labelledby="gpu-calc-title">
+  <div class="calc__head">
+    <div class="calc__title-wrap">
+      <h2 class="calc__title" id="gpu-calc-title">Own versus rent, per GPU</h2>
+      <span class="calc__live">Live</span>
+    </div>
+    <p class="calc__hint">Rates checked 2026-12-14</p>
+  </div>
+
+  <div class="calc__body">
+    <div class="field-grid">
+      <div class="field field--wide">
+        <label for="g-class-sxm">Card you would buy</label>
+        <div class="calc__strategy" role="radiogroup" aria-label="Card you would buy">
+          <label class="calc__radio"><input type="radio" name="g-class" id="g-class-sxm" value="h100sxm" checked><span>H100 SXM 80 GB</span></label>
+          <label class="calc__radio"><input type="radio" name="g-class" value="h100pcie"><span>H100 PCIe 80 GB</span></label>
+          <label class="calc__radio"><input type="radio" name="g-class" value="rtx5090"><span>RTX 5090 32 GB</span></label>
+        </div>
+        <span class="field__hint">Sets the build price, power draw and the rental rows to compare.</span>
+      </div>
+      <div class="field">
+        <label for="g-gpus">GPUs</label>
+        <input id="g-gpus" type="number" min="1" max="64" step="1" value="1" inputmode="numeric">
+        <span class="field__hint">Cards in the build. Rentals are priced per GPU.</span>
+      </div>
+      <div class="field">
+        <label for="g-hours">Hours per month per GPU</label>
+        <input id="g-hours" type="number" min="0" max="744" step="10" value="400" inputmode="numeric">
+        <span class="field__hint">Honest busy hours, not uptime. 744 is every hour of December.</span>
+      </div>
+      <div class="field">
+        <label for="g-capex">Build cost per GPU</label>
+        <input id="g-capex" type="number" min="0" max="1000000" step="500" value="32000" inputmode="numeric">
+        <span class="field__hint">Card plus its share of chassis, CPU, RAM and storage.</span>
+      </div>
+      <div class="field">
+        <label for="g-kw">Draw per GPU</label>
+        <input id="g-kw" type="number" min="0" max="10" step="0.05" value="1" inputmode="decimal">
+        <span class="field__hint">kW at the wall, whole system. An H100 card is 700 W; a server is more.</span>
+      </div>
+      <div class="field">
+        <label for="g-elec">Electricity</label>
+        <input id="g-elec" type="number" min="0" max="2" step="0.01" value="0.12" inputmode="decimal">
+        <span class="field__hint">$ per kWh. Data-centre contracts run $0.06 to $0.25.</span>
+      </div>
+      <div class="field">
+        <label for="g-rack">Rack and network</label>
+        <input id="g-rack" type="number" min="0" max="20000" step="10" value="150" inputmode="numeric">
+        <span class="field__hint">$ per month per GPU. Colocation, cross-connect, a public address.</span>
+      </div>
+      <div class="field">
+        <label for="g-months">Depreciation</label>
+        <input id="g-months" type="number" min="1" max="120" step="6" value="36" inputmode="numeric">
+        <span class="field__hint">Months to write the build off. Resale value shortens it.</span>
+      </div>
+      <div class="field">
+        <label for="g-opsh">Engineering hours</label>
+        <input id="g-opsh" type="number" min="0" max="400" step="1" value="8" inputmode="numeric">
+        <span class="field__hint">Per month, all GPUs: drivers, queues, a node that will not come back.</span>
+      </div>
+      <div class="field">
+        <label for="g-rate">Loaded hourly rate</label>
+        <input id="g-rate" type="number" min="0" max="500" step="5" value="75" inputmode="numeric">
+        <span class="field__hint">$ per engineering hour. Set it to 0 for the hardware-only view.</span>
+      </div>
+    </div>
+
+    <div class="tool-table-wrap">
+      <table>
+        <caption class="sr-only">Monthly cost of owning against renting the same card</caption>
+        <thead>
+          <tr>
+            <th scope="col">Option</th>
+            <th scope="col" class="num">$ / GPU-hr</th>
+            <th scope="col" class="num">Your month</th>
+            <th scope="col" class="num">Break-even</th>
+            <th scope="col" class="num">vs owned</th>
+          </tr>
+        </thead>
+        <tbody id="gpu-rows">
+          <tr><td colspan="5">Turn on JavaScript to see the comparison.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <p class="calc__hint" id="gpu-split-title">Where the owned cost goes</p>
+      <div class="calc__split" id="gpu-split"></div>
+    </div>
+
+    <dl class="calc__total">
+      <div><dt>Cheaper at your hours</dt><dd id="t-best">Owned</dd></div>
+      <div><dt>Owned, all in</dt><dd id="t-own">$1,687</dd></div>
+      <div><dt>Break-even</dt><dd id="t-be" class="good">384 h/mo</dd></div>
+    </dl>
+
+    <div class="tool-actions">
+      <p class="calc__hint" id="gpu-hint">400 hours a month is 54% of the clock.</p>
+      <button class="btn btn--sm btn--mono" type="button" id="gpu-csv">Export CSV</button>
+      <button class="btn btn--sm btn--ghost" type="button" id="gpu-reset">Reset</button>
+    </div>
+  </div>
+
+  <p class="calc__foot">Rentals are list prices per GPU-hour on December 14, 2026, from RunPod's pod page and Lambda's instance page, and none of them include tax. The owned column is build cost divided by the depreciation window, plus power at your tariff, plus rack, plus engineering hours at your loaded rate. Power is charged for every hour you use the card, not for idle hours, which flatters ownership slightly: a powered-off server costs nothing, a powered-on idle one costs the same as a busy one. <a href="/data/gpu-vs-owned-2026-12.csv">Published dataset CSV</a>.</p>
+</section>
+
+<noscript><p class="small">This calculator needs JavaScript. The rental rate table and the worked examples below hold the same numbers.</p></noscript>
+
+<h2 id="how-it-works">How the breakeven works</h2>
+
+<p>Six lines. The first one is the only one that needs a decision from you.</p>
+
+<pre><code>depreciation = capex / months
+fixed        = gpus * (depreciation + rack) + ops_hours * rate
+variable     = gpus * kw * electricity          # $ per running hour
+owned(h)     = fixed + h * variable
+rented(h)    = h * rate_per_gpu * gpus
+
+breakeven_h  = fixed / (rate_per_gpu * gpus - variable)</code></pre>
+
+<p>That last line is the whole tool. The denominator is what each rented hour saves you against the marginal cost of running your own, and the numerator is everything you pay whether you press go or not. An H100 SXM at $32,000 over 36 months is $889 of depreciation, $150 of rack and $600 of engineering, so $1,639 before a single hour runs. Each RunPod hour saves $4.27 over the $0.12 the same hour costs you in power. Divide and you get 384 hours.</p>
+
+<p>Call it 52% of December. Read it as a utilization target, not a bill: below 384 hours a month the rental wins, and above it the owner wins by $4.27 for every additional hour. The line is not close to zero and it is not close to 744. It sits where a real workload might actually be, which is why this deserves ten minutes instead of a spreadsheet cell.</p>
+
+<h2 id="defaults">What the defaults say</h2>
+
+<p>At 400 hours a month, one H100 SXM build costs $1,687 and RunPod charges $1,756 for the same 400 hours. Ownership wins by $69, which is 4%, and that margin disappears if the engineer spends nine hours on it instead of eight, or if the card is idle for a week in July. This is the honest version of "we saved money by buying": you saved 4% and took on the failure mode.</p>
+
+<p>Compare the same build against Lambda at $4.69 and the breakeven drops to 359 hours, because a more expensive rental is easier to beat. Against RunPod's reserved cluster at $5.27 it drops to 318. One build, three breakevens, spread across 66 hours of the month. Any vendor who quotes you a single breakeven number is choosing the comparison that makes their case, and now you can see which one they chose.</p>
+
+<p>Push the hours to 600 for the same build and it is not close: $1,711 owned against $2,634 rented, a saving of $923 a month that pays the $32,000 back in 35 months. Drop to 120 hours, which is what a fine-tuning project actually looks like, and owned costs $1,653 against $527 rented. You are paying $1,126 a month for a card that is warm and idle. That is the mistake in the first paragraph, priced.</p>
+
+<h2 id="rtx">The RTX answer is different, and worse</h2>
+
+<p>Switch the card to an RTX 5090 and the build drops to $8,500 for a 32 GB card that rents at $1.39 an hour. It looks like the obvious buy, until you run the same arithmetic. Depreciation is $236, rack $40, and the engineering hours do not shrink because the card is cheaper: $876 of fixed cost a month against $1.30 saved per rented hour, so 674 hours, or 91% of the month, before owning wins.</p>
+
+<p>Set the engineering hours to zero and the breakeven falls to 212 hours, which is the number the forum post used when it told you to buy. Most consumer-GPU economics rests on exactly that omission: maintenance is either invisible, because you enjoy it, or the largest line, because you bill for it. At $75 an hour, the 8 hours a month you spend on drivers and queues is $600, which is more than the card's depreciation, rack and power combined.</p>
+
+<p>My verdict: a workstation with a 5090 is worth owning for the work it enables — a local model you can poke at without a meter, a fine-tune that must not leave the building. It is not a cost saving against $1.39 an hour, and it will not become one until the cloud price roughly doubles.</p>
+
+<h2 id="rates">The rates behind it</h2>
+
+<div class="table-wrap">
+  <table>
+    <caption>Published GPU rental prices, checked 2026-12-14</caption>
+    <thead>
+      <tr>
+        <th scope="col">Offer</th>
+        <th scope="col" class="num">$ / GPU-hr</th>
+        <th scope="col" class="num">400 h</th>
+        <th scope="col" class="num">730 h</th>
+        <th scope="col">Billing</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>RunPod H100 SXM</td><td class="num">$4.39</td><td class="num">$1,756</td><td class="num">$3,205</td><td>Per second, pod</td></tr>
+      <tr><td>RunPod H100 PCIe</td><td class="num">$2.89</td><td class="num">$1,156</td><td class="num">$2,110</td><td>Per second, pod</td></tr>
+      <tr><td>RunPod H100 SXM cluster</td><td class="num">$5.27</td><td class="num">$2,108</td><td class="num">$3,847</td><td>Multi-node, no commitment</td></tr>
+      <tr><td>Lambda H100 SXM</td><td class="num">$4.69</td><td class="num">$1,876</td><td class="num">$3,424</td><td>Per minute, on demand</td></tr>
+      <tr><td>Lambda H100 PCIe</td><td class="num">$3.79</td><td class="num">$1,516</td><td class="num">$2,767</td><td>Per minute, on demand</td></tr>
+      <tr><td>RunPod RTX 5090</td><td class="num">$1.39</td><td class="num">$556</td><td class="num">$1,015</td><td>Per second, pod</td></tr>
+      <tr><td>RunPod RTX 5090 serverless</td><td class="num">$1.89</td><td class="num">$756</td><td class="num">$1,380</td><td>Per second, scale to zero</td></tr>
+      <tr><td>OverGPU H100 SXM, flat month</td><td class="num">$3.00</td><td class="num">$2,190</td><td class="num">$2,190</td><td>$2,190 a month, any usage</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="small">The flat monthly offer is in the table because it changes the shape of the decision: at 400 hours it costs $5.47 an hour and at 730 it costs exactly $3.00. If your hours are unpredictable, a flat month is a hedge, and it is the only rental on this list that beats a $32,000 build at high utilization on price alone. The 400-hour column for that row is the flat fee, not 400 times a rate. Lambda's published H100 SXM rate moves between $4.59 and $4.89 depending on the instance shape, so the calculator uses the single-GPU number.</p>
+
+<h2 id="moves-it">Four things that move the answer</h2>
+
+<ul>
+  <li><strong>Utilization, and be pessimistic.</strong> The breakeven is 384 hours because I assumed 8 engineering hours and a 4-hour month of downtime. Enter 200 hours and every rental row wins by hundreds of dollars; enter 700 and ownership wins by a mile. The gap between your guess and your actual hours is larger than the gap between the vendors.</li>
+  <li><strong>Engineering hours are the swing factor.</strong> At $75 an hour, 8 hours a month is $600, which is 22% of the fixed cost of a 5090 build and 36% of an H100 build. Firms that already run a Kubernetes cluster can honestly enter 2; a two-person team that has never flashed a driver should enter 12 and expect to be wrong.</li>
+  <li><strong>Resale value beats depreciation schedules.</strong> Writing an H100 off over 36 months assumes it is worth zero in December 2029. Hopper cards still sell used today, so the real cost of ownership is the price fall, not the full build. Enter the window you would actually hold the card, not the accounting one.</li>
+  <li><strong>Power is cheaper than the vendor's margin until it is not.</strong> At $0.12 a kWh an H100 hour costs 12 cents to run, against $4.39 to rent. At $0.25, still 25 cents. Electricity is not what makes ownership expensive; idle capacity is.</li>
+</ul>
+
+<h2 id="limits">What this does not price</h2>
+
+<ul>
+  <li><strong>Failure and spares.</strong> A dead card is a dead card. A rented one is a support ticket. Budget a spare or a contract, and note that a single-GPU build has no redundancy at all.</li>
+  <li><strong>Network, storage and egress.</strong> A rented instance usually includes a traffic allowance and a fast pipe. Colocation charges for the cross-connect by the month, and a dataset that lives on S3 costs the same either way.</li>
+  <li><strong>The eight-GPU argument.</strong> If the workload needs NVLink and tensor parallelism, one card is not a smaller version of eight. Compare an HGX build against an HGX rental and the fixed cost per GPU changes shape.</li>
+  <li><strong>Interconnect between nodes.</strong> Multi-node training at 400 Gb/s is a switch, a fabric and an engineer who understands both. None of that is in this table.</li>
+  <li><strong>Waiting for capacity.</strong> A purchased card exists on your schedule. A rented H100 exists when the region has one, and the price you see is the price today.</li>
+</ul>
+
+<h2 id="sources">Sources</h2>
+
+<ol class="src-list">
+  <li><a href="https://www.runpod.io/pricing" rel="noopener noreferrer">RunPod GPU cloud pricing</a>. H100 SXM at $4.39/hr, H100 PCIe at $2.89, RTX 5090 at $1.39, the cluster rate of $5.27 and the storage rates. Checked 2026-12-14.<span class="checked">runpod.io</span></li>
+  <li><a href="https://lambda.ai/pricing" rel="noopener noreferrer">Lambda AI cloud pricing</a>. H100 SXM at $4.69/GPU-hr on the 8-GPU instance, H100 PCIe at $3.79, and the cluster ladder from $5.54. Checked 2026-12-14.<span class="checked">lambda.ai</span></li>
+  <li><a href="https://www.runpod.io/product/serverless" rel="noopener noreferrer">RunPod serverless</a>. RTX 5090 at $1.89/hr metered per second, scale to zero. Checked 2026-12-14.<span class="checked">runpod.io</span></li>
+  <li><a href="https://anchorgpu.com/ko/used-gpus/nvidia-h100-sxm" rel="noopener noreferrer">Used H100 SXM listings</a>. $21,900 for an 80 GB H100 SXM module, the build price in the default row. Checked 2026-12-14.<span class="checked">anchorgpu.com</span></li>
+  <li><a href="https://overgpu.com/gpus/nvidia-h100" rel="noopener noreferrer">H100 SXM by the month</a>. $2,190 a month flat, about $3.00 per GPU-hour at full use, which is the flat-rental row. Checked 2026-12-14.<span class="checked">overgpu.com</span></li>
+  <li><a href="https://jigumbuy.com/gpu/rtx-5090" rel="noopener noreferrer">RTX 5090 price tracker</a>. Korean retail observed between 9,800,000 and 19,900,000 won across 20 listings on December 13, 2026, which is where the $8,500 build starts. Checked 2026-12-14.<span class="checked">jigumbuy.com</span></li>
+  <li><a href="/data/gpu-vs-owned-2026-12.csv">The published dataset</a>. Every rental rate, the two worked builds and the breakeven hours per vendor, as CSV.</li>
+  <li><a href="/tools/coding-agent-pr-cost.html">Cost per pull request</a>. The other half of the same bill: what the tokens cost before the GPU that serves them.</li>
+</ol>
+
+<div class="cta-grid">
+  <a class="cta-link" href="/tools/llm-cost-calculator.html">
+    <span class="cta-link__title">LLM API cost calculator</span>
+    <span class="cta-link__desc">Price the same inference at vendor rates, with cache hits and batch tiers.</span>
+  </a>
+  <a class="cta-link" href="/tools/coding-agent-pr-cost.html">
+    <span class="cta-link__title">Cost per pull request</span>
+    <span class="cta-link__desc">Seats, sandboxes and tokens, on one table, for the work a GPU usually runs.</span>
+  </a>
+</div>
+
+<p class="small">Corrections get a dated line in this footnote, same as an article. Rental prices move weekly; if one of these is stale, the calculator is wrong the moment it moves. Open an issue on the repository and it gets re-checked the same day.</p>
+
+<script>
+(function () {
+  "use strict";
+
+  var CLASSES = {
+    h100sxm: {
+      label: "H100 SXM 80 GB", capex: 32000, kw: 1.0, rack: 150,
+      offers: [
+        { name: "RunPod H100 SXM", rate: 4.39, note: "per second, pod" },
+        { name: "Lambda H100 SXM", rate: 4.69, note: "per minute, on demand" },
+        { name: "RunPod H100 cluster", rate: 5.27, note: "multi-node" }
+      ]
+    },
+    h100pcie: {
+      label: "H100 PCIe 80 GB", capex: 24000, kw: 0.8, rack: 150,
+      offers: [
+        { name: "RunPod H100 PCIe", rate: 2.89, note: "per second, pod" },
+        { name: "Lambda H100 PCIe", rate: 3.79, note: "per minute, on demand" }
+      ]
+    },
+    rtx5090: {
+      label: "RTX 5090 32 GB", capex: 8500, kw: 0.75, rack: 40,
+      offers: [
+        { name: "RunPod RTX 5090", rate: 1.39, note: "per second, pod" },
+        { name: "RunPod 5090 serverless", rate: 1.89, note: "per second, scale to zero" }
+      ]
+    }
+  };
+
+  var DEFAULTS = { cls: "h100sxm", gpus: 1, hours: 400, months: 36, elec: 0.12, opsh: 8, rate: 75 };
+
+  var el = {
+    gpus: document.getElementById("g-gpus"),
+    hours: document.getElementById("g-hours"),
+    capex: document.getElementById("g-capex"),
+    kw: document.getElementById("g-kw"),
+    elec: document.getElementById("g-elec"),
+    rack: document.getElementById("g-rack"),
+    months: document.getElementById("g-months"),
+    opsh: document.getElementById("g-opsh"),
+    rate: document.getElementById("g-rate"),
+    rows: document.getElementById("gpu-rows"),
+    split: document.getElementById("gpu-split"),
+    splitTitle: document.getElementById("gpu-split-title"),
+    best: document.getElementById("t-best"),
+    own: document.getElementById("t-own"),
+    be: document.getElementById("t-be"),
+    hint: document.getElementById("gpu-hint"),
+    csv: document.getElementById("gpu-csv"),
+    reset: document.getElementById("gpu-reset")
+  };
+  if (!el.rows) return;
+
+  function number(input, fallback) {
+    var v = Number(input && input.value);
+    return isFinite(v) && v >= 0 ? v : fallback;
+  }
+
+  function money(v) {
+    if (!isFinite(v)) return "-";
+    if (v >= 1000000) return "$" + (v / 1000000).toFixed(1) + "M";
+    if (v >= 10000) return "$" + (Math.round(v / 100) / 10) + "k";
+    if (v >= 1000) return "$" + Math.round(v).toLocaleString("en-US");
+    if (v >= 100) return "$" + Math.round(v);
+    if (v >= 1) return "$" + v.toFixed(2);
+    return "$" + v.toFixed(3);
+  }
+
+  function hours(v) {
+    if (!isFinite(v)) return "never";
+    if (v > 744) return ">744 h";
+    return Math.round(v).toLocaleString("en-US") + " h";
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function currentClass() {
+    var checked = document.querySelector('input[name="g-class"]:checked');
+    var key = checked ? checked.value : DEFAULTS.cls;
+    return CLASSES[key] || CLASSES.h100sxm;
+  }
+
+  function state() {
+    return {
+      gpus: Math.max(1, number(el.gpus, DEFAULTS.gpus)),
+      hrs: number(el.hours, DEFAULTS.hours),
+      capex: number(el.capex, currentClass().capex),
+      kw: number(el.kw, currentClass().kw),
+      elec: number(el.elec, DEFAULTS.elec),
+      rack: number(el.rack, currentClass().rack),
+      months: Math.max(1, number(el.months, DEFAULTS.months)),
+      opsh: number(el.opsh, DEFAULTS.opsh),
+      rate: number(el.rate, DEFAULTS.rate)
+    };
+  }
+
+  function compute(s) {
+    var dep = s.capex / s.months;
+    var power = s.gpus * s.kw * s.elec;
+    var rack = s.gpus * s.rack;
+    var ops = s.opsh * s.rate;
+    var fixed = s.gpus * dep + rack + ops;
+    var ownMonth = fixed + s.hrs * power;
+    var ownPerHour = s.hrs > 0 ? ownMonth / s.hrs / s.gpus : 0;
+
+    var offers = currentClass().offers.map(function (o) {
+      var month = s.hrs * o.rate * s.gpus;
+      var denom = o.rate * s.gpus - power;
+      var be = denom > 0 ? fixed / denom : Infinity;
+      return {
+        name: o.name, note: o.note, rate: o.rate, month: month, be: be,
+        diff: month - ownMonth, perHour: o.rate
+      };
+    });
+
+    return {
+      s: s, dep: dep * s.gpus, powerHour: power, rack: rack, ops: ops,
+      fixed: fixed, ownMonth: ownMonth, ownPerHour: ownPerHour, offers: offers,
+      cls: currentClass()
+    };
+  }
+
+  function render() {
+    var s = state();
+    var d = compute(s);
+    var html = "";
+
+    var ownedTag = "<span class=\"tag-inline\">fixed cost</span>";
+    html += "<tr>"
+      + "<td>Own it" + ownedTag + "<span class=\"tag-inline\">" + esc(d.cls.label) + "</span></td>"
+      + "<td class=\"num\">" + money(d.ownPerHour) + "</td>"
+      + "<td class=\"num\">" + money(d.ownMonth) + "</td>"
+      + "<td class=\"num\">-</td>"
+      + "<td class=\"num\">-</td></tr>";
+
+    var cheapestOffer = null;
+    d.offers.forEach(function (o) {
+      if (!cheapestOffer || o.month < cheapestOffer.month) cheapestOffer = o;
+    });
+
+    d.offers.forEach(function (o) {
+      var tags = "";
+      if (o === cheapestOffer) tags += "<span class=\"tag-inline tag-inline--good\">cheapest rental</span>";
+      if (isFinite(o.be) && o.be > 744) tags += "<span class=\"tag-inline tag-inline--warn\">unreachable</span>";
+      html += "<tr>"
+        + "<td>" + esc(o.name) + tags + "<span class=\"tag-inline\">" + esc(o.note) + "</span></td>"
+        + "<td class=\"num\">$" + o.rate.toFixed(2) + "</td>"
+        + "<td class=\"num\">" + money(o.month) + "</td>"
+        + "<td class=\"num\">" + hours(o.be) + "</td>"
+        + "<td class=\"num\">" + (o.diff >= 0 ? "+" : "-") + money(Math.abs(o.diff)) + "</td></tr>";
+    });
+
+    el.rows.innerHTML = html;
+
+    var parts = [
+      { name: "Depreciation", v: d.dep },
+      { name: "Rack and network", v: d.rack },
+      { name: "Engineering", v: d.ops },
+      { name: "Power at " + Math.round(s.hrs) + " h", v: s.hrs * d.powerHour }
+    ];
+    var maxPart = Math.max(d.dep, d.rack, d.ops, s.hrs * d.powerHour, 0.0001);
+    var split = "";
+    parts.forEach(function (part) {
+      var width = Math.max(0.8, part.v / maxPart * 100);
+      split += "<div class=\"calc__row\"><span class=\"calc__row-name\">" + esc(part.name) + "</span>"
+        + "<span class=\"calc__bar\"><i style=\"width:" + width.toFixed(1) + "%\"></i></span>"
+        + "<span class=\"calc__row-cost\">" + money(part.v) + "</span></div>";
+    });
+    split += "<div class=\"calc__row calc__row--base\"><span class=\"calc__row-name\">Owned total</span>"
+      + "<span></span><span class=\"calc__row-cost\">" + money(d.ownMonth) + "</span></div>";
+    el.split.innerHTML = split;
+    el.splitTitle.textContent = "Where " + money(d.ownMonth) + " of owned cost goes each month";
+
+    var cheaper = cheapestOffer && cheapestOffer.month < d.ownMonth ? cheapestOffer : null;
+    el.best.textContent = cheaper ? cheaper.name : "Owned";
+    el.own.textContent = money(d.ownMonth);
+
+    var beOffer = cheapestOffer;
+    if (beOffer && isFinite(beOffer.be)) {
+      var pct = Math.round(beOffer.be / 744 * 100);
+      el.be.textContent = hours(beOffer.be) + " (" + pct + "%)";
+    } else {
+      el.be.textContent = "never";
+    }
+
+    var note = Math.round(s.hrs).toLocaleString("en-US") + " hours a month is " + Math.round(s.hrs / 744 * 100) + "% of the clock.";
+    if (beOffer && isFinite(beOffer.be)) {
+      if (s.hrs >= beOffer.be) {
+        note += " You are " + Math.round(s.hrs - beOffer.be).toLocaleString("en-US") + " hours past the point where owning beats " + beOffer.name + ".";
+      } else {
+        note += " You are " + Math.round(beOffer.be - s.hrs).toLocaleString("en-US") + " hours short of owning beating " + beOffer.name + ".";
+      }
+    }
+    el.hint.textContent = note;
+  }
+
+  function download(name, text) {
+    var blob = new Blob([text], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      URL.revokeObjectURL(a.href);
+      if (a.parentNode) a.parentNode.removeChild(a);
+    }, 0);
+  }
+
+  if (el.csv) {
+    el.csv.addEventListener("click", function () {
+      var s = state();
+      var d = compute(s);
+      var lines = ["option,usd_per_gpu_hour,month_usd,breakeven_hours,gpus,hours_per_month,capex_per_gpu,depreciation_months,kw_per_gpu,electricity_usd_per_kwh,rack_per_gpu,engineering_hours,loaded_hourly"];
+      lines.push([
+        "own_" + d.cls.label.replace(/ /g, "_"), d.ownPerHour.toFixed(4), d.ownMonth.toFixed(2),
+        "0", s.gpus, s.hrs, s.capex, s.months, s.kw, s.elec, s.rack, s.opsh, s.rate
+      ].join(","));
+      d.offers.forEach(function (o) {
+        lines.push([
+          o.name.replace(/,/g, ""), o.rate.toFixed(2), o.month.toFixed(2),
+          isFinite(o.be) ? Math.round(o.be) : "never", s.gpus, s.hrs, s.capex, s.months, s.kw, s.elec, s.rack, s.opsh, s.rate
+        ].join(","));
+      });
+      download("gpu-breakeven-" + d.cls.label.replace(/ /g, "-").toLowerCase() + "-" + s.hrs + "h.csv", lines.join("\n") + "\n");
+    });
+  }
+
+  function applyClass() {
+    var c = currentClass();
+    if (el.capex) el.capex.value = c.capex;
+    if (el.kw) el.kw.value = c.kw;
+    if (el.rack) el.rack.value = c.rack;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="g-class"]'), function (radio) {
+    radio.addEventListener("change", function () {
+      applyClass();
+      render();
+    });
+  });
+
+  if (el.reset) {
+    el.reset.addEventListener("click", function () {
+      var radio = document.querySelector('input[name="g-class"][value="' + DEFAULTS.cls + '"]');
+      if (radio) radio.checked = true;
+      applyClass();
+      el.gpus.value = DEFAULTS.gpus;
+      el.hours.value = DEFAULTS.hours;
+      el.months.value = DEFAULTS.months;
+      el.elec.value = DEFAULTS.elec;
+      el.opsh.value = DEFAULTS.opsh;
+      el.rate.value = DEFAULTS.rate;
+      render();
+    });
+  }
+
+  [el.gpus, el.hours, el.capex, el.kw, el.elec, el.rack, el.months, el.opsh, el.rate].forEach(function (input) {
+    if (!input) return;
+    input.addEventListener("input", render);
+    input.addEventListener("change", render);
+  });
+
+  render();
+})();
+</script>
+
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <div class="site-footer__about">
+      <a class="brand brand--footer" href="https://soliarkim-afk.github.io/">
+        <span class="brand__mark" aria-hidden="true">S</span>
+        <span class="brand__name">StackSignal</span>
+      </a>
+      <p>Independent AI, SaaS & Automation Benchmarks. Every number is re-checked against the provider's own price page, and every test setup is documented so you can rerun it.</p>
+      <p class="muted">Written and maintained by StackSignal Research.</p>
+    </div>
+    <div>
+      <h2>Topics</h2>
+      <ul>
+        <li><a href="https://soliarkim-afk.github.io/#ai-models">AI Models</a></li>
+        <li><a href="https://soliarkim-afk.github.io/#automation">Automation</a></li>
+        <li><a href="https://soliarkim-afk.github.io/#saas-tools">SaaS &amp; Tools</a></li>
+        <li><a href="https://soliarkim-afk.github.io/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Site</h2>
+      <ul>
+        <li><a href="https://soliarkim-afk.github.io/tools/">Free calculators</a></li>
+        <li><a href="https://soliarkim-afk.github.io/feed.xml">RSS feed</a></li>
+        <li><a href="https://soliarkim-afk.github.io/about.html">About &amp; editorial policy</a></li>
+        <li><a href="https://soliarkim-afk.github.io/contact.html">Contact</a></li>
+        <li><a href="https://soliarkim-afk.github.io/privacy.html">Privacy Policy</a></li>
+        <li><a href="https://github.com/soliarkim-afk/soliarkim-afk.github.io/issues" rel="noopener noreferrer">Corrections</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap site-footer__legal">
+    <p>© <span data-year>2026</span> StackSignal. Independent testing. Prices and benchmark scores change, so always confirm on the provider's page before you commit budget.</p>
+    <p>Advertising and affiliate links are disclosed wherever they appear, and neither can buy a placement or a ranking. Read the <a href="https://soliarkim-afk.github.io/about.html#independence">editorial policy</a>.</p>
+  </div>
+</footer>
+<script src="https://soliarkim-afk.github.io/assets/app.js?v=20261214c" defer></script>
+</body>
+</html>

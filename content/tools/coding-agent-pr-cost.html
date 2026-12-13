@@ -1,0 +1,451 @@
+<p class="lead">The first quote I got for agentic pull requests was "$30 a seat", which is not a price for anything. Three developers, 120 pull requests a month, 900,000 tokens of repository context inside each one: the same work lands at $117 on one plan, $204 on metered tokens, and $600 on a seat I bought to stop thinking about it.</p>
+
+<p>This page prices the three ways a team actually runs a coding agent in December 2026. A subscription on the laptop, a metered sandbox in the cloud, and the API called from a script you own. Same PR count, same token shape, one table. What changes between the rows is only who sends the invoice.</p>
+
+<p>My rule after a year of this: the tokens are the product, the seat is a discount coupon for them, and the sandbox is noise. At 18 minutes of runtime per PR, an E2B worker adds $4.80 a month to a $204 token bill. No sane build-versus-buy decision should turn on five dollars. It turns on whether the seat includes more tokens than you burn, and on the day the limit stops you at 4 p.m.</p>
+
+<section class="calc" id="pr-calc" aria-labelledby="pr-calc-title">
+  <div class="calc__head">
+    <div class="calc__title-wrap">
+      <h2 class="calc__title" id="pr-calc-title">Cost per pull request</h2>
+      <span class="calc__live">Live</span>
+    </div>
+    <p class="calc__hint">Plans and rates checked 2026-12-14</p>
+  </div>
+
+  <div class="calc__body">
+    <div class="field-grid">
+      <div class="field">
+        <label for="p-prs">PRs per month</label>
+        <input id="p-prs" type="number" min="0" max="100000" step="5" value="120" inputmode="numeric">
+        <span class="field__hint">Pull requests the agent wrote and someone merged.</span>
+      </div>
+      <div class="field">
+        <label for="p-seats">Paid seats</label>
+        <input id="p-seats" type="number" min="0" max="500" step="1" value="3" inputmode="numeric">
+        <span class="field__hint">Developers holding a plan. Seats are sold per person.</span>
+      </div>
+      <div class="field">
+        <label for="p-tin">Input tokens per PR</label>
+        <input id="p-tin" type="number" min="0" max="50000000" step="25000" value="900000" inputmode="numeric">
+        <span class="field__hint">Every file read, edit and re-read across the turns.</span>
+      </div>
+      <div class="field">
+        <label for="p-tout">Output tokens per PR</label>
+        <input id="p-tout" type="number" min="0" max="5000000" step="1000" value="45000" inputmode="numeric">
+        <span class="field__hint">Code, diffs, tool calls and the reasoning that bills here.</span>
+      </div>
+      <div class="field">
+        <label for="p-minutes">Sandbox minutes per PR</label>
+        <input id="p-minutes" type="number" min="0" max="1440" step="1" value="18" inputmode="numeric">
+        <span class="field__hint">Container up, tests run, container down.</span>
+      </div>
+      <div class="field">
+        <label for="p-hit">Cache hit share <em id="o-hit">60%</em></label>
+        <input id="p-hit" type="range" min="0" max="95" step="1" value="60">
+        <span class="field__hint">Repo map and system prompt reused across turns.</span>
+      </div>
+      <div class="field">
+        <label for="p-retry">PRs needing another round <em id="o-retry">35%</em></label>
+        <input id="p-retry" type="range" min="0" max="100" step="1" value="35">
+        <span class="field__hint">Failing tests, review comments, one more pass at 60% of the tokens.</span>
+      </div>
+      <div class="field field--wide">
+        <label for="p-model-sonnet">Model behind the metered rows</label>
+        <div class="calc__strategy" role="radiogroup" aria-label="Model behind the metered rows">
+          <label class="calc__radio"><input type="radio" name="pr-model" id="p-model-sonnet" value="sonnet" checked><span>Claude Sonnet 5.5</span></label>
+          <label class="calc__radio"><input type="radio" name="pr-model" value="opus"><span>Claude Opus 5.5</span></label>
+          <label class="calc__radio"><input type="radio" name="pr-model" value="carbon"><span>Gemini 4 Carbon</span></label>
+          <label class="calc__radio"><input type="radio" name="pr-model" value="astra"><span>GPT-6 Astra</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-table-wrap">
+      <table>
+        <caption class="sr-only">Monthly cost and cost per pull request by plan</caption>
+        <thead>
+          <tr>
+            <th scope="col">Plan</th>
+            <th scope="col" class="num">Seats</th>
+            <th scope="col" class="num">Sandbox</th>
+            <th scope="col" class="num">Tokens</th>
+            <th scope="col" class="num">Per month</th>
+            <th scope="col" class="num">Per PR</th>
+            <th scope="col" class="num">Tokens metered</th>
+          </tr>
+        </thead>
+        <tbody id="pr-rows">
+          <tr><td colspan="7">Turn on JavaScript to see the comparison.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <dl class="calc__total">
+      <div><dt>Cheapest that fits</dt><dd id="t-cheap">Copilot Pro+</dd></div>
+      <div><dt>Per PR there</dt><dd id="t-perpr" class="good">$0.98</dd></div>
+      <div><dt>Metered tokens</dt><dd id="t-metered">$204</dd></div>
+    </dl>
+
+    <div class="tool-actions">
+      <p class="calc__hint" id="pr-hint">120 PRs of 900,000 input and 45,000 output tokens.</p>
+      <button class="btn btn--sm btn--mono" type="button" id="pr-csv">Export CSV</button>
+      <button class="btn btn--sm btn--ghost" type="button" id="pr-reset">Reset</button>
+    </div>
+  </div>
+
+  <p class="calc__foot">Seat prices are the vendors' own list prices on December 14, 2026: Claude Code Pro at $20, Max at $100 and Ultra at $200 a seat, GitHub Copilot Pro+ at $39 with $70 of AI credits and Max at $100 with $200. Copilot meters past its credits; Claude's plans do not sell overage, they stop you, so the token column on those rows is the value you extract rather than a bill. Sandbox rows add E2B's per-second vCPU and memory rates or GitHub's per-minute runner rate to the token bill. A retry re-reads context but does not replay the whole conversation, which is where the 60% comes from. <a href="/data/coding-agent-pr-costs-2026-12.csv">Published dataset CSV</a>.</p>
+</section>
+
+<noscript><p class="small">This calculator needs JavaScript. The plan and sandbox rate tables further down carry the same numbers as plain text.</p></noscript>
+
+<h2 id="how-it-prices">How it prices a pull request</h2>
+
+<p>Five lines. The last one is the only one that mentions a seat.</p>
+
+<pre><code>cached   = input_tokens * hit_share * cached_rate
+fresh    = input_tokens * (1 - hit_share) * list_rate * 1.25
+answer   = output_tokens * output_rate
+
+pr       = (cached + fresh + answer) / 1,000,000 * (1 + retry_share * 0.6)
+month    = prs * pr + seats * seat_price + prs * minutes / 60 * sandbox_rate</code></pre>
+
+<p>The 1.25 is the cache-write premium Anthropic and Google charge on the first turn that puts a prefix into the cache. OpenAI bills no write premium, so a hit is worth a tenth of list there and not a twentieth, which flips the ordering on the Astra row. The 0.6 in the retry line is the honest part: a second pass after failing tests re-reads the repo and the diff, but it does not replay the 40 turns that got there, so a retry costs roughly 60% of the first attempt rather than all of it.</p>
+
+<p>Sandbox billing is the one number here that is genuinely small. E2B charges $0.000028 per second for 2 vCPUs and $0.0000090 for 2 GiB, so 18 minutes of work is four cents. GitHub's 4-core runner is $0.012 a minute, which is twenty-two cents for the same job, and 120 PRs of that is still only $26 a month. If your sandbox choice is driving a five-figure annual decision, something else is wrong.</p>
+
+<h2 id="defaults">What the defaults say</h2>
+
+<p>At 120 PRs, three seats, 900,000 input and 45,000 output tokens per PR with 60% of the input cached and 35% of PRs taking a second round, metered Sonnet 5.5 costs $204 a month. That is $1.70 per pull request, and 113 million tokens of repository context across the month.</p>
+
+<p>Three Copilot Pro+ seats come to $117 and cover $210 of tokens, so at this volume the credits never run out and the seat is simply a 43% discount on the tokens. That makes it the cheapest row that can actually serve 120 PRs. Claude Pro is $60 on paper, a third of that, and it is the row that proves a seat price is not a price: $204 of tokens on a $60 plan is three and a half times what the plan is built to serve, so the month ends at a wall instead of an invoice. Claude Max at three seats is $300 against $204 of metered Sonnet, which puts it among the rows here that cost more than the thing they bundle. That is not a criticism of the plan. It is a statement about your volume: Max starts winning somewhere around 177 PRs a month at this token shape, and below that you are paying for headroom you are not using.</p>
+
+<p>Push the volume to 600 PRs and the picture inverts. Metered Sonnet becomes $1,019 while three Max seats stay at $300, the value ratio passes three, and the honest worry stops being money and becomes the 5-hour window. The table cannot price your waiting, which is why the throttle tag exists: when the tokens you extract pass three times the seat price, the plan is about to become a queue.</p>
+
+<h2 id="plans">The plans, as published</h2>
+
+<div class="table-wrap">
+  <table>
+    <caption>Subscription pricing, checked 2026-12-14</caption>
+    <thead>
+      <tr>
+        <th scope="col">Plan</th>
+        <th scope="col" class="num">Per seat / month</th>
+        <th scope="col">What the money buys</th>
+        <th scope="col">Past the allowance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Claude Code Pro</td><td class="num">$20</td><td>Claude Code, 1x usage window, Fable paid from usage credits</td><td>No overage. You wait.</td></tr>
+      <tr><td>Claude Code Max</td><td class="num">$100</td><td>5x Pro usage, $100 platform API credits, priority access</td><td>No overage. You wait.</td></tr>
+      <tr><td>Claude Code Ultra</td><td class="num">$200</td><td>10x weekly usage, no 5-hour limit, $200 platform API credits</td><td>No overage. You wait.</td></tr>
+      <tr><td>GitHub Copilot Pro</td><td class="num">$10</td><td>Unlimited completions, $15 of AI credits, agent mode</td><td>Buy more credits at list</td></tr>
+      <tr><td>GitHub Copilot Pro+</td><td class="num">$39</td><td>$70 of AI credits, premium models including Opus</td><td>Buy more credits at list</td></tr>
+      <tr><td>GitHub Copilot Max</td><td class="num">$100</td><td>$200 of AI credits, priority model access</td><td>Buy more credits at list</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="small">Annual billing shaves Claude Pro to $17 and the Team standard seat to $20 with $25 monthly. The API credits bundled into Max and Ultra apply to the Claude Platform, not to Claude Code consumption; they are useful to the team that also ships a product, and worth nothing to the team that only writes PRs. GitHub's credits are denominated in dollars and spend like dollars across models, which is why the Copilot rows can be compared directly against a token bill.</p>
+
+<h2 id="sandboxes">The sandbox rates</h2>
+
+<div class="table-wrap">
+  <table>
+    <caption>Per-second and per-minute compute, checked 2026-12-14</caption>
+    <thead>
+      <tr>
+        <th scope="col">Sandbox</th>
+        <th scope="col" class="num">Per hour</th>
+        <th scope="col" class="num">18 min per PR</th>
+        <th scope="col" class="num">120 PRs</th>
+        <th scope="col">Billing</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>E2B, 2 vCPU / 2 GiB</td><td class="num">$0.133</td><td class="num">$0.040</td><td class="num">$4.80</td><td>Per second, Pro base $150/mo</td></tr>
+      <tr><td>E2B, 4 vCPU / 4 GiB</td><td class="num">$0.266</td><td class="num">$0.080</td><td class="num">$9.58</td><td>Per second</td></tr>
+      <tr><td>Actions Linux 2-core</td><td class="num">$0.36</td><td class="num">$0.108</td><td class="num">$12.96</td><td>Per minute, rounded up</td></tr>
+      <tr><td>Actions Linux 4-core</td><td class="num">$0.72</td><td class="num">$0.216</td><td class="num">$25.92</td><td>Per minute, rounded up</td></tr>
+      <tr><td>Actions Linux 8-core</td><td class="num">$1.32</td><td class="num">$0.396</td><td class="num">$47.52</td><td>Per minute, rounded up</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="small">E2B's Hobby tier has no base fee and $100 of one-time credit; Pro is $150 a month plus usage and buys 24-hour sessions and 100 concurrent sandboxes. GitHub minutes are rounded up per job, so a 40-second container bills as a minute. Public repositories under Actions are free, which is the one case where the sandbox column is zero and you should not read anything into it.</p>
+
+<h2 id="moves-it">What moves the answer</h2>
+
+<ul>
+  <li><strong>Cache hit share, before anything else.</strong> Move the slider from 60% to 10% and the metered month goes from $204 to $361, because cold input bills at 1.25x list. Moving it to 90% gets you to $110. No other control on this page spans that range, and the fix is a stable repo map at the front of the prompt rather than a cheaper model.</li>
+  <li><strong>Retry rate is a cost multiplier people forget to measure.</strong> At 35% the month is 21% more expensive than a clean first pass, and the real cost is worse than the token bill: the reviewer who sends it back is also paid. 70% retries adds 42% to a clean month and should send you looking at the tests instead of the pricing page.</li>
+  <li><strong>Seats and PRs are not the same axis.</strong> A subscription is priced per person, so a team of eight with 120 PRs pays eight seats for the same token volume one person could burn. Metered billing is priced per PR and does not care who pressed enter. Small senior teams should meter; large teams that would exceed the credits should buy seats.</li>
+  <li><strong>Opus is a routing decision, not a default.</strong> On the same request shape Opus 5.5 is $408 against Sonnet's $204, exactly twice, because both input and output rates double. Sending only the PRs that failed review once to Opus costs a fraction of running everything on it, and that is the whole argument for a two-model pipeline.</li>
+</ul>
+
+<h2 id="limits">What this does not price</h2>
+
+<ul>
+  <li><strong>The reviewer.</strong> Every agentic PR still needs a human, and at 120 PRs a month that is the largest line in the real budget. This page prices the machine half.</li>
+  <li><strong>Waiting.</strong> A 5-hour window that runs out at 4 p.m. has a cost, and it shows up as an engineer on their phone rather than on an invoice.</li>
+  <li><strong>Storage, logs and artifacts.</strong> Repo checkouts, container images and trace storage bill monthly and are almost always smaller than the tokens. Almost.</li>
+  <li><strong>Your own laptop.</strong> The API-only row assumes the machine and the electricity are already paid for. At 150 W for two hours a PR that is eight cents, so the assumption holds.</li>
+  <li><strong>Committed discounts.</strong> At 2,000 PRs a month every vendor on this page will quote you. The list price is a ceiling, not an offer.</li>
+</ul>
+
+<h2 id="sources">Sources</h2>
+
+<ol class="src-list">
+  <li><a href="https://claude.com/pricing">Claude plans and pricing</a>. Pro at $20 monthly or $200 a year, Max at $100, Ultra at $200, Team standard seat at $25 with $20 annual, and the usage-window rules. Checked 2026-12-14.<span class="checked">claude.com</span></li>
+  <li><a href="https://github.com/features/copilot/plans">GitHub Copilot plans</a>. Pro at $10 with $15 of credits, Pro+ at $39 with $70, Max at $100 with $200, and the credit top-up terms. Checked 2026-12-14.<span class="checked">github.com</span></li>
+  <li><a href="https://e2b.dev/pricing">E2B pricing</a>. $0.000014 per vCPU-second, $0.0000045 per GiB-second, Hobby free with $100 of credit, Pro at $150 a month. Checked 2026-12-14.<span class="checked">e2b.dev</span></li>
+  <li><a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">GitHub Actions runner pricing</a>. $0.006 a minute for 2-core Linux, $0.012 for 4-core, $0.022 for 8-core, and the per-minute rounding rule. Checked 2026-12-14.<span class="checked">docs.github.com</span></li>
+  <li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic API pricing</a>. Sonnet 5.5 at $2/$10 with $0.10 cache reads, Opus 5.5 at $4/$20 with $0.20, writes at 1.25x. Checked 2026-12-14.<span class="checked">platform.claude.com</span></li>
+  <li><a href="https://aistudio.google.com/docs/pricing">Gemini API pricing</a>. Gemini 4 Carbon at $4/$20 with $0.20 cache reads and the 1.25x write premium. Checked 2026-12-14.<span class="checked">aistudio.google.com</span></li>
+  <li><a href="https://developers.openai.com/api/docs/pricing">OpenAI API pricing</a>. GPT-6 Astra at $10/$50 with $1.00 cached input and no write premium. Checked 2026-12-14.<span class="checked">developers.openai.com</span></li>
+  <li><a href="/data/coding-agent-pr-costs-2026-12.csv">The published dataset</a>. Every plan and sandbox rate on this page plus the worked example, as CSV.</li>
+  <li><a href="/posts/2026-12-gemini-4-carbon-vs-claude-fable-5-gpt-6-astra.html">The model teardown</a>. Where the token counts and the coding-Elo arithmetic behind the model choice came from.</li>
+</ol>
+
+<div class="cta-grid">
+  <a class="cta-link" href="/tools/llm-cost-calculator.html">
+    <span class="cta-link__title">LLM API cost calculator</span>
+    <span class="cta-link__desc">When you need the cache-write premium and batch tiers priced properly, request by request.</span>
+  </a>
+  <a class="cta-link" href="/tools/gpu-breakeven-calculator.html">
+    <span class="cta-link__title">GPU versus owned hardware</span>
+    <span class="cta-link__desc">The other end of the same question: what it costs to run the model yourself.</span>
+  </a>
+</div>
+
+<p class="small">Corrections get a dated line in this footnote, same as an article. If a vendor changes a plan price and this page still shows the old one, the calculator is wrong the moment they do; open an issue on the repository and it gets re-checked the same day.</p>
+
+<script>
+(function () {
+  "use strict";
+
+  var MODELS = {
+    sonnet: { name: "Claude Sonnet 5.5", pin: 2.00, pout: 10.00, pcache: 0.10, wmult: 1.25 },
+    opus:   { name: "Claude Opus 5.5",   pin: 4.00, pout: 20.00, pcache: 0.20, wmult: 1.25 },
+    carbon: { name: "Gemini 4 Carbon",   pin: 4.00, pout: 20.00, pcache: 0.20, wmult: 1.25 },
+    astra:  { name: "GPT-6 Astra",       pin: 10.00, pout: 50.00, pcache: 1.00, wmult: 1.00 }
+  };
+
+  var PLANS = [
+    { id: "cc-pro",     name: "Claude Code Pro",     kind: "seat", seat: 20,  credits: 0,   limited: true,  note: "1x window, no overage" },
+    { id: "cc-max",     name: "Claude Code Max",     kind: "seat", seat: 100, credits: 0,   limited: true,  note: "5x window, no overage" },
+    { id: "cc-ultra",   name: "Claude Code Ultra",   kind: "seat", seat: 200, credits: 0,   limited: true,  note: "no 5-hour limit" },
+    { id: "gh-proplus", name: "Copilot Pro+",        kind: "seat", seat: 39,  credits: 70,  limited: false, note: "$70 credits a seat" },
+    { id: "gh-max",     name: "Copilot Max",         kind: "seat", seat: 100, credits: 200, limited: false, note: "$200 credits a seat" },
+    { id: "e2b",        name: "E2B sandbox + API",   kind: "sandbox", rate: 0.1332, note: "2 vCPU / 2 GiB" },
+    { id: "actions",    name: "Actions 4-core + API", kind: "sandbox", rate: 0.72,  note: "per-minute runner" },
+    { id: "api",        name: "API, own machine",    kind: "api", rate: 0, note: "tokens only" }
+  ];
+
+  var DEFAULTS = { prs: 120, seats: 3, tin: 900000, tout: 45000, minutes: 18, hit: 60, retry: 35, model: "sonnet" };
+
+  var el = {
+    prs: document.getElementById("p-prs"),
+    seats: document.getElementById("p-seats"),
+    tin: document.getElementById("p-tin"),
+    tout: document.getElementById("p-tout"),
+    minutes: document.getElementById("p-minutes"),
+    hit: document.getElementById("p-hit"),
+    oHit: document.getElementById("o-hit"),
+    retry: document.getElementById("p-retry"),
+    oRetry: document.getElementById("o-retry"),
+    rows: document.getElementById("pr-rows"),
+    cheap: document.getElementById("t-cheap"),
+    perpr: document.getElementById("t-perpr"),
+    metered: document.getElementById("t-metered"),
+    hint: document.getElementById("pr-hint"),
+    csv: document.getElementById("pr-csv"),
+    reset: document.getElementById("pr-reset")
+  };
+  if (!el.rows) return;
+
+  function number(input, fallback) {
+    var v = Number(input && input.value);
+    return isFinite(v) && v >= 0 ? v : fallback;
+  }
+
+  function money(v) {
+    if (!isFinite(v)) return "-";
+    if (v >= 1000) return "$" + Math.round(v).toLocaleString("en-US");
+    if (v >= 100) return "$" + Math.round(v);
+    if (v >= 1) return "$" + v.toFixed(2);
+    return "$" + v.toFixed(3);
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function modelChoice() {
+    var checked = document.querySelector('input[name="pr-model"]:checked');
+    return MODELS[checked ? checked.value : DEFAULTS.model] || MODELS.sonnet;
+  }
+
+  function state() {
+    return {
+      prs: number(el.prs, DEFAULTS.prs),
+      seats: number(el.seats, DEFAULTS.seats),
+      tin: number(el.tin, DEFAULTS.tin),
+      tout: number(el.tout, DEFAULTS.tout),
+      minutes: number(el.minutes, DEFAULTS.minutes),
+      hit: number(el.hit, DEFAULTS.hit) / 100,
+      retry: number(el.retry, DEFAULTS.retry) / 100,
+      model: modelChoice()
+    };
+  }
+
+  function compute(p) {
+    var m = p.model;
+    var retryFactor = 1 + p.retry * 0.6;
+    var perPR = (p.tin * p.hit * m.pcache + p.tin * (1 - p.hit) * m.pin * m.wmult + p.tout * m.pout) / 1000000 * retryFactor;
+    var tokenMonth = perPR * p.prs;
+    var hours = p.prs * p.minutes / 60;
+
+    var rows = PLANS.map(function (plan) {
+      var row = { id: plan.id, name: plan.name, kind: plan.kind, note: plan.note, limited: plan.limited };
+      if (plan.kind === "seat") {
+        row.fixed = plan.seat * p.seats;
+        row.tokens = plan.credits > 0 ? Math.max(0, tokenMonth - plan.credits * p.seats) : 0;
+        row.sandbox = 0;
+        row.credits = plan.credits * p.seats;
+      } else if (plan.kind === "sandbox") {
+        row.fixed = 0;
+        row.sandbox = hours * plan.rate;
+        row.tokens = tokenMonth;
+        row.credits = 0;
+      } else {
+        row.fixed = 0;
+        row.sandbox = 0;
+        row.tokens = tokenMonth;
+        row.credits = 0;
+      }
+      row.total = row.fixed + row.sandbox + row.tokens;
+      row.perPR = p.prs > 0 ? row.total / p.prs : 0;
+      row.value = tokenMonth;
+      return row;
+    });
+
+    rows.sort(function (a, b) { return a.total - b.total; });
+    return { p: p, rows: rows, perPR: perPR, tokenMonth: tokenMonth, hours: hours };
+  }
+
+  function render() {
+    var s = state();
+    el.oHit.textContent = Math.round(s.hit * 100) + "%";
+    el.oRetry.textContent = Math.round(s.retry * 100) + "%";
+
+    var d = compute(s);
+    var fits = d.rows.filter(function (row) {
+      if (row.kind !== "seat") return true;
+      if (row.limited) return !(row.fixed > 0 && d.tokenMonth > row.fixed * 3);
+      return !(row.credits > 0 && d.tokenMonth > row.credits);
+    });
+    var cheapest = fits.length ? fits[0] : d.rows[0];
+    var html = "";
+
+    d.rows.forEach(function (row) {
+      var tags = "";
+      if (row === cheapest) tags += "<span class=\"tag-inline tag-inline--good\">cheapest that fits</span>";
+      if (row.kind === "seat" && row.limited) {
+        if (row.fixed > 0 && d.tokenMonth > row.fixed * 3) tags += "<span class=\"tag-inline tag-inline--warn\">limits likely</span>";
+        else if (row.fixed > 0 && d.tokenMonth < row.fixed) tags += "<span class=\"tag-inline tag-inline--warn\">costs more than tokens</span>";
+      }
+      if (row.kind === "seat" && !row.limited && row.credits > 0 && d.tokenMonth > row.credits) {
+        tags += "<span class=\"tag-inline tag-inline--warn\">credits run out</span>";
+      }
+      html += "<tr" + (row === cheapest ? " class=\"is-cheap\"" : "") + ">"
+        + "<td>" + esc(row.name) + tags + "<span class=\"tag-inline\">" + esc(row.note) + "</span></td>"
+        + "<td class=\"num\">" + (row.fixed > 0 ? money(row.fixed) : "-") + "</td>"
+        + "<td class=\"num\">" + (row.sandbox > 0 ? money(row.sandbox) : "-") + "</td>"
+        + "<td class=\"num\">" + (row.tokens > 0 ? money(row.tokens) : "-") + "</td>"
+        + "<td class=\"num\">" + money(row.total) + "</td>"
+        + "<td class=\"num\">$" + row.perPR.toFixed(2) + "</td>"
+        + "<td class=\"num\">" + money(row.value) + "</td>"
+        + "</tr>";
+    });
+    el.rows.innerHTML = html;
+
+    el.cheap.textContent = cheapest.name;
+    el.perpr.textContent = "$" + cheapest.perPR.toFixed(2);
+    el.metered.textContent = money(d.tokenMonth);
+
+    var seatRows = fits.filter(function (r) { return r.kind === "seat" && r.fixed > 0; });
+    var bestSeat = seatRows.length ? seatRows[0] : null;
+    var note = s.prs.toLocaleString("en-US") + " PRs cost " + money(d.tokenMonth)
+      + " in metered tokens. " + Math.round(d.hours).toLocaleString("en-US") + " sandbox hours.";
+    if (bestSeat && d.perPR > 0) {
+      var cross = Math.ceil(bestSeat.total / d.perPR);
+      if (cheapest.kind === "seat") {
+        note += " " + bestSeat.name + " is the cheaper buy above " + cross.toLocaleString("en-US") + " PRs a month; below that, buy tokens.";
+      } else {
+        note += " Metered wins here. " + bestSeat.name + " only overtakes it above " + cross.toLocaleString("en-US") + " PRs.";
+      }
+    }
+    if (d.rows[0] !== cheapest) {
+      note += " " + d.rows[0].name + " bills " + money(d.rows[0].total) + " on paper and stops you before the month ends at this volume.";
+    }
+    el.hint.textContent = note;
+  }
+
+  function download(name, text) {
+    var blob = new Blob([text], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      URL.revokeObjectURL(a.href);
+      if (a.parentNode) a.parentNode.removeChild(a);
+    }, 0);
+  }
+
+  if (el.csv) {
+    el.csv.addEventListener("click", function () {
+      var s = state();
+      var d = compute(s);
+      var lines = ["plan,kind,fixed_usd,sandbox_usd,tokens_usd,total_usd,per_pr_usd,token_value_usd,prs_per_month,seats,input_tokens,output_tokens,cache_hit_pct,retry_pct,sandbox_minutes,model"];
+      d.rows.forEach(function (row) {
+        lines.push([
+          row.name, row.kind, row.fixed.toFixed(2), row.sandbox.toFixed(2), row.tokens.toFixed(2),
+          row.total.toFixed(2), row.perPR.toFixed(4), row.value.toFixed(2),
+          s.prs, s.seats, s.tin, s.tout, Math.round(s.hit * 100), Math.round(s.retry * 100),
+          s.minutes, s.model.name
+        ].join(","));
+      });
+      download("coding-agent-pr-cost-" + s.prs + "-prs.csv", lines.join("\n") + "\n");
+    });
+  }
+
+  if (el.reset) {
+    el.reset.addEventListener("click", function () {
+      el.prs.value = DEFAULTS.prs;
+      el.seats.value = DEFAULTS.seats;
+      el.tin.value = DEFAULTS.tin;
+      el.tout.value = DEFAULTS.tout;
+      el.minutes.value = DEFAULTS.minutes;
+      el.hit.value = DEFAULTS.hit;
+      el.retry.value = DEFAULTS.retry;
+      var radio = document.querySelector('input[name="pr-model"][value="' + DEFAULTS.model + '"]');
+      if (radio) radio.checked = true;
+      render();
+    });
+  }
+
+  [el.prs, el.seats, el.tin, el.tout, el.minutes, el.hit, el.retry].forEach(function (input) {
+    if (!input) return;
+    input.addEventListener("input", render);
+    input.addEventListener("change", render);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="pr-model"]'), function (radio) {
+    radio.addEventListener("change", render);
+  });
+
+  render();
+})();
+</script>
