@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handoff Brief — Privacy Notice</title>
+<meta name="robots" content="all">
+<style>
+  :root { --text:#172b4d; --sub:#5e6c84; --line:#e4e6ea; --accent:#0c66e4; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+         color:var(--text); line-height:1.65; background:#fff; }
+  main { max-width: 720px; margin: 0 auto; padding: 56px 24px 96px; }
+  .kicker { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
+  h1 { font-size:30px; line-height:1.25; margin:8px 0 4px; }
+  .date { color:var(--sub); font-size:14px; margin:0 0 32px; }
+  h2 { font-size:18px; margin:36px 0 8px; }
+  p, li { font-size:16px; color:#243b53; }
+  ul { padding-left:20px; }
+  code { background:#f4f5f7; border-radius:4px; padding:1px 5px; font-size:14px; }
+  hr { border:0; border-top:1px solid var(--line); margin:40px 0; }
+  a { color:var(--accent); }
+  footer { color:var(--sub); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">Handoff Brief · Forge app for Jira</div>
+  <h1>Privacy Notice</h1>
+  <p class="date">Last updated 14 December 2026</p>
+
+  <p>Handoff Brief is a Forge app for Jira (app id <code>6f4dab6b-14ad-4837-b8f7-55eb05f454f2</code>).
+     This notice explains what the app does with data, and applies to every site where the app is installed.</p>
+
+  <h2>What the app reads</h2>
+  <p>When someone opens the app's issue panel, or asks the Rovo agent for a handoff brief, the app reads — as that
+     person, with their existing Jira permissions — the fields, status history, comments and remote links of the Jira
+     issue they picked. Nothing else is read. The app cannot see issues, projects or spaces the person could not
+     otherwise see.</p>
+
+  <h2>What the app stores</h2>
+  <p>Nothing is stored on our side. The app has no database, no object storage and no queue. A brief is generated in
+     memory for the request that asked for it and returned to Jira. It exists afterwards only if the user chooses to
+     post it as a comment on the issue, where it is ordinary Jira content governed by that site's own retention and
+     permissions.</p>
+  <p>Atlassian keeps standard Forge invocation logs, which may include the issue key and technical identifiers for
+     troubleshooting. Those logs are retained by Atlassian under the Forge platform terms.</p>
+
+  <h2>Third parties</h2>
+  <p>The default configuration sends no data to any third party. An operator of a site may optionally configure their
+     own OpenAI-compatible model endpoint (Forge variables <code>LLM_BASE_URL</code>, <code>LLM_MODEL</code>,
+     <code>LLM_API_KEY</code>) to rewrite the opening summary. When that is configured, the issue title, the extracted
+     decisions and open questions, and the readiness score of the issue being viewed are sent to that operator's chosen
+     endpoint. The app works fully without it.</p>
+
+  <h2>Personal data</h2>
+  <p>The app does not copy or retain personal data such as account IDs, names or email addresses outside Atlassian.
+     Names appear in a brief only as attribution of a comment, inside Jira.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this notice: <a href="mailto:soliarkim@gmail.com">soliarkim@gmail.com</a></p>
+
+  <hr>
+  <footer>Handoff Brief is an independent project submitted to Codegeist 2026. It is not affiliated with Atlassian.</footer>
+</main>
+</body>
+</html>
