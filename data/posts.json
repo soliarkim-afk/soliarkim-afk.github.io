@@ -6,14 +6,14 @@
       "slug": "2026-12-gemini-4-carbon-vs-claude-fable-5-gpt-6-astra",
       "title": "Gemini 4 Carbon vs. Claude Fable 5 vs. GPT-6 Astra: Dec 2026 Coding Benchmark & API Cost Breakdown",
       "card_title": "Gemini 4 Carbon vs. Claude Fable 5 vs. GPT-6 Astra",
-      "description": "The top seven coding models sit inside 28 Elo points — roughly a coin flip — while their output prices differ by 57x. Here is the per-request math, two diagrams and a calculator that cut my test workload's API bill by 70% against the top-ranked model.",
-      "excerpt": "Seven models, 28 Elo apart, 57x price spread. The per-request cost model — and the routing policy — that took my test workload from $900 a month to $121.",
+      "description": "The top seven coding models sit inside 28 Elo points, roughly a coin flip, while their output prices differ by 57x. The per-request math, two diagrams, and a calculator that cut my test workload's API bill by 70% against the top-ranked model.",
+      "excerpt": "Seven models, 28 Elo apart, 57x price spread. The per-request cost model and the routing policy that took my test workload from $900 a month to $121.",
       "summary": [
-        "<strong>The ranking is not the value.</strong> LMArena Coding puts seven models inside 28 Elo points (about a 54% head-to-head win rate) while output prices run from $0.87 to $50 per 1M tokens.",
+        "<strong>The top seven are 28 Elo points apart.</strong> On LMArena Coding that is a head-to-head win rate of about 54%, while output prices run from $0.87 to $50 per 1M tokens.",
         "<strong>At 3,000 requests/month</strong> (18k input, 2.4k output tokens each), Claude Fable 5 and GPT-6 Astra cost $900; Gemini 4 Carbon costs $360; MiMo-V2.6-Pro costs $29.75.",
-        "<strong>A 70/25/5 routing policy costs $106/month</strong> — 70.5% below the #1-ranked model and 88% below the $50 tier. With an 8% retry rate it is $121 (66% below Carbon).",
-        "<strong>Three multipliers break naive comparisons:</strong> Claude 4.7+ tokenizers emit ~30% more tokens for the same text, OpenAI doubles input above 272K tokens, and Gemini 4 Carbon's promotional price ended on December 1.",
-        "<strong>Run your own numbers</strong> with the calculator below — it uses the same arithmetic, and the price table is published as a CSV you can audit."
+        "<strong>A 70/25/5 routing policy costs $106/month</strong>, 70.5% below the #1-ranked model and 88% below the $50 tier. With an 8% retry rate it is $121, 66% below Carbon.",
+        "<strong>Watch for three multipliers:</strong> Claude 4.7+ tokenizers emit ~30% more tokens for the same text, OpenAI doubles input above 272K tokens, and Carbon's promotional price ended on December 1.",
+        "<strong>Run your own numbers</strong> in the calculator below. Same arithmetic, and the price table ships as a CSV you can audit."
       ],
       "date": "2026-12-13",
       "updated": "2026-12-13",

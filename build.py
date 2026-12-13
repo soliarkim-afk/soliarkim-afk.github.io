@@ -42,7 +42,7 @@ SITE = {
     "name": "StackSignal",
     "tagline": "Independent AI, SaaS & Automation Benchmarks",
     "description": (
-        "Hands-on benchmarks of AI models, SaaS stacks and automation workflows — "
+        "Hands-on benchmarks of AI models, SaaS stacks and automation workflows, "
         "with transparent cost math, reproducible setups and zero fluff."
     ),
     "base_url": "https://soliarkim-afk.github.io",
@@ -396,7 +396,7 @@ def footer_html() -> str:
     </div>
   </div>
   <div class="wrap site-footer__legal">
-    <p>© <span data-year>2026</span> {SITE['name']}. Independent testing. Prices and benchmark scores change — always confirm on the provider's page before you commit budget.</p>
+    <p>© <span data-year>2026</span> {SITE['name']}. Independent testing. Prices and benchmark scores change, so always confirm on the provider's page before you commit budget.</p>
     <p>Some posts may contain affiliate links or advertising; when they do, it is disclosed in the article. Ads never influence a ranking.</p>
   </div>
 </footer>"""
