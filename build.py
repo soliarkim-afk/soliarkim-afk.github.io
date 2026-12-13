@@ -165,7 +165,7 @@ TOOLS = [
         "fragment": "content/tools/llm-cost-calculator.html",
         "date": "2026-12-14",
         "schema": "WebApplication",
-        "byline_note": "Prices checked against seven provider pages",
+        "byline_note": "Runs in your browser, no data sent",
         "priority": "0.7",
     },
     {
@@ -179,7 +179,7 @@ TOOLS = [
         "fragment": "content/tools/automation-roi-calculator.html",
         "date": "2026-12-14",
         "schema": "WebApplication",
-        "byline_note": "Ladders checked against the December 14 teardown",
+        "byline_note": "Ladders from the December 14 teardown",
         "priority": "0.7",
     },
 ]
