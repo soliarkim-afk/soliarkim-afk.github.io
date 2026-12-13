@@ -45,7 +45,7 @@
         "<strong>Every platform meters a different unit.</strong> Zapier counts successful actions (4 per run here), n8n counts whole executions, Make counts module operations, Temporal counts Actions including retries. At six steps the units differ by 4x.",
         "<strong>The cheap plan has a ceiling.</strong> Zapier self-serve stops at 2M tasks ($3,389), n8n Cloud at 500,000 executions ($1,044, and only on monthly billing), Make at 1.5M credits ($1,268.44). Above those lines you are quoting, not buying, and n8n's identical software costs $6,294 as a self-hosted licence at the same 500,000 volume.",
         "<strong>n8n is the cheapest until 500,000 runs and the most expensive at a million.</strong> $244 at 100,000 runs, $1,044 at 500,000, then $14,294 as a Business licence: 58 times the bill for ten times the traffic. Temporal is $500 at 100,000 and $725 at a million, under a self-hosted pool at both.",
-        "<strong>The model call is the bill.</strong> At 1M runs the orchestration ranges from $500 to $12,600 while one Gemini 3.8 Flash call per run costs $4,125 and Opus 5.5 costs $22,000. An 80/20 route cuts the model line by 67%.",
+        "<strong>The model call is the bill.</strong> At 1M runs the orchestration ranges from $725 to $14,294 while one Gemini 3.8 Flash call per run costs $4,125 and Opus 5.5 costs $22,000. An 80/20 route cuts the model line by 67%.",
         "<strong>Retries and latency are priced five different ways</strong> across these platforms, and Fargate's one-minute minimum makes a six-second job 5.4x more expensive than on Cloud Run."
       ],
       "date": "2026-12-14",
@@ -64,7 +64,7 @@
       ],
       "cover": "cover-automation-stack.png",
       "cover_alt": "Abstract editorial cover: four vertical signal bars in indigo, pink, green and blue on a dark grid, labelled Zapier, n8n, Make and Temporal.",
-      "cover_caption": "Same workload, four platforms, one 2.4x spread on the orchestration line and a 32x spread on the model line inside it.",
+      "cover_caption": "Same workload, four platforms: a 5x spread on the orchestration line at 100,000 runs, and a 32x spread on the model line inside every one of them.",
       "og": "og-automation-stack.png",
       "fragment": "content/posts/2026-12-automation-stack-cost-teardown.html",
       "words": 4399,
