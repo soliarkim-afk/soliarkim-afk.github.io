@@ -77,7 +77,6 @@
   }
 
   function runFilter() {
-    if (!cards.length) return;
     var q = normalize(searchInput ? searchInput.value : "").trim();
     var shown = 0;
 

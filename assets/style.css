@@ -125,6 +125,9 @@ body {
 }
 img, svg, video { max-width: 100%; }
 img { height: auto; display: block; }
+/* Cards and the featured block set display:flex/grid, which outranks the UA
+   rule for [hidden]; without this the search and category filters look dead. */
+[hidden] { display: none !important; }
 a { color: inherit; text-decoration: none; }
 a:hover { color: var(--accent); }
 button { font: inherit; color: inherit; }
