@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{PAGE_TITLE}}</title>
 <meta name="description" content="{{DESCRIPTION}}">
-<meta name="theme-color" content="#fcfbf8">
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="{{CANONICAL}}">
 <link rel="alternate" type="application/rss+xml" title="{{SITE_NAME}} RSS" href="{{BASE_URL}}/feed.xml">
@@ -18,67 +18,76 @@
 <meta property="og:image" content="{{BASE_URL}}/assets/img/{{OG_IMAGE}}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:locale" content="ko_KR">
+<meta property="og:locale" content="{{LOCALE}}">
 <meta property="article:published_time" content="{{DATE_ISO}}">
 <meta property="article:modified_time" content="{{UPDATED_ISO}}">
 <meta property="article:section" content="{{CATEGORY}}">
+<meta property="article:tag" content="{{KEYWORDS}}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{TITLE}}">
 <meta name="twitter:description" content="{{DESCRIPTION}}">
 <meta name="twitter:image" content="{{BASE_URL}}/assets/img/{{OG_IMAGE}}">
 <link rel="icon" href="{{BASE_URL}}/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{BASE_URL}}/assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{BASE_URL}}/assets/style.css">
 {{ADSENSE_HEAD}}
 <script type="application/ld+json">{{JSONLD}}</script>
 </head>
 <body>
-<a class="skip-link" href="#main">본문으로 바로 가기</a>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
 {{HEADER}}
 <main id="main">
-  <article class="article">
+  <article class="article" itemscope itemtype="https://schema.org/TechArticle">
     <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{BASE_URL}}/">Home</a><span class="sep">/</span>
+        <a href="{{BASE_URL}}/#{{CATEGORY_SLUG}}">{{CATEGORY}}</a><span class="sep">/</span>
+        <span aria-current="page">{{SHORT_TITLE}}</span>
+      </nav>
+
+      <header class="article__header">
+        <div class="article__kicker">
+          <a class="badge badge--{{CATEGORY_SLUG}}" href="{{BASE_URL}}/#{{CATEGORY_SLUG}}">{{CATEGORY}}</a>
+          <span class="article__kicker-note">Benchmark · {{VERIFIED_DATE}}</span>
+        </div>
+        <h1 itemprop="headline">{{TITLE}}</h1>
+        <p class="article__deck" itemprop="description">{{DESCRIPTION}}</p>
+        <div class="byline">
+          <span class="byline__avatar" aria-hidden="true">S</span>
+          <span class="byline__text">
+            <span class="byline__name">{{AUTHOR}}</span>
+            <span class="byline__meta">
+              <time datetime="{{DATE_ISO}}" itemprop="datePublished">{{DATE_HUMAN}}</time>
+              <span>·</span><span>{{READING_TIME}} min read</span>
+              <span>·</span><span>{{WORDS}} words</span>
+              {{UPDATED_NOTE}}
+            </span>
+          </span>
+          <span class="byline__share">
+            <button type="button" class="btn btn--ghost btn--sm" data-copy-link data-label="Copy link">Copy link</button>
+            <button type="button" class="btn btn--ghost btn--sm" data-share>Share</button>
+          </span>
+        </div>
+      </header>
+
+      {{COVER}}
+
       <div class="article__layout">
         <div class="article__main">
-          <nav class="breadcrumb" aria-label="위치">
-            <a href="{{BASE_URL}}/">홈</a><span class="sep">/</span>
-            <a href="{{BASE_URL}}/#{{CATEGORY_SLUG}}">{{CATEGORY}}</a><span class="sep">/</span>
-            <span>{{SHORT_TITLE}}</span>
-          </nav>
-
-          <header class="article__header">
-            <a class="article__cat" href="{{BASE_URL}}/#{{CATEGORY_SLUG}}">{{CATEGORY}}</a>
-            <h1>{{TITLE}}</h1>
-            <p class="article__deck">{{DESCRIPTION}}</p>
-            <div class="byline">
-              <span class="byline__avatar" aria-hidden="true">줍</span>
-              <span class="byline__text">
-                <span class="byline__name">{{AUTHOR}}</span>
-                <span class="byline__meta">
-                  <time datetime="{{DATE_ISO}}">{{DATE_HUMAN}}</time>
-                  <span>·</span><span>읽는 데 약 {{READING_TIME}}분</span>
-                  {{UPDATED_NOTE}}
-                </span>
-              </span>
-              <span class="byline__share">
-                <button type="button" data-copy-link data-label="링크">링크</button>
-                <button type="button" data-share>공유</button>
-              </span>
-            </div>
-          </header>
-
-          {{COVER}}
+          {{SUMMARY}}
 
           <details class="toc toc--mobile">
-            <summary>이 글의 목차</summary>
-            <div class="toc__body"><ol id="toc-list-mobile"></ol></div>
+            <summary>Contents</summary>
+            <div class="toc__body"><ol>{{TOC_MOBILE}}</ol></div>
           </details>
-
-          {{SUMMARY}}
 
           {{AD_TOP}}
 
-          <div class="article__body">
+          <div class="article__body" itemprop="articleBody">
 {{CONTENT}}
           </div>
 
@@ -89,8 +98,14 @@
           {{AD_BOTTOM}}
 
           <footer class="article__foot">
-            <p><strong>{{SITE_NAME}}</strong>는 공공기관 공고, 주최 측 공지, 공식 안내문을 직접 확인해 정리합니다. 이 글의 정보는 {{VERIFIED_DATE}} 기준이며, 행사·공모전의 기간과 경품은 주최 측 사정에 따라 바뀔 수 있습니다. 응모 전에 반드시 공식 공지를 다시 확인하세요.</p>
-            <p class="disclaimer">이 글은 정보 제공을 목적으로 하며, 특정 상품이나 서비스의 구매를 권유하지 않습니다. 본문에 포함된 제휴·광고 표시가 있는 경우 별도로 밝힙니다. 문의나 정정 요청은 <a href="{{REPO}}/issues">GitHub 저장소 이슈</a>로 남겨 주세요.</p>
+            <div class="author-box">
+              <span class="byline__avatar byline__avatar--lg" aria-hidden="true">S</span>
+              <div>
+                <p class="author-box__name">{{AUTHOR}}</p>
+                <p>Independent benchmarking for AI models, SaaS tools and automation. Every price in this article was read from the provider's own page on {{VERIFIED_DATE}}; benchmark data is dated in the sources section. If a number looks wrong, open an issue and it gets checked.</p>
+              </div>
+            </div>
+            <p class="disclaimer">Disclosure: this article is independent research and contains no paid placement. No provider reviewed or approved it. Prices and leaderboard positions change — re-check before you commit budget. Corrections: <a href="{{REPO}}/issues">GitHub issues</a>.</p>
           </footer>
 
           {{PAGER}}
@@ -98,9 +113,9 @@
 
         <aside class="article__aside">
           <div class="aside__inner">
-            <nav class="toc toc--aside" aria-label="이 글의 목차">
-              <h2>목차</h2>
-              <ol id="toc-list"></ol>
+            <nav class="toc toc--aside" aria-label="On this page">
+              <h2>On this page</h2>
+              <ol>{{TOC_ASIDE}}</ol>
             </nav>
             {{ASIDE_RELATED}}
             {{AD_ASIDE}}
@@ -114,7 +129,7 @@
   </article>
 </main>
 {{FOOTER}}
-<button class="to-top" id="to-top" type="button" aria-label="맨 위로">
+<button class="to-top" id="to-top" type="button" aria-label="Back to top">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>
 </button>
 <script src="{{BASE_URL}}/assets/app.js" defer></script>

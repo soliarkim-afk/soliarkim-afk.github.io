@@ -1,0 +1,11 @@
+# StackSignal — API price snapshot, checked 2026-12-13
+# USD per 1,000,000 tokens. Standard (non-batch) tier unless noted.
+# Sources: provider pricing pages linked in the article. Ranks/Elo: LMArena Coding, snapshot 2026-11-22.
+model,vendor,lmarena_rank,coding_elo,input_per_1m,output_per_1m,cached_input_per_1m,batch_input_per_1m,batch_output_per_1m,context_tokens,max_output_tokens,source,checked
+Gemini 4 Carbon (High),Google,1,1567,4.00,20.00,0.20,2.00,10.00,1048576,65536,https://aistudio.google.com/docs/pricing,2026-12-13
+Gemini 4 Neon (High),Google,2,1558,3.00,15.00,0.15,1.50,7.50,1048576,65536,https://aistudio.google.com/docs/pricing,2026-12-13
+Claude Fable 5 (High),Anthropic,4,1551,10.00,50.00,1.00,5.00,25.00,1000000,128000,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-13
+Claude Opus 4.7 (High),Anthropic,5,1551,5.00,25.00,0.50,2.50,12.50,1000000,128000,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-13
+GPT-6 Astra (Max),OpenAI,7,1548,10.00,50.00,1.00,5.00,25.00,1050000,128000,https://developers.openai.com/api/docs/pricing,2026-12-13
+Muse Spark 1.2 (xHigh),Meta,13,1541,1.25,4.25,0.15,,,1048576,131072,https://dev.meta.ai/docs/pricing-rate-limits,2026-12-13
+MiMo-V2.6-Pro,Xiaomi,15,1539,0.435,0.87,0.0036,,,1048576,131072,https://mimo.mi.com/models/mimo-v2.6-pro,2026-12-13

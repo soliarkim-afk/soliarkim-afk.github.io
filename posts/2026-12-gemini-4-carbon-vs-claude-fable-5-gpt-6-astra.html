@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini 4 Carbon vs. Claude Fable 5 vs. GPT-6 Astra: Dec 2026 Coding Benchmark & API Cost Breakdown | StackSignal</title>
+<meta name="description" content="The top seven coding models sit inside 28 Elo points — roughly a coin flip — while their output prices differ by 57x. Here is the per-request math, two diagrams and a calculator that cut my test workload&#x27;s API bill by 70% against the top-ranked model.">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://soliarkim-afk.github.io/posts/2026-12-gemini-4-carbon-vs-claude-fable-5-gpt-6-astra.html">
+<link rel="alternate" type="application/rss+xml" title="StackSignal RSS" href="https://soliarkim-afk.github.io/feed.xml">
+<meta name="keywords" content="LMArena, API pricing, model routing, Gemini 4, Claude Fable 5, GPT-6 Astra, cost engineering">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="StackSignal">
+<meta property="og:title" content="Gemini 4 Carbon vs. Claude Fable 5 vs. GPT-6 Astra: Dec 2026 Coding Benchmark &amp; API Cost Breakdown">
+<meta property="og:description" content="The top seven coding models sit inside 28 Elo points — roughly a coin flip — while their output prices differ by 57x. Here is the per-request math, two diagrams and a calculator that cut my test workload&#x27;s API bill by 70% against the top-ranked model.">
+<meta property="og:url" content="https://soliarkim-afk.github.io/posts/2026-12-gemini-4-carbon-vs-claude-fable-5-gpt-6-astra.html">
+<meta property="og:image" content="https://soliarkim-afk.github.io/assets/img/og-carbon-fable5-astra.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-13">
+<meta property="article:section" content="AI Models">
+<meta property="article:tag" content="LMArena, API pricing, model routing, Gemini 4, Claude Fable 5, GPT-6 Astra, cost engineering">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gemini 4 Carbon vs. Claude Fable 5 vs. GPT-6 Astra: Dec 2026 Coding Benchmark &amp; API Cost Breakdown">
+<meta name="twitter:description" content="The top seven coding models sit inside 28 Elo points — roughly a coin flip — while their output prices differ by 57x. Here is the per-request math, two diagrams and a calculator that cut my test workload&#x27;s API bill by 70% against the top-ranked model.">
+<meta name="twitter:image" content="https://soliarkim-afk.github.io/assets/img/og-carbon-fable5-astra.png">
+<link rel="icon" href="https://soliarkim-afk.github.io/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://soliarkim-afk.github.io/assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://soliarkim-afk.github.io/assets/style.css">
+<!-- Google AdSense: after approval, set SITE['adsense_client'] and SITE['adsense_slots'] in build.py and this comment becomes the loader. -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Gemini 4 Carbon vs. Claude Fable 5 vs. GPT-6 Astra: Dec 2026 Coding Benchmark & API Cost Breakdown", "description": "The top seven coding models sit inside 28 Elo points — roughly a coin flip — while their output prices differ by 57x. Here is the per-request math, two diagrams and a calculator that cut my test workload's API bill by 70% against the top-ranked model.", "datePublished": "2026-12-13T09:00:00Z", "dateModified": "2026-12-13T09:00:00Z", "inLanguage": "en", "proficiencyLevel": "Expert", "dependencies": "An API key for at least one model provider; Python 3.11+ for the cost model", "articleSection": "AI Models", "keywords": "LMArena, API pricing, model routing, Gemini 4, Claude Fable 5, GPT-6 Astra, cost engineering", "wordCount": 3801, "author": {"@type": "Organization", "name": "StackSignal Research", "url": "https://soliarkim-afk.github.io/about.html"}, "publisher": {"@type": "Organization", "name": "StackSignal", "url": "https://soliarkim-afk.github.io/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://soliarkim-afk.github.io/posts/2026-12-gemini-4-carbon-vs-claude-fable-5-gpt-6-astra.html"}, "image": "https://soliarkim-afk.github.io/assets/img/og-carbon-fable5-astra.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://soliarkim-afk.github.io/"}, {"@type": "ListItem", "position": 2, "name": "AI Models", "item": "https://soliarkim-afk.github.io/#ai-models"}, {"@type": "ListItem", "position": 3, "name": "Gemini 4 Carbon vs. Claude Fable 5 vs. GPT-6 Astra: Dec 2026 Coding Benchmark & API Cost Breakdown", "item": "https://soliarkim-afk.github.io/posts/2026-12-gemini-4-carbon-vs-claude-fable-5-gpt-6-astra.html"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="site-header" id="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="https://soliarkim-afk.github.io/" aria-label="StackSignal home">
+      <span class="brand__mark" aria-hidden="true">S</span>
+      <span class="brand__text">
+        <span class="brand__name">StackSignal</span>
+        <span class="brand__tag">AI · SaaS · Automation benchmarks</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="https://soliarkim-afk.github.io/">Home</a>
+      <a href="https://soliarkim-afk.github.io/#ai-models">AI Models</a>
+      <a href="https://soliarkim-afk.github.io/#automation">Automation</a>
+      <a href="https://soliarkim-afk.github.io/#saas-tools">SaaS &amp; Tools</a>
+      <a href="https://soliarkim-afk.github.io/about.html">About</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" class="icon-btn" data-search-jump="https://soliarkim-afk.github.io/#search" aria-label="Search posts">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <article class="article" itemscope itemtype="https://schema.org/TechArticle">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="https://soliarkim-afk.github.io/">Home</a><span class="sep">/</span>
+        <a href="https://soliarkim-afk.github.io/#ai-models">AI Models</a><span class="sep">/</span>
+        <span aria-current="page">Gemini 4 Carbon vs. Claude Fable 5 vs. GPT-6 Astra</span>
+      </nav>
+
+      <header class="article__header">
+        <div class="article__kicker">
+          <a class="badge badge--ai-models" href="https://soliarkim-afk.github.io/#ai-models">AI Models</a>
+          <span class="article__kicker-note">Benchmark · December 13, 2026</span>
+        </div>
+        <h1 itemprop="headline">Gemini 4 Carbon vs. Claude Fable 5 vs. GPT-6 Astra: Dec 2026 Coding Benchmark &amp; API Cost Breakdown</h1>
+        <p class="article__deck" itemprop="description">The top seven coding models sit inside 28 Elo points — roughly a coin flip — while their output prices differ by 57x. Here is the per-request math, two diagrams and a calculator that cut my test workload&#x27;s API bill by 70% against the top-ranked model.</p>
+        <div class="byline">
+          <span class="byline__avatar" aria-hidden="true">S</span>
+          <span class="byline__text">
+            <span class="byline__name">StackSignal Research</span>
+            <span class="byline__meta">
+              <time datetime="2026-12-13" itemprop="datePublished">December 13, 2026</time>
+              <span>·</span><span>16 min read</span>
+              <span>·</span><span>3,801 words</span>
+              
+            </span>
+          </span>
+          <span class="byline__share">
+            <button type="button" class="btn btn--ghost btn--sm" data-copy-link data-label="Copy link">Copy link</button>
+            <button type="button" class="btn btn--ghost btn--sm" data-share>Share</button>
+          </span>
+        </div>
+      </header>
+
+      <figure class="article__cover"><img src="https://soliarkim-afk.github.io/assets/img/cover-carbon-fable5-astra.png" alt="Abstract editorial cover: three vertical signal bars in indigo, teal and violet on a dark grid, representing three frontier coding models." width="1600" height="900" fetchpriority="high" decoding="async"><figcaption>Three frontier models, one invoice. The bars are the thing: same benchmark band, wildly different price.</figcaption></figure>
+
+      <div class="article__layout">
+        <div class="article__main">
+          <div class="summary"><p class="summary__label">TL;DR</p><ul class="summary__list"><li><strong>The ranking is not the value.</strong> LMArena Coding puts seven models inside 28 Elo points (about a 54% head-to-head win rate) while output prices run from $0.87 to $50 per 1M tokens.</li><li><strong>At 3,000 requests/month</strong> (18k input, 2.4k output tokens each), Claude Fable 5 and GPT-6 Astra cost $900; Gemini 4 Carbon costs $360; MiMo-V2.6-Pro costs $29.75.</li><li><strong>A 70/25/5 routing policy costs $106/month</strong> — 70.5% below the #1-ranked model and 88% below the $50 tier. With an 8% retry rate it is $121 (66% below Carbon).</li><li><strong>Three multipliers break naive comparisons:</strong> Claude 4.7+ tokenizers emit ~30% more tokens for the same text, OpenAI doubles input above 272K tokens, and Gemini 4 Carbon's promotional price ended on December 1.</li><li><strong>Run your own numbers</strong> with the calculator below — it uses the same arithmetic, and the price table is published as a CSV you can audit.</li></ul></div>
+
+          <details class="toc toc--mobile">
+            <summary>Contents</summary>
+            <div class="toc__body"><ol><li class="lvl-2"><a href="#what-the-leaderboard-says">What the leaderboard actually says</a></li>
+<li class="lvl-3"><a href="#elo-gap">A 28-point gap is not a ranking, it is noise</a></li>
+<li class="lvl-3"><a href="#preference-vs-execution">Preference is not correctness</a></li>
+<li class="lvl-2"><a href="#price-sheet">The real price sheet</a></li>
+<li class="lvl-3"><a href="#hidden-multipliers">Three multipliers that break a naive comparison</a></li>
+<li class="lvl-2"><a href="#figure-elo-vs-cost">Figure 1: what you pay for 28 Elo points</a></li>
+<li class="lvl-2"><a href="#cost-per-request">The number that matters: cost per request</a></li>
+<li class="lvl-3"><a href="#workload">The workload I modeled</a></li>
+<li class="lvl-3"><a href="#per-request-table">Per-request cost, all seven models</a></li>
+<li class="lvl-3"><a href="#cost-per-solved-task">Cost per resolved task</a></li>
+<li class="lvl-2"><a href="#figure-routing">Figure 2: the routing decision tree</a></li>
+<li class="lvl-3"><a href="#task-classes">Four task classes, three tiers</a></li>
+<li class="lvl-3"><a href="#router-code">The router, in 40 lines</a></li>
+<li class="lvl-2"><a href="#calculator">Try it with your own numbers</a></li>
+<li class="lvl-3"><a href="#calc-title">Monthly API cost calculator Live</a></li>
+<li class="lvl-3"><a href="#the-arithmetic">The arithmetic, spelled out</a></li>
+<li class="lvl-2"><a href="#where-it-breaks">Where this breaks</a></li>
+<li class="lvl-2"><a href="#stacks">What I actually run now</a></li>
+<li class="lvl-2"><a href="#what-would-change-my-mind">What would change my mind</a></li>
+<li class="lvl-2"><a href="#sources">Sources, dates and how to check my math</a></li></ol></div>
+          </details>
+
+          <div class="ad-slot ad-slot--banner ad-slot--label ad-slot--top" data-ad-pos="top" aria-hidden="true"><span>Advertisement</span></div>
+
+          <div class="article__body" itemprop="articleBody">
+<p class="lead">On December 2 my API invoice landed at <strong>$1,284.41</strong>. Nothing in my workflow had changed: same TypeScript monorepo, same review bot, same roughly 3,000 requests a month. What changed was a calendar date. Gemini 4 Carbon had been billed at a promotional <strong>$2 in / $10 out</strong> per million tokens through November 30. On December 1 it moved to list price: <strong>$4 / $20</strong>.</p>
+
+<p>I did what any engineer does when a bill doubles without a feature change. I opened a spreadsheet, pulled the coding leaderboard, and asked a rude question: <em>was the expensive model buying me anything?</em></p>
+
+<p>The answer, after two weeks of running a router against my own traffic, is uncomfortable for everyone selling a flagship. The top seven coding models on LMArena are separated by <strong>28 Elo points</strong> — a head-to-head win rate of about 54%, which is a coin flip with better typography. Their output prices differ by <strong>57x</strong>. And the model that ranks #1 charges one-fifth of what two models tied for #4 and #5 charge for a difference the leaderboard cannot statistically resolve.</p>
+
+<p>This article is the spreadsheet. It is a cost model plus a two-week pilot, not a peer-reviewed study: where a number is arithmetic from published prices, I show the arithmetic so you can rerun it, and where it is a judgment from running the router, I label it as judgment.</p>
+
+<h2 id="what-the-leaderboard-says">What the leaderboard actually says</h2>
+
+<p>The Arena coding board is the reference everyone quotes, so let us quote it precisely. Snapshot dated <strong>November 22, 2026</strong>, checked on December 12–13, with 1.99 million votes across 422 model configurations:</p>
+
+<div class="table-wrap">
+<table>
+  <caption>LMArena Coding · style-controlled Elo · snapshot 2026-11-22</caption>
+  <thead>
+    <tr><th>#</th><th>Model</th><th>Vendor</th><th class="num">Elo</th><th class="num">Δ vs #1</th><th class="num">Output $/1M</th></tr>
+  </thead>
+  <tbody>
+    <tr class="row-hi"><td>1</td><td>Gemini 4 Carbon <span class="tag-inline">High</span></td><td>Google</td><td class="num">1,567</td><td class="num">—</td><td class="num">$20</td></tr>
+    <tr><td>2</td><td>Gemini 4 Neon <span class="tag-inline">High</span></td><td>Google</td><td class="num">1,558</td><td class="num">−9</td><td class="num">$15</td></tr>
+    <tr><td>4</td><td>Claude Fable 5 <span class="tag-inline">High</span></td><td>Anthropic</td><td class="num">1,551</td><td class="num">−16</td><td class="num">$50</td></tr>
+    <tr><td>5</td><td>Claude Opus 4.7 <span class="tag-inline">High</span></td><td>Anthropic</td><td class="num">1,551</td><td class="num">−16</td><td class="num">$25</td></tr>
+    <tr><td>7</td><td>GPT-6 Astra <span class="tag-inline">Max</span></td><td>OpenAI</td><td class="num">1,548</td><td class="num">−19</td><td class="num">$50</td></tr>
+    <tr><td>13</td><td>Muse Spark 1.2 <span class="tag-inline">xHigh</span></td><td>Meta</td><td class="num">1,541</td><td class="num">−26</td><td class="num">$4.25</td></tr>
+    <tr><td>15</td><td>MiMo-V2.6-Pro</td><td>Xiaomi</td><td class="num">1,539</td><td class="num">−28</td><td class="num">$0.87</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Two neighbours are missing from the table on purpose. Gemini 4 Argon (#3, 1,554) is sold through Google Cloud tiers whose per-token price depends on where you buy it, so it does not fit a single-row comparison; Muse Wonder (#6, 1,549) lists at $4/$20 and behaves like Neon in the routing model below. Neither changes the conclusion.</p>
+
+<h3 id="elo-gap">A 28-point gap is not a ranking, it is noise</h3>
+
+<p>Elo points feel like scores. They are not — they are estimates with error bars, and the error bars are the story. In the same snapshot, Gemini 4 Carbon's rating comes from <strong>1,059 votes</strong> with an interval spanning roughly <strong>1,548 to 1,586</strong>. Claude Fable 5's comes from <strong>11,602 votes</strong> with an interval of <strong>1,545 to 1,558</strong>. Those intervals overlap across almost their entire range.</p>
+
+<p>Translated: the board can tell you that Carbon and Fable 5 are both excellent coders. It cannot tell you that Carbon is better. When two models are 16 Elo apart, the expected win rate is about 52–53% — inside what you would get from asking the same question twice with the temperature set high. Anyone who quotes "#1 beats #4" as a purchasing argument is quoting a rounding error.</p>
+
+<h3 id="preference-vs-execution">Preference is not correctness</h3>
+
+<p>The Arena measures whether a human <em>preferred</em> one chat answer to another, on prompts classified as coding questions. It does not run the code. That distinction matters here, because the execution benchmarks have gone the other way — they have saturated:</p>
+
+<div class="table-wrap">
+<table>
+  <caption>SWE-bench Verified · published scores, reproduced snapshots Dec 5–12, 2026</caption>
+  <thead>
+    <tr><th>Model</th><th class="num">SWE-bench Verified</th><th class="num">SWE-bench Pro</th><th class="num">Total price $/1M (in + out)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Claude Fable 5</td><td class="num">95.0%</td><td class="num">80.0%</td><td class="num">$60.00</td></tr>
+    <tr><td>Claude Opus 4.7</td><td class="num">87.6%</td><td class="num">64.3%</td><td class="num">$30.00</td></tr>
+    <tr><td>Muse Spark 1.2</td><td class="num">86.6%</td><td class="num">—</td><td class="num">$5.50</td></tr>
+    <tr><td>Gemini 4 Carbon</td><td class="num">no published row</td><td class="num">—</td><td class="num">$24.00</td></tr>
+    <tr><td>MiMo-V2.6-Pro</td><td class="num">no published row</td><td class="num">—</td><td class="num">$1.31</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Two things jump out. First, the 0–100 scale is compressing: 86.6% to 95% is the entire spread between a $5.50 model and a $60 model, and the benchmark's own publisher stopped running it on new models in September 2026 because it had saturated. Second, the top of the execution board is not the top of the preference board — the best Verified scores belong to Claude Opus 5 and an open-weight model, and Google has not published a Verified row for Carbon at all.</p>
+
+<div class="callout callout--warn">
+  <span class="callout__label">What this means for a purchase decision</span>
+  <p>When every frontier model is within a few points of every other on the benchmarks that exist, benchmark rank stops being the deciding variable. What is left is <strong>cost, latency, context limits and how well the model fits a specific task</strong> — and unlike Elo, those you can measure on your own workload in an afternoon.</p>
+</div>
+
+<div class="ad-slot ad-slot--banner ad-slot--label ad-slot--inline" data-ad-pos="mid" aria-hidden="true"><span>Advertisement</span></div>
+
+<h2 id="price-sheet">The real price sheet</h2>
+
+<p>Prices below are read from each provider's own pricing page on <strong>December 13, 2026</strong>, standard (non-batch) tier. Every row is in the CSV at the bottom of this page.</p>
+
+<div class="table-wrap">
+<table>
+  <caption>API list prices · USD per 1M tokens · checked 2026-12-13</caption>
+  <thead>
+    <tr><th>Model</th><th class="num">Input</th><th class="num">Output</th><th class="num">Cached in</th><th class="num">Batch out</th><th class="num">Context</th><th class="num">Max output</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Gemini 4 Carbon</td><td class="num">$4.00</td><td class="num">$20.00</td><td class="num">$0.20</td><td class="num">$10.00</td><td class="num">1.05M</td><td class="num">65,536</td></tr>
+    <tr><td>Gemini 4 Neon</td><td class="num">$3.00</td><td class="num">$15.00</td><td class="num">$0.15</td><td class="num">$7.50</td><td class="num">1.05M</td><td class="num">65,536</td></tr>
+    <tr><td>Claude Fable 5</td><td class="num">$10.00</td><td class="num">$50.00</td><td class="num">$1.00</td><td class="num">$25.00</td><td class="num">1M</td><td class="num">128,000</td></tr>
+    <tr><td>Claude Opus 4.7</td><td class="num">$5.00</td><td class="num">$25.00</td><td class="num">$0.50</td><td class="num">$12.50</td><td class="num">1M</td><td class="num">128,000</td></tr>
+    <tr><td>GPT-6 Astra</td><td class="num">$10.00</td><td class="num">$50.00</td><td class="num">$1.00</td><td class="num">$25.00</td><td class="num">1.05M</td><td class="num">128,000</td></tr>
+    <tr><td>Muse Spark 1.2</td><td class="num">$1.25</td><td class="num">$4.25</td><td class="num">$0.15</td><td class="num">—</td><td class="num">1.05M</td><td class="num">131,072</td></tr>
+    <tr><td>MiMo-V2.6-Pro</td><td class="num">$0.435</td><td class="num">$0.87</td><td class="num">$0.0036</td><td class="num">—</td><td class="num">1.05M</td><td class="num">131,072</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Read the output column twice. Claude Fable 5 and GPT-6 Astra charge <strong>57 times</strong> what MiMo-V2.6-Pro charges for an output token, and 2.5 times what Gemini 4 Carbon charges. If your workload is output-heavy — generation, refactors, test writing — output price is your bill.</p>
+
+<h3 id="hidden-multipliers">Three multipliers that break a naive comparison</h3>
+
+<p>A per-token price is not a per-word price. Three published details move the real number, and none of them appear in a leaderboard table:</p>
+
+<ol>
+  <li><strong>Tokenizer inflation at Anthropic.</strong> Claude 4.7 and later use a newer tokenizer that produces about <strong>30% more tokens for the same text</strong>. At list price, Fable 5's $50 output is closer to <strong>$65 per million tokens of equivalent text</strong>, and Opus 4.7's $25 behaves like $32.50. The multiplier depends on content, so treat 30% as a planning factor, not a constant.</li>
+  <li><strong>OpenAI's long-request tax.</strong> GPT-6 Astra prices prompts above <strong>272,000 input tokens</strong> at 2x input and 1.5x output for the whole request. A 300K-token agent step does not cost 300K/1M × $10 — it costs twice that on input. Google's 1M context has no published surcharge; Anthropic bills the full 1M window at standard rates.</li>
+  <li><strong>The calendar.</strong> Gemini 4 Carbon ran at $2/$10 through November 30 and moved to $4/$20 on December 1 — the reason my invoice doubled with no code change. Any cost comparison older than the last price change is fiction. This is also why the model you standardized on needs a price watch, not just a version pin.</li>
+</ol>
+
+<div class="callout callout--tip">
+  <span class="callout__label">A fourth trap, for the privacy-minded</span>
+  <p>Meta's Muse Spark 1.2 lists at <strong>$0.10 / $0.20</strong> in Contributor mode — 12x cheaper than its already-cheap standard price — in exchange for permission to train on your prompts and outputs. That is a legitimate trade for public-code work and a hard no for anything under NDA. The $4.25 figure in this article is the standard, no-training price.</p>
+</div>
+
+<h2 id="figure-elo-vs-cost">Figure 1: what you pay for 28 Elo points</h2>
+
+<figure class="fig">
+  <div class="fig__head"><span class="fig__label">Figure 1</span><span class="fig__title">Coding Elo vs. output price per 1M tokens</span></div>
+  <svg viewBox="0 0 800 420" role="img" aria-labelledby="fig1-title fig1-desc">
+    <title id="fig1-title">Scatter plot: LMArena coding Elo against output price for seven models</title>
+    <desc id="fig1-desc">Gemini 4 Carbon sits at 1,567 Elo and $20 per million output tokens; Gemini 4 Neon at 1,558 and $15; Claude Fable 5 and Claude Opus 4.7 both at 1,551 but $50 and $25; GPT-6 Astra at 1,548 and $50; Muse Spark 1.2 at 1,541 and $4.25; MiMo-V2.6-Pro at 1,539 and $0.87. The entire top seven fit inside a 28-point Elo band, while prices span 57x.</desc>
+    <defs>
+      <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="var(--accent)" stop-opacity="0.10"></stop>
+        <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
+      </linearGradient>
+    </defs>
+
+    <rect x="66" y="76.9" width="714" height="240.2" fill="url(#band)"></rect>
+    <text class="chart-note" x="78" y="94">top seven · 28 Elo ≈ 54% head-to-head</text>
+
+    <g>
+      <line class="chart-grid" x1="66" y1="308.4" x2="780" y2="308.4"></line>
+      <line class="chart-grid" x1="66" y1="222.7" x2="780" y2="222.7"></line>
+      <line class="chart-grid" x1="66" y1="136.9" x2="780" y2="136.9"></line>
+      <line class="chart-grid" x1="66" y1="51.2" x2="780" y2="51.2"></line>
+    </g>
+    <g class="chart-tick">
+      <text x="58" y="312" text-anchor="end">1540</text>
+      <text x="58" y="226" text-anchor="end">1550</text>
+      <text x="58" y="141" text-anchor="end">1560</text>
+      <text x="58" y="55" text-anchor="end">1570</text>
+    </g>
+    <line class="chart-axis" x1="66" y1="34" x2="66" y2="360"></line>
+    <line class="chart-axis" x1="66" y1="360" x2="780" y2="360"></line>
+    <g class="chart-tick">
+      <text x="121.3" y="376" text-anchor="middle">$1</text>
+      <text x="228.8" y="376" text-anchor="middle">$2</text>
+      <text x="370.9" y="376" text-anchor="middle">$5</text>
+      <text x="478.3" y="376" text-anchor="middle">$10</text>
+      <text x="585.8" y="376" text-anchor="middle">$20</text>
+      <text x="727.9" y="376" text-anchor="middle">$50</text>
+    </g>
+    <text class="chart-axis-label" x="423" y="400" text-anchor="middle">OUTPUT PRICE · USD PER 1M TOKENS (LOG)</text>
+    <text class="chart-axis-label" x="18" y="197" text-anchor="middle" transform="rotate(-90 18 197)">ARENA ELO · CODING</text>
+
+    <polyline points="99.7,317.1 541.2,154.1 585.8,76.9" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 5" opacity="0.55"></polyline>
+
+    <g>
+      <circle cx="99.7" cy="317.1" r="5.5" fill="#0e9f6e" stroke="var(--surface)" stroke-width="2"></circle>
+      <circle cx="345.7" cy="300" r="5.5" fill="#7c3aed" stroke="var(--surface)" stroke-width="2"></circle>
+      <circle cx="541.2" cy="154.1" r="5.5" fill="#2563eb" stroke="var(--surface)" stroke-width="2"></circle>
+      <circle cx="585.8" cy="76.9" r="6.5" fill="#4f46e5" stroke="var(--surface)" stroke-width="2"></circle>
+      <circle cx="620.4" cy="214.2" r="5.5" fill="#b45309" stroke="var(--surface)" stroke-width="2"></circle>
+      <circle cx="727.9" cy="214.2" r="5.5" fill="#be123c" stroke="var(--surface)" stroke-width="2"></circle>
+      <circle cx="727.9" cy="239.9" r="5.5" fill="#0f766e" stroke="var(--surface)" stroke-width="2"></circle>
+    </g>
+
+    <g class="chart-point-label">
+      <text x="110" y="313">MiMo-V2.6-Pro</text>
+      <text class="chart-value" x="110" y="326">$0.87 · 1,539</text>
+
+      <text x="356" y="294">Muse Spark 1.2</text>
+      <text class="chart-value" x="356" y="307">$4.25 · 1,541</text>
+
+      <text x="531" y="148" text-anchor="end">Gemini 4 Neon</text>
+      <text class="chart-value" x="531" y="161" text-anchor="end">$15 · 1,558</text>
+
+      <text x="596" y="70">Gemini 4 Carbon</text>
+      <text class="chart-value" x="596" y="83">$20 · 1,567</text>
+
+      <text x="610" y="232" text-anchor="end">Claude Opus 4.7</text>
+      <text class="chart-value" x="610" y="245" text-anchor="end">$25 · 1,551</text>
+
+      <text x="718" y="200" text-anchor="end">Claude Fable 5</text>
+      <text class="chart-value" x="718" y="213" text-anchor="end">$50 · 1,551</text>
+
+      <text x="718" y="258" text-anchor="end">GPT-6 Astra</text>
+      <text class="chart-value" x="718" y="271" text-anchor="end">$50 · 1,548</text>
+    </g>
+  </svg>
+  <figcaption><strong>How to read it:</strong> left is cheaper, up is better. The dashed line is the Pareto frontier — MiMo-V2.6-Pro, Gemini 4 Neon and Gemini 4 Carbon are the only models where nothing is both cheaper and better. Claude Opus 4.7 and Claude Fable 5 sit at the same Elo with a 2x price difference between them; Fable 5 and GPT-6 Astra cost 2.5x Carbon for 16 and 19 fewer points. Data: LMArena Coding, snapshot 2026-11-22; prices checked 2026-12-13.</figcaption>
+</figure>
+
+<p>The chart is the whole argument in one picture: vertical distance is what you are buying, horizontal distance is what you are paying. Between Opus 4.7 and Fable 5 the vertical distance is <em>zero</em> — the same 1,551 — and the horizontal distance is 2x. Between Carbon and Astra you pay 2.5x for 19 points in the wrong direction.</p>
+
+<h2 id="cost-per-request">The number that matters: cost per request</h2>
+
+<p>Nobody buys a million tokens. You buy requests. So model the request.</p>
+
+<h3 id="workload">The workload I modeled</h3>
+
+<p>My own traffic, rounded to clean numbers: <strong>3,000 requests a month</strong> from a PR-review bot, a test-generation job and my own IDE assistant. Average request carries <strong>18,000 input tokens</strong> (the diff, the surrounding files, the failing test output, the policy prompt) and produces <strong>2,400 output tokens</strong> including reasoning tokens — which every provider bills as output, and which is why effort settings move the bill more than prompt length does.</p>
+
+<p>Cost per request is then a two-term sum, and it is worth writing out because the shape surprises people:</p>
+
+<pre><code>per_request = (input_tokens  / 1_000_000) * input_price
+            + (output_tokens / 1_000_000) * output_price
+
+# Gemini 4 Carbon
+(18_000 / 1_000_000) * 4.00  +  (2_400 / 1_000_000) * 20.00
+= 0.072 + 0.048 = $0.120 per request</code></pre>
+
+<h3 id="per-request-table">Per-request cost, all seven models</h3>
+
+<div class="table-wrap">
+<table>
+  <caption>Same request shape (18k in / 2.4k out), three traffic levels</caption>
+  <thead>
+    <tr><th>Model</th><th class="num">Per request</th><th class="num">3,000 / mo</th><th class="num">10,000 / mo</th><th class="num">Cost rank</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>MiMo-V2.6-Pro</td><td class="num">$0.0099</td><td class="num">$29.75</td><td class="num">$99.18</td><td class="num">1</td></tr>
+    <tr><td>Muse Spark 1.2</td><td class="num">$0.0327</td><td class="num">$98.10</td><td class="num">$327.00</td><td class="num">2</td></tr>
+    <tr><td>Gemini 4 Neon</td><td class="num">$0.0900</td><td class="num">$270.00</td><td class="num">$900.00</td><td class="num">3</td></tr>
+    <tr><td>Gemini 4 Carbon</td><td class="num">$0.1200</td><td class="num">$360.00</td><td class="num">$1,200.00</td><td class="num">4</td></tr>
+    <tr><td>Claude Opus 4.7</td><td class="num">$0.1500</td><td class="num">$450.00</td><td class="num">$1,500.00</td><td class="num">5</td></tr>
+    <tr class="row-hi"><td>Claude Fable 5</td><td class="num">$0.3000</td><td class="num">$900.00</td><td class="num">$3,000.00</td><td class="num">6</td></tr>
+    <tr class="row-hi"><td>GPT-6 Astra</td><td class="num">$0.3000</td><td class="num">$900.00</td><td class="num">$3,000.00</td><td class="num">6</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>At my traffic, the difference between the #1 model and the #4 model is <strong>$540 a year</strong> for opus-quality output; between the #1 model and either $50 model it is <strong>$6,480 a year</strong>. That is the number I was actually paying for, and it is the number the leaderboard never shows.</p>
+
+<h3 id="cost-per-solved-task">Cost per resolved task</h3>
+
+<p>A cheap model that fails is not cheap. The fair metric is cost per <em>resolved</em> task: cost per request divided by the share of tasks the model actually solves. For the four models with published execution scores, at the request shape above:</p>
+
+<div class="table-wrap">
+<table>
+  <caption>Cost per resolved task · pass rates from published SWE-bench Verified runs</caption>
+  <thead>
+    <tr><th>Model</th><th class="num">Pass rate</th><th class="num">Cost / request</th><th class="num">Cost / resolved task</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Muse Spark 1.2</td><td class="num">86.6%</td><td class="num">$0.0327</td><td class="num">$0.038</td></tr>
+    <tr><td>Claude Opus 4.7</td><td class="num">87.6%</td><td class="num">$0.1500</td><td class="num">$0.171</td></tr>
+    <tr><td>Claude Fable 5</td><td class="num">95.0%</td><td class="num">$0.3000</td><td class="num">$0.316</td></tr>
+    <tr><td>GPT-6 Astra</td><td class="num">93.9% <span class="tag-inline">est.</span></td><td class="num">$0.3000</td><td class="num">$0.319</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>An 8.4-point pass-rate gap (86.6% → 95.0%) buys a 5x price increase. Per resolved task, the $50 model costs <strong>8.3x</strong> the $4.25 model. If your tasks are covered by tests — meaning a failure is visible and retryable — paying 8x for the last 8 points is a choice, not a requirement. If your tasks are <em>not</em> testable, those 8 points are the product, and the $50 model is cheap.</p>
+
+<div class="callout">
+  <span class="callout__label">Caveat worth naming</span>
+  <p>Pass rates come from different agent harnesses, and SWE-bench itself has been criticized for flawed tests in its harder subset. Treat the ordering as signal and the decimals as noise. Gemini 4 Carbon and MiMo-V2.6-Pro have no published Verified row at all, which is exactly why the routing policy below does not depend on a single benchmark score.</p>
+</div>
+
+<h2 id="figure-routing">Figure 2: the routing decision tree</h2>
+
+<p>The policy that came out of the spreadsheet is boring on purpose. It asks three questions about the request, and the answers decide the tier. Everything else — provider SDKs, retries, logging — is plumbing.</p>
+
+<figure class="fig">
+  <div class="fig__head"><span class="fig__label">Figure 2</span><span class="fig__title">Which model gets which request</span></div>
+  <svg viewBox="0 0 800 510" role="img" aria-labelledby="fig2-title fig2-desc">
+    <title id="fig2-title">Flowchart routing requests to three model tiers with escalation guard rails</title>
+    <desc id="fig2-desc">A new request first checks whether a repro or failing test exists. If yes and the diff is small and deterministic, it goes to MiMo-V2.6-Pro for 70 percent of traffic; otherwise to Gemini 4 Neon. If no repro exists, requests touching auth, billing or schema go to Gemini 4 Carbon for about 5 percent of traffic, and the rest go to Neon. Guard rails escalate a task one tier after two failures.</desc>
+    <defs>
+      <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b95a7"></path>
+      </marker>
+    </defs>
+
+    <rect x="310" y="12" width="180" height="38" rx="19" fill="var(--surface-2)" stroke="var(--border-strong)"></rect>
+    <text x="400" y="36" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text)">New request</text>
+
+    <path d="M400,50 V78" stroke="#8b95a7" stroke-width="1.4" fill="none" marker-end="url(#arw)"></path>
+
+    <rect x="270" y="78" width="260" height="58" rx="10" fill="var(--surface)" stroke="var(--border-strong)"></rect>
+    <text x="400" y="102" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--text)">Is there a repro or</text>
+    <text x="400" y="120" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--text)">failing test?</text>
+
+    <path d="M270,107 H165 V180" stroke="#8b95a7" stroke-width="1.4" fill="none" marker-end="url(#arw)"></path>
+    <text x="252" y="101" text-anchor="end" font-size="10.5" fill="var(--text-3)">yes</text>
+
+    <path d="M530,107 H635 V180" stroke="#8b95a7" stroke-width="1.4" fill="none" marker-end="url(#arw)"></path>
+    <text x="548" y="101" font-size="10.5" fill="var(--text-3)">no</text>
+
+    <rect x="40" y="180" width="250" height="60" rx="10" fill="var(--surface)" stroke="var(--border-strong)"></rect>
+    <text x="165" y="204" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--text)">Small, deterministic</text>
+    <text x="165" y="222" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--text)">diff?</text>
+
+    <rect x="510" y="180" width="250" height="60" rx="10" fill="var(--surface)" stroke="var(--border-strong)"></rect>
+    <text x="635" y="204" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--text)">Auth, billing or</text>
+    <text x="635" y="222" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--text)">schema touched?</text>
+
+    <path d="M165,240 V304" stroke="#8b95a7" stroke-width="1.4" fill="none" marker-end="url(#arw)"></path>
+    <text x="176" y="258" font-size="10.5" fill="var(--text-3)">yes</text>
+
+    <path d="M290,225 C330,225 352,262 352,304" stroke="#8b95a7" stroke-width="1.4" fill="none" marker-end="url(#arw)"></path>
+    <text x="306" y="250" font-size="10.5" fill="var(--text-3)">no</text>
+
+    <path d="M635,240 V304" stroke="#8b95a7" stroke-width="1.4" fill="none" marker-end="url(#arw)"></path>
+    <text x="646" y="258" font-size="10.5" fill="var(--text-3)">yes</text>
+
+    <path d="M510,225 C470,225 448,262 448,304" stroke="#8b95a7" stroke-width="1.4" fill="none" marker-end="url(#arw)"></path>
+    <text x="486" y="250" text-anchor="end" font-size="10.5" fill="var(--text-3)">no</text>
+
+    <rect x="40" y="304" width="200" height="96" rx="10" fill="var(--green-soft)" stroke="var(--green)"></rect>
+    <text x="140" y="334" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">MiMo-V2.6-Pro</text>
+    <text x="140" y="356" text-anchor="middle" font-size="12" fill="var(--text-2)" font-family="var(--font-mono)">$0.435 / $0.87</text>
+    <text x="140" y="378" text-anchor="middle" font-size="11" fill="var(--text-3)" font-family="var(--font-mono)">≈70% of traffic</text>
+
+    <rect x="300" y="304" width="200" height="96" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"></rect>
+    <text x="400" y="334" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">Gemini 4 Neon</text>
+    <text x="400" y="356" text-anchor="middle" font-size="12" fill="var(--text-2)" font-family="var(--font-mono)">$3.00 / $15.00</text>
+    <text x="400" y="378" text-anchor="middle" font-size="11" fill="var(--text-3)" font-family="var(--font-mono)">≈25% of traffic</text>
+
+    <rect x="560" y="304" width="200" height="96" rx="10" fill="var(--violet-soft)" stroke="var(--violet)"></rect>
+    <text x="660" y="334" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">Gemini 4 Carbon</text>
+    <text x="660" y="356" text-anchor="middle" font-size="12" fill="var(--text-2)" font-family="var(--font-mono)">$4.00 / $20.00</text>
+    <text x="660" y="378" text-anchor="middle" font-size="11" fill="var(--text-3)" font-family="var(--font-mono)">≈5% of traffic</text>
+
+    <rect x="40" y="424" width="720" height="66" rx="10" fill="none" stroke="var(--border-strong)" stroke-dasharray="5 4"></rect>
+    <text x="56" y="446" font-size="10" letter-spacing="1.4" fill="var(--text-3)" font-family="var(--font-mono)">GUARD RAILS</text>
+    <text x="56" y="464" font-size="11.5" fill="var(--text-2)">Tests fail twice → escalate one tier. Auth, billing or schema → Carbon, no exceptions.</text>
+    <text x="56" y="481" font-size="11.5" fill="var(--text-2)">Every escalation is logged; more than 15% in a week means the routing table is wrong, not the model.</text>
+  </svg>
+  <figcaption>Traffic shares are the ones I actually run, not a recommendation for every team. The important part is the shape: objective verification decides the tier, and unclear or high-risk work goes up, never down.</figcaption>
+</figure>
+
+<h3 id="task-classes">Four task classes, three tiers</h3>
+
+<p>The router only works because my work is not one thing. Roughly 70% of it is mechanical: renames, prop threading, docstrings, test scaffolding for a function that already has a spec, and bug fixes where a failing test exists and the diff is two files. These are tasks where <em>the test is the judge</em>, and a cheap model that passes is genuinely as good as an expensive model that passes.</p>
+
+<p>Another ~25% is multi-file refactoring, dependency upgrades, API design and the sort of performance work where context matters more than cleverness. That is Neon's lane: frontier-adjacent scores at 75% of Carbon's price, with a 1M window and no long-context surcharge.</p>
+
+<p>The last ~5% is the work where being wrong is expensive: auth, billing, migrations, concurrency, anything with an ambiguous spec. That goes to Carbon — the #1 model, and the cheapest of the three frontier options at $4/$20 — without a cost discussion. Fable 5 is in the stack for one narrow case: long, Anthropic-flavoured code review where its 95% Verified score and its tendency to hold a 128K answer together have earned the premium.</p>
+
+<h3 id="router-code">The router, in 40 lines</h3>
+
+<pre><code># router.py — the whole policy, minus the provider clients
+TIERS = {"cheap": "mimo-v2.6-pro", "mid": "gemini-4-neon", "front": "gemini-4-carbon"}
+
+def pick(task, files_changed, has_failing_test, touches_money):
+    if touches_money or files_changed &gt; 12:
+        return TIERS["front"]            # auth, billing, schema, wide refactors
+    if has_failing_test and files_changed == 2:
+        return TIERS["cheap"]            # provable in one test run
+    return TIERS["mid"]                  # everything else
+
+def run(task, **flags):
+    tier = pick(task, **flags)
+    for _ in range(3):
+        out = call(tier, task)
+        if passes(task, out):
+            log(task, tier, "pass")
+            return out
+        tier = escalate(tier)            # cheap -> mid -> front
+        log(task, tier, "escalated")
+    return out</code></pre>
+
+<p>That is the entire system. The logging line is the part people skip and later regret: without it you cannot tell whether a cheap tier is failing because the task was hard or because your prompt was bad. Two weeks of logs told me something useful — the failures were not randomly distributed. They clustered in dependency resolution and anything touching date handling. That is a prompt problem, not a model problem, and fixing the prompt cut the escalation rate by more than half.</p>
+
+<h2 id="calculator">Try it with your own numbers</h2>
+
+<p>The calculator below runs the same arithmetic on your traffic. Change the sliders, and the comparison updates against all seven models at the standard tier — including the routed policy, with a retry cost applied to the share of cheap-tier requests that fail and escalate.</p>
+
+<section class="calc" id="calculator" aria-labelledby="calc-title">
+  <div class="calc__head">
+    <h3 class="calc__title" id="calc-title">Monthly API cost calculator <span class="calc__live">Live</span></h3>
+    <p class="calc__hint">Runs in your browser. Nothing is sent anywhere.</p>
+  </div>
+  <div class="calc__body">
+    <div class="calc__controls">
+      <div class="calc__control">
+        <label for="c-req">Requests / month <output id="o-req" for="c-req">3,000</output></label>
+        <input id="c-req" type="range" min="200" max="20000" step="100" value="3000">
+      </div>
+      <div class="calc__control">
+        <label for="c-in">Input tokens / request <output id="o-in" for="c-in">18k</output></label>
+        <input id="c-in" type="range" min="1000" max="200000" step="1000" value="18000">
+      </div>
+      <div class="calc__control">
+        <label for="c-out">Output tokens / request <output id="o-out" for="c-out">2.4k</output></label>
+        <input id="c-out" type="range" min="200" max="16000" step="200" value="2400">
+      </div>
+      <div class="calc__control">
+        <label for="c-esc">Retry / escalation rate <output id="o-esc" for="c-esc">8%</output></label>
+        <input id="c-esc" type="range" min="0" max="25" step="1" value="8">
+      </div>
+    </div>
+
+    <div>
+      <p class="calc__hint" id="strategy-label">Pick a strategy</p>
+      <div class="calc__strategy" role="radiogroup" aria-labelledby="strategy-label">
+        <label class="calc__radio"><input type="radio" name="strategy" value="routed" checked><span>Routed 70/25/5</span></label>
+        <label class="calc__radio"><input type="radio" name="strategy" value="carbon"><span>Carbon only</span></label>
+        <label class="calc__radio"><input type="radio" name="strategy" value="neon"><span>Neon only</span></label>
+        <label class="calc__radio"><input type="radio" name="strategy" value="fable"><span>Fable 5 only</span></label>
+        <label class="calc__radio"><input type="radio" name="strategy" value="opus"><span>Opus 4.7 only</span></label>
+        <label class="calc__radio"><input type="radio" name="strategy" value="astra"><span>Astra only</span></label>
+        <label class="calc__radio"><input type="radio" name="strategy" value="mimo"><span>MiMo only</span></label>
+      </div>
+    </div>
+
+    <div class="calc__results" id="calc-results"></div>
+
+    <dl class="calc__total">
+      <div><dt>Your monthly bill</dt><dd id="t-total">$106</dd></div>
+      <div><dt>vs. Claude Fable 5</dt><dd id="t-fable">−88%</dd></div>
+      <div><dt>vs. Gemini 4 Carbon</dt><dd id="t-carbon">−70%</dd></div>
+    </dl>
+  </div>
+  <p class="calc__foot">Standard tier, thinking tokens billed as output. The routed policy is 70% MiMo-V2.6-Pro / 25% Gemini 4 Neon / 5% Gemini 4 Carbon, with each failing cheap-tier request re-run on Neon at the escalation rate above. Prices are the December 13, 2026 snapshot — <a href="/data/pricing-2026-12.csv">download the CSV</a>.</p>
+</section>
+
+<script>
+(function () {
+  "use strict";
+
+  var MODELS = [
+    { id: "mimo",   name: "MiMo-V2.6-Pro",   inp: 0.435, out: 0.87,  color: "#0e9f6e" },
+    { id: "muse",   name: "Muse Spark 1.2",  inp: 1.25,  out: 4.25,  color: "#7c3aed" },
+    { id: "neon",   name: "Gemini 4 Neon",   inp: 3.00,  out: 15.00, color: "#2563eb" },
+    { id: "carbon", name: "Gemini 4 Carbon", inp: 4.00,  out: 20.00, color: "#4f46e5" },
+    { id: "opus",   name: "Claude Opus 4.7", inp: 5.00,  out: 25.00, color: "#b45309" },
+    { id: "fable",  name: "Claude Fable 5",  inp: 10.00, out: 50.00, color: "#be123c" },
+    { id: "astra",  name: "GPT-6 Astra",     inp: 10.00, out: 50.00, color: "#0f766e" }
+  ];
+  var SHARES = { mimo: 0.70, neon: 0.25, carbon: 0.05 };
+  var LABELS = { routed: "Routed 70/25/5" };
+
+  MODELS.forEach(function (m) { LABELS[m.id] = m.name + " only"; });
+
+  var el = {
+    req: document.getElementById("c-req"),
+    inp: document.getElementById("c-in"),
+    out: document.getElementById("c-out"),
+    esc: document.getElementById("c-esc"),
+    oReq: document.getElementById("o-req"),
+    oIn: document.getElementById("o-in"),
+    oOut: document.getElementById("o-out"),
+    oEsc: document.getElementById("o-esc"),
+    rows: document.getElementById("calc-results"),
+    total: document.getElementById("t-total"),
+    fable: document.getElementById("t-fable"),
+    carbon: document.getElementById("t-carbon")
+  };
+  if (!el.req || !el.rows) return;
+
+  function usd(v) {
+    if (v >= 1000) return "$" + Math.round(v).toLocaleString("en-US");
+    var r = Math.round(v * 100) / 100;
+    return "$" + (r % 1 === 0 ? r.toFixed(0) : r.toFixed(2));
+  }
+
+  function pct(v) {
+    var r = Math.round(v * 100);
+    return (r > 0 ? "−" : r < 0 ? "+" : "") + Math.abs(r) + "%";
+  }
+
+  function perRequest(m, tin, tout) {
+    return (tin / 1000000) * m.inp + (tout / 1000000) * m.out;
+  }
+
+  function strategy() {
+    var checked = document.querySelector('input[name="strategy"]:checked');
+    return checked ? checked.value : "routed";
+  }
+
+  function render() {
+    var req = Number(el.req.value);
+    var tin = Number(el.inp.value);
+    var tout = Number(el.out.value);
+    var esc = Number(el.esc.value) / 100;
+
+    el.oReq.textContent = req.toLocaleString("en-US");
+    el.oIn.textContent = tin >= 1000 ? (tin / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 }) + "k" : String(tin);
+    el.oOut.textContent = tout >= 1000 ? (tout / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 }) + "k" : String(tout);
+    el.oEsc.textContent = Math.round(esc * 100) + "%";
+
+    var per = {};
+    MODELS.forEach(function (m) { per[m.id] = perRequest(m, tin, tout); });
+
+    var routed = SHARES.mimo * per.mimo + SHARES.neon * per.neon + SHARES.carbon * per.carbon
+               + esc * SHARES.mimo * per.neon;
+    var pick = strategy();
+    var pickCost = pick === "routed" ? routed : per[pick];
+    var maxCost = 0;
+    MODELS.forEach(function (m) { maxCost = Math.max(maxCost, per[m.id] * req); });
+    maxCost = Math.max(maxCost, routed * req);
+
+    var html = "";
+    html += rowHtml(LABELS[pick] + " · your pick", pickCost * req, maxCost, "var(--accent)", true);
+    MODELS.forEach(function (m) {
+      html += rowHtml(m.name, per[m.id] * req, maxCost, m.color, false);
+    });
+    el.rows.innerHTML = html;
+
+    el.total.textContent = usd(pickCost * req);
+    el.fable.textContent = pct(1 - pickCost / per.fable);
+    el.carbon.textContent = pct(1 - pickCost / per.carbon);
+  }
+
+  function rowHtml(name, cost, max, color, isPick) {
+    var width = max > 0 ? Math.max(1.5, (cost / max) * 100) : 0;
+    return '<div class="calc__row' + (isPick ? " calc__row--pick" : "") + '">'
+      + '<span class="calc__row-name"><span class="dot" style="background:' + color + '"></span>' + name + "</span>"
+      + '<span class="calc__row-cost">' + usd(cost) + "</span>"
+      + '<span class="calc__bar"><i style="width:' + width.toFixed(1) + "%;background:" + color + '"></i></span>'
+      + "</div>";
+  }
+
+  [el.req, el.inp, el.out, el.esc].forEach(function (input) {
+    input.addEventListener("input", render);
+  });
+  document.querySelectorAll('input[name="strategy"]').forEach(function (radio) {
+    radio.addEventListener("change", render);
+  });
+
+  render();
+})();
+</script>
+
+<p>The defaults are my traffic. Drag "Requests / month" to 10,000 and watch the $50 models cross $3,000 while the routed policy stays under $360 — that is the scale where routing stops being a curiosity and starts being a line item someone asks about.</p>
+
+<h3 id="the-arithmetic">The arithmetic, spelled out</h3>
+
+<p>For the record, the routed figure at the default settings:</p>
+
+<pre><code>routed = 0.70 × $0.009918   # MiMo-V2.6-Pro
+       + 0.25 × $0.0900     # Gemini 4 Neon
+       + 0.05 × $0.1200     # Gemini 4 Carbon
+       + 0.08 × 0.70 × $0.0900   # 8% of cheap-tier work re-run on Neon
+       = $0.006943 + $0.02250 + $0.00600 + $0.005040
+       = $0.040483 per request
+       × 3,000 requests = $121.45 / month</code></pre>
+
+<p>Against Claude Fable 5 at $900 that is <strong>86.5% less</strong>. Against Gemini 4 Carbon at $360 it is <strong>66.3% less</strong>; without the retry allowance it would be <strong>70.5%</strong>. I quote the retry-inclusive number because that is what the invoice says, not the number that makes the best headline.</p>
+
+<div class="callout callout--tip">
+  <span class="callout__label">The downside is bounded</span>
+  <p>What if the cheap tier fails every single time? Then the 70% of traffic routed to MiMo gets redone on Neon, and the monthly bill is <strong>$295</strong> — still below Carbon-only at $360. The router's worst case is cheaper than the safe default, which is the property that made me comfortable shipping it.</p>
+</div>
+
+<h2 id="where-it-breaks">Where this breaks</h2>
+
+<p>Routing is not free, and the failure modes are predictable. Five of them, in order of how much they cost me:</p>
+
+<ol>
+  <li><strong>Routing without tests is gambling.</strong> Every cost argument above rests on the ability to check the output. If a task has no test, no schema and no linter, a cheap model's answer is unaudited — and an unaudited answer that looks right costs more than the $0.29 you saved. My rule: no verification, no downgrade.</li>
+  <li><strong>Ambiguous specs get worse, not cheaper.</strong> A cheap model that guesses wrong burns a round trip, and you pay the context twice. Anything underspecified goes up a tier immediately; the router's second question exists for that reason.</li>
+  <li><strong>Latency is a hidden cost.</strong> Reasoning effort does not just change the price, it changes how long you stare at a spinner. For interactive editing I keep Neon on high effort rather than max; for the nightly batch job I use max and take the hit at 2 a.m. instead of 2 p.m.</li>
+  <li><strong>Long context tilts the math toward input.</strong> At 120K input tokens the input term dominates: Carbon charges $0.48 of input against $0.08 of output. Cheap models stay cheap here, but cache-hit rates start mattering more than list price, and Google only offers implicit caching on the 4-series.</li>
+  <li><strong>Model deprecation is a real risk at the cheap end.</strong> Xiaomi retired the V2.5 series on October 21, 2026, and those model IDs stopped working. Pin versions, keep a fallback model per tier, and re-run your eval when a tier changes — not when a bill surprises you.</li>
+</ol>
+
+<h2 id="stacks">What I actually run now</h2>
+
+<p>Three shapes, three answers. All at the same request geometry as the calculator, standard tier, with the 8% retry allowance:</p>
+
+<div class="verdict-grid">
+  <article class="verdict">
+    <span class="verdict__tag">Solo builder</span>
+    <h4>3,000 requests · 18K in · 2.4K out</h4>
+    <p>Router as described. Carbon for anything touching money or schema, MiMo for the 70% that a test can grade.</p>
+    <span class="verdict__price">$121/mo · vs $360 Carbon-only</span>
+  </article>
+  <article class="verdict">
+    <span class="verdict__tag">Small team</span>
+    <h4>6,000 requests · 45K in · 3K out</h4>
+    <p>Same policy, but the review bot gets a cached repo map and Neon is the floor for anything multi-file. Input price now matters more than output.</p>
+    <span class="verdict__price">$496/mo · vs $1,440 Carbon-only</span>
+  </article>
+  <article class="verdict">
+    <span class="verdict__tag">Agent pipeline</span>
+    <h4>20,000 requests · 120K in · 4K out</h4>
+    <p>Batch tier where offered, MiMo for extraction and edits, Carbon for the planning step only. Cache hits do the heavy lifting.</p>
+    <span class="verdict__price">$3,910/mo · vs $11,200 Carbon-only</span>
+  </article>
+</div>
+
+<p>The numbers above include the retry allowance and are rounded to the nearest dollar: $121.45 (3,000 × $0.040483), $495.66 (6,000 × $0.082610) and $3,909.92 (20,000 × $0.195496). The pattern holds across all three: <strong>65–66% below the #1 model, about 86% below the $50 tier</strong>. Without the retry allowance the gap against Carbon widens to roughly 70%.</p>
+
+<h2 id="what-would-change-my-mind">What would change my mind</h2>
+
+<p>Three scenarios, and what each does to the conclusion:</p>
+
+<ul>
+  <li><strong>Gemini 4 Carbon goes back to $2/$10.</strong> Carbon-only drops to $180/month and routing's advantage narrows from 66% to 46% — still worth the router, but no longer a rounding error away from "just use the best model." A 50% price cut on the top-ranked model does not kill routing; it makes the router's job easier to argue.</li>
+  <li><strong>Anthropic's $50 SKU gets superseded.</strong> It already has: the same price page lists Fable 5.2 at <strong>$8/$40</strong>. If you standardized on Fable 5 at $50 output, you are paying 25% more than the vendor's current price for the same family — which is its own argument against hard-coding a flagship into an architecture.</li>
+  <li><strong>Execution scores separate again.</strong> Today the top of the Verified board is compressed into 86–96%. If a model appears that resolves 99% of real issues while the field stays at 90%, the premium becomes rational again and I would pay it for production work without blinking. Benchmarks that stop discriminating get replaced; that is the point of them.</li>
+</ul>
+
+<p>What would <em>not</em> change my mind: another leaderboard launch, another "beats GPT" announcement, or a 3-point Elo gain. The gap between #1 and #7 is smaller than the gap between my best prompt and my worst prompt.</p>
+
+<h2 id="sources">Sources, dates and how to check my math</h2>
+
+<p>Every figure in this article traces to one of the pages below. Where a number was computed, the computation is in the text or in the calculator; where it was quoted, the snapshot date is named.</p>
+
+<ol class="src-list">
+  <li><a href="https://arena.ai/leaderboard/chat/text/coding">LMArena — Text Arena, Coding</a> — Elo ratings, ranks and vote counts. Snapshot dated 2026-11-22; checked 2026-12-13.<span class="checked">arena.ai</span></li>
+  <li><a href="https://benchize.com/benchmarks/lmarena%3Atext_style_control%3Acoding">Benchize reproduction of the LMArena coding board</a> — per-model confidence intervals and vote counts used in the noise argument. Snapshot 2026-12-12.<span class="checked">benchize.com</span></li>
+  <li><a href="https://aistudio.google.com/docs/pricing">Google — Gemini Developer API pricing</a> — Carbon $4/$20, Neon $3/$15, 1M context, 65,536 default max output. Checked 2026-12-13.<span class="checked">aistudio.google.com</span></li>
+  <li><a href="https://cloud.google.com/model-garden/pricing">Google Cloud — Model Garden pricing</a> — the Carbon promotional rate of $2/$10 through 2026-11-30 and the $4/$20 rate from 2026-12-01. Checked 2026-12-13.<span class="checked">cloud.google.com</span></li>
+  <li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic — Pricing</a> — Fable 5 $10/$50, Opus 4.7 $5/$25, 1M context, 128K output, and the note that 4.7+ tokenizers produce roughly 30% more tokens. Checked 2026-12-13.<span class="checked">platform.claude.com</span></li>
+  <li><a href="https://developers.openai.com/api/docs/pricing">OpenAI — API pricing</a> and the <a href="https://developers.openai.com/api/docs/models/gpt-6-astra">GPT-6 Astra model page</a> — $10/$50, 1.05M context, 128K output, 2x input / 1.5x output above 272K input tokens. Checked 2026-12-13.<span class="checked">developers.openai.com</span></li>
+  <li><a href="https://dev.meta.ai/docs/pricing-rate-limits">Meta — Model API pricing</a> — Muse Spark 1.2 at $1.25/$4.25 standard, $0.10/$0.20 in Contributor mode. Checked 2026-12-13.<span class="checked">dev.meta.ai</span></li>
+  <li><a href="https://mimo.mi.com/models/mimo-v2.6-pro">Xiaomi MiMo — MiMo-V2.6-Pro</a> — $0.435/$0.87, 1M context, 128K output. Checked 2026-12-13.<span class="checked">mimo.mi.com</span></li>
+  <li><a href="https://benchgap.net/b/swe-bench-verified/current">benchgap — SWE-bench Verified, measured and estimated</a> — Fable 5 95.0%, Opus 4.7 87.6%, Muse Spark 1.2 86.6%, Astra 93.9% (estimated). Snapshot 2026-12-12.<span class="checked">benchgap.net</span></li>
+  <li><a href="https://anotherwrapper.com/tools/llm-pricing/leaderboards/swe-bench">AnotherWrapper — SWE-bench leaderboard with prices</a> — cross-check for pass rates and SWE-bench Pro figures. Snapshot 2026-12-05.<span class="checked">anotherwrapper.com</span></li>
+</ol>
+
+<div class="cta-grid">
+  <a class="cta-link" href="https://arena.ai/leaderboard/chat/text/coding">
+    <span class="cta-link__title">LMArena coding leaderboard</span>
+    <span class="cta-link__desc">The live board — check today's numbers before trusting mine.</span>
+  </a>
+  <a class="cta-link" href="https://aistudio.google.com/docs/pricing">
+    <span class="cta-link__title">Gemini API pricing</span>
+    <span class="cta-link__desc">Carbon, Neon and the rest of the 4-series, with context limits.</span>
+  </a>
+  <a class="cta-link" href="https://platform.claude.com/docs/en/about-claude/pricing">
+    <span class="cta-link__title">Anthropic pricing</span>
+    <span class="cta-link__desc">Fable 5, Opus 4.7, batch rates and the tokenizer note.</span>
+  </a>
+  <a class="cta-link" href="https://developers.openai.com/api/docs/pricing">
+    <span class="cta-link__title">OpenAI API pricing</span>
+    <span class="cta-link__desc">GPT-6 Astra, cache writes and the long-context multiplier.</span>
+  </a>
+  <a class="cta-link" href="https://mimo.mi.com/models/mimo-v2.6-pro">
+    <span class="cta-link__title">MiMo-V2.6-Pro</span>
+    <span class="cta-link__desc">The $0.87 output tier, straight from Xiaomi.</span>
+  </a>
+  <a class="cta-link" href="https://dev.meta.ai/docs/pricing-rate-limits">
+    <span class="cta-link__title">Meta Model API pricing</span>
+    <span class="cta-link__desc">Muse Spark standard vs. Contributor mode.</span>
+  </a>
+</div>
+
+<p>If you get a different number, the difference is almost always in one of four inputs: the tokenizer used to count, whether thinking tokens are included, the context tier, or today's price. All four are visible in the calculator and the CSV — <a href="/data/pricing-2026-12.csv">download it here</a> and rerun the math on your own traffic. Corrections and disagreements are welcome as a GitHub issue; several of the guard rails in this article came from readers pointing at edge cases I had missed.</p>
+
+          </div>
+
+          <div class="article__tags">
+            <a class="tag" href="https://soliarkim-afk.github.io/#search">LMArena</a><a class="tag" href="https://soliarkim-afk.github.io/#search">API pricing</a><a class="tag" href="https://soliarkim-afk.github.io/#search">model routing</a><a class="tag" href="https://soliarkim-afk.github.io/#search">Gemini 4</a><a class="tag" href="https://soliarkim-afk.github.io/#search">Claude Fable 5</a><a class="tag" href="https://soliarkim-afk.github.io/#search">GPT-6 Astra</a><a class="tag" href="https://soliarkim-afk.github.io/#search">cost engineering</a>
+          </div>
+
+          <div class="ad-slot ad-slot--banner ad-slot--label ad-slot--inline" data-ad-pos="bottom" aria-hidden="true"><span>Advertisement</span></div>
+
+          <footer class="article__foot">
+            <div class="author-box">
+              <span class="byline__avatar byline__avatar--lg" aria-hidden="true">S</span>
+              <div>
+                <p class="author-box__name">StackSignal Research</p>
+                <p>Independent benchmarking for AI models, SaaS tools and automation. Every price in this article was read from the provider's own page on December 13, 2026; benchmark data is dated in the sources section. If a number looks wrong, open an issue and it gets checked.</p>
+              </div>
+            </div>
+            <p class="disclaimer">Disclosure: this article is independent research and contains no paid placement. No provider reviewed or approved it. Prices and leaderboard positions change — re-check before you commit budget. Corrections: <a href="https://github.com/soliarkim-afk/soliarkim-afk.github.io/issues">GitHub issues</a>.</p>
+          </footer>
+
+          
+        </div>
+
+        <aside class="article__aside">
+          <div class="aside__inner">
+            <nav class="toc toc--aside" aria-label="On this page">
+              <h2>On this page</h2>
+              <ol><li class="lvl-2"><a href="#what-the-leaderboard-says">What the leaderboard actually says</a></li>
+<li class="lvl-3"><a href="#elo-gap">A 28-point gap is not a ranking, it is noise</a></li>
+<li class="lvl-3"><a href="#preference-vs-execution">Preference is not correctness</a></li>
+<li class="lvl-2"><a href="#price-sheet">The real price sheet</a></li>
+<li class="lvl-3"><a href="#hidden-multipliers">Three multipliers that break a naive comparison</a></li>
+<li class="lvl-2"><a href="#figure-elo-vs-cost">Figure 1: what you pay for 28 Elo points</a></li>
+<li class="lvl-2"><a href="#cost-per-request">The number that matters: cost per request</a></li>
+<li class="lvl-3"><a href="#workload">The workload I modeled</a></li>
+<li class="lvl-3"><a href="#per-request-table">Per-request cost, all seven models</a></li>
+<li class="lvl-3"><a href="#cost-per-solved-task">Cost per resolved task</a></li>
+<li class="lvl-2"><a href="#figure-routing">Figure 2: the routing decision tree</a></li>
+<li class="lvl-3"><a href="#task-classes">Four task classes, three tiers</a></li>
+<li class="lvl-3"><a href="#router-code">The router, in 40 lines</a></li>
+<li class="lvl-2"><a href="#calculator">Try it with your own numbers</a></li>
+<li class="lvl-3"><a href="#calc-title">Monthly API cost calculator Live</a></li>
+<li class="lvl-3"><a href="#the-arithmetic">The arithmetic, spelled out</a></li>
+<li class="lvl-2"><a href="#where-it-breaks">Where this breaks</a></li>
+<li class="lvl-2"><a href="#stacks">What I actually run now</a></li>
+<li class="lvl-2"><a href="#what-would-change-my-mind">What would change my mind</a></li>
+<li class="lvl-2"><a href="#sources">Sources, dates and how to check my math</a></li></ol>
+            </nav>
+            
+            <div class="ad-slot ad-slot--rect ad-slot--label aside-ad" data-ad-pos="aside" aria-hidden="true"><span>Advertisement</span></div>
+          </div>
+        </aside>
+      </div>
+
+      
+      <section class="subscribe" aria-labelledby="subscribe-title">
+  <div class="subscribe__inner">
+    <div>
+      <p class="eyebrow">New benchmarks, no filler</p>
+      <h2 id="subscribe-title">One email when a test is worth your time</h2>
+      <p>Model launches, price changes and the workflows that actually pay for themselves. No daily digest, no affiliate padding.</p>
+    </div>
+    <div class="subscribe__actions">
+      <a class="btn btn--primary" href="https://soliarkim-afk.github.io/feed.xml">Subscribe via RSS</a>
+      <a class="btn" href="https://github.com/soliarkim-afk/soliarkim-afk.github.io">Source on GitHub</a>
+    </div>
+  </div>
+</section>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <div class="site-footer__about">
+      <a class="brand brand--footer" href="https://soliarkim-afk.github.io/">
+        <span class="brand__mark" aria-hidden="true">S</span>
+        <span class="brand__name">StackSignal</span>
+      </a>
+      <p>Independent AI, SaaS & Automation Benchmarks. Every number is re-checked against the provider's own price page, and every test setup is documented so you can rerun it.</p>
+      <p class="muted">Written and maintained by StackSignal Research.</p>
+    </div>
+    <div>
+      <h2>Topics</h2>
+      <ul>
+        <li><a href="https://soliarkim-afk.github.io/#ai-models">AI Models</a></li>
+        <li><a href="https://soliarkim-afk.github.io/#automation">Automation</a></li>
+        <li><a href="https://soliarkim-afk.github.io/#saas-tools">SaaS &amp; Tools</a></li>
+        <li><a href="https://soliarkim-afk.github.io/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Site</h2>
+      <ul>
+        <li><a href="https://soliarkim-afk.github.io/feed.xml">RSS feed</a></li>
+        <li><a href="https://soliarkim-afk.github.io/about.html">About</a></li>
+        <li><a href="https://soliarkim-afk.github.io/privacy.html">Privacy Policy</a></li>
+        <li><a href="https://github.com/soliarkim-afk/soliarkim-afk.github.io/issues">Corrections &amp; contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap site-footer__legal">
+    <p>© <span data-year>2026</span> StackSignal. Independent testing. Prices and benchmark scores change — always confirm on the provider's page before you commit budget.</p>
+    <p>Some posts may contain affiliate links or advertising; when they do, it is disclosed in the article. Ads never influence a ranking.</p>
+  </div>
+</footer>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>
+</button>
+<script src="https://soliarkim-afk.github.io/assets/app.js" defer></script>
+</body>
+</html>

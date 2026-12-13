@@ -1,33 +1,58 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>페이지를 찾을 수 없습니다 | 줍줍레터</title>
+<title>Page not found | StackSignal</title>
+<meta name="description" content="That page does not exist on StackSignal. Head back to the benchmark index.">
 <meta name="robots" content="noindex, follow">
-<meta name="theme-color" content="#fcfbf8">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/" aria-label="StackSignal home">
+      <span class="brand__mark" aria-hidden="true">S</span>
+      <span class="brand__text">
+        <span class="brand__name">StackSignal</span>
+        <span class="brand__tag">AI · SaaS · Automation benchmarks</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/#ai-models">AI Models</a>
+      <a href="/#automation">Automation</a>
+      <a href="/#saas-tools">SaaS &amp; Tools</a>
+      <a href="/about.html">About</a>
+    </nav>
+  </div>
+</header>
 <main id="main">
-  <article class="article">
+  <section class="notfound">
     <div class="wrap">
-      <div class="article__main">
-        <nav class="breadcrumb" aria-label="위치">
-          <a href="/">홈</a><span class="sep">/</span><span>404</span>
-        </nav>
-        <header class="article__header">
-          <span class="article__cat">안내</span>
-          <h1>주소가 바뀌었거나 글이 내려갔습니다</h1>
-          <p class="article__deck">찾으시는 페이지가 없습니다. 주소를 다시 확인하시거나, 목록에서 원하는 글을 찾아보세요.</p>
-        </header>
-        <div class="article__body">
-          <p>공모전이나 이벤트처럼 마감이 지나면 글을 정리하는 경우가 있습니다. 목록 페이지에서 전체 글을 확인할 수 있습니다.</p>
-          <p><a class="btn btn--primary" href="/">전체 글 보기</a></p>
-        </div>
+      <p class="notfound__code">Error 404</p>
+      <h1>This page was deprecated without a migration path.</h1>
+      <p>No benchmark here, and no redirect either. The index below is still the best place to start.</p>
+      <div class="notfound__actions">
+        <a class="btn btn--primary" href="/">Back to the index</a>
+        <a class="btn" href="/#posts">Browse posts</a>
+        <a class="btn btn--ghost" href="https://github.com/soliarkim-afk/soliarkim-afk.github.io/issues">Report a broken link</a>
       </div>
     </div>
-  </article>
+  </section>
 </main>
+<footer class="site-footer">
+  <div class="wrap site-footer__legal">
+    <p>© <span data-year>2026</span> StackSignal. Independent testing. No provider reviewed this site.</p>
+    <p><a href="/privacy.html">Privacy Policy</a></p>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
 </body>
 </html>

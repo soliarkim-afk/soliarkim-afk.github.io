@@ -1,10 +1,9 @@
-# 이미지 원본(PNG)은 저장소에 올리지 않는다 — 변환본(JPG)만 배포한다
-assets/img/*.png
-_source/
-
-# 로컬 편집 도구
+# Local tooling
 .DS_Store
 .vscode/
 .idea/
 __pycache__/
 *.pyc
+
+# Variable fonts downloaded by scripts/make-covers.py are not committed
+work/fonts/
